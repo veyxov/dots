@@ -1,0 +1,11 @@
+[kanata]
+path = "/opt/homebrew/bin/kanata"
+config = "~/.config/kanata/kanata.kbd"
+port = 5829
+
+[kanata_bar]
+autostart_kanata = false
+autorestart_kanata = false
+auto_reload = false
+pam_touchid = "auto"
+launcher = "auto"

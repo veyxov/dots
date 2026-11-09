@@ -78,7 +78,7 @@ alias nvil="nvim" # "Hands down" did this to me :)
 alias rm="rm -iv"
 alias mv="mv -v"
 alias cp="cp -v"
-alias kr="sudo launchctl kickstart -k system/dev.kanata.kanata"
+alias kr='open -a "Kanata Bar"'
 
 cmd_to_clip() {
     print -rn -- $BUFFER | pbcopy

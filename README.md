@@ -11,7 +11,11 @@ Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
   - `macos/launchdaemons/` — LaunchDaemon plists for kanata and the
     Karabiner VirtualHIDDevice daemon.
   - `macos/install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-    what kanata 1.12 needs) and bootstraps both daemons; run manually.
+    what kanata 1.12 needs) and bootstraps the driver daemon; run manually.
+    Kanata Bar manages Kanata itself. Open it with `kr`, then use its menu bar
+    Start/Stop controls. Grant Accessibility when prompted. Remapping and crash
+    restarts are off by default; Launch at Login can be enabled in the app menu.
+    The installer disables the legacy Kanata LaunchDaemon to avoid conflicts.
   - `macos/defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults,
     not applied automatically; run manually with `./mac/macos/defaults.sh`.
 - `linux/` — Arch Linux setup:

@@ -7,7 +7,7 @@
 ;;
 ;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _
 ;;   tab  q w e r t   |  i o p [ ] ret         row2: del  r s n d w | , a e i h :
-;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k Cmd
+;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
 ;;   z  x c v b  spc  n m , .                  z=Cmd, thumbs: REP NAV/t SYM/spc TAB | LOCK CTL/left SYM/spc ALT/right (spacebar = one-shot Shift)
 ;;
 ;; lsft stays native shift (imperial has none; zero-cost safety net).
@@ -27,16 +27,18 @@
   )
   concurrent-tap-hold yes
   log-layer-changes no ;; each change dumps the whole layer into the root-owned log (36 MB by Oct 28)
-  process-unmapped-keys yes ;; y/u/g/h/j etc. pass through; needed so smous can see physical Opt/Cmd/Ctrl
+  process-unmapped-keys yes ;; keeps modifiers and F-row passing through; smous needs physical Opt/Cmd/Ctrl
 )
 
 (defsrc
+  esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
   grv  nubs
   1    2    3    4    5    6    7    8    9    0    -    =    bspc
-  tab  q    w    e    r    t    i    o    p    [    ]    ret
-  caps a    s    d    f    k    l    ;    '    \    rsft
-  z    x    c    v    b    spc  n    m    ,    .
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    ret
+  caps a    s    d    f    g    h    j    k    l    ;    '    \    rsft
+  z    x    c    v    b    spc  n    m    ,    .    /
   lmet
+  left down up rght
 )
 
 ;; One adaptive-key case: fire $out when the previous emitted key was $prior
@@ -120,7 +122,7 @@
   (e r)   tab            20 first-release (nav sym num numw)                            ;; nd -> tab
   (o p)   A-bspc         20 first-release (nav sym num numw)                            ;; ae -> word-bspc
   (a s)   (switch ((layer numw)) (multi M-c @exnw) break
-                  () M-c break) 20 first-release (nav sym)                            ;; gl -> direct copy; also leave numword
+                  () M-c break)           20 first-release (nav sym)                       ;; gl -> direct copy; also leave numword
   (s d)   M-v            20 first-release (nav sym num numw)                            ;; lc -> paste (num: c is 8)
   (a s d) M-a            20 first-release (nav sym num numw)                            ;; glc -> select all (num: c is 8)
   (o p [) ;              20 first-release (nav sym num numw)                            ;; aei -> ;
@@ -132,48 +134,58 @@
 )
 
 (deflayer base
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   j    f    @am  @ap  @av  @scrn   x     @fdot  @fslsh @fques '       @funds
-  del    r    s    n    @add w    @fcomm a   e      i      @ah    @fcoln
-  @ax    @ag  @al  @ac  b    @fmins u   o    y      k      lmet
-  @cmdl rpt  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght
+  @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
+  del    r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
+  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      k      XX
+  XX rpt  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght XX
   @cmdl
+  XX   XX   XX   XX
 )
 
 (deflayer nav
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   j    A-f  m    A-p  A-v  @scrn   x     A-1    A-2    A-3    A-4     @funds
-  del    M-S-s lalt lsft lctl lmet home left  down   up     rght   end
-  x      M-S-g A-n  C-z  C-S-z @fmins A-c M-spc A-k  @montog @monmov
-  @cmdl rpt  @ltnav M-S-spc tab @smous @lock M-S-s M-S-spc M-S-c
+  @osl   j    A-f  m    A-p  A-v  XX   @scrn  A-1    A-2    A-3    A-4     @funds
+  del    M-S-s lalt lsft lctl lmet XX   XX    home left  down   up     rght   end
+  x      M-S-g A-n  C-z  C-S-z XX   XX   XX   @fmins A-c M-spc A-k  @montog @monmov
+  XX rpt  @ltnav M-S-spc tab @smous @lock M-S-s M-S-spc M-S-c XX
   @cmdl
+  XX   XX   XX   XX
 )
 
 (deflayer num
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   j    f    m    p    v    @scrn   x     @fdot  S-=    @fques '       @funds
-  del    6    4    0    2    w    @fcomm 3   1      5      7      @fcoln
-  x      g    l    8    b    @fmins 9   o    y      k      lmet
-  @cmdl rpt  bspc spc tab @smous @lock .    spc -
+  @osl   j    f    m    p    v    XX   @scrn  @fdot  S-=    @fques '       @funds
+  del    6    4    0    2    w    XX   XX    @fcomm 3   1      5      7      @fcoln
+  x      g    l    8    b    XX   XX   XX   @fmins 9   o    y      k      XX
+  XX rpt  bspc spc tab @smous @lock .    spc - XX
   @cmdl
+  XX   XX   XX   XX
 )
 
 ;; NUMWORD layer, same keys as num; anything outside QMK's allowlist (digits
 ;; . - + bspc rep) is sent and drops back to base.
 (deflayer numw
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  (t! ex @osl) (t! ex j) (t! ex f) (t! ex m) (t! ex p) (t! ex v) (t! ex @scrn) (t! ex x) @fdot S-= (t! ex @fques) (t! ex ') (t! ex @funds)
-  (t! ex del)  6    4    0    2    (t! ex w) (t! ex @fcomm) 3   1      5      7      (t! ex @fcoln)
-  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) @fmins 9 (t! ex o) (t! ex y) (t! ex k) lmet
-  (t! ex @cmdl) rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @lock) . (t! ex spc) -
+  (t! ex @osl) (t! ex j) (t! ex f) (t! ex m) (t! ex p) (t! ex v) XX (t! ex @scrn) @fdot S-= (t! ex @fques) (t! ex ') (t! ex @funds)
+  (t! ex del)  6    4    0    2    (t! ex w) XX XX (t! ex @fcomm) 3   1      5      7      (t! ex @fcoln)
+  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) XX
+  XX rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @lock) . (t! ex spc) - XX
   @cmdl
+  XX   XX   XX   XX
 )
 
 (deflayer sym
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   '    S-,  S-.  S-'  v    @scrn   @fdot S-7    ]      [      S-5     @funds
-  del    S-1  @fmins S-= =   S-3  0    ;     S-0    S-9    S-4    @fcoln
-  S-6    @fslsh S-2 \   b    S-grv S-8 S-]   S-[    S-2    lmet
-  @cmdl bspc spc  @symspc tab  ret @lock @ctlleft @symspc @altrght
+  @osl   '    S-,  S-.  S-'  v    XX   @fdot S-7    ]      [      S-5     @funds
+  del    S-1  @fmins S-= =   S-3  XX   XX   0    ;     S-0    S-9    S-4    @fcoln
+  S-6    @fslsh S-2 \   b    XX   XX   XX   S-grv S-8 S-]   S-[    S-2    XX
+  XX bspc spc  @symspc tab  ret @lock @ctlleft @symspc @altrght XX
   @cmdl
+  XX   XX   XX   XX
 )
