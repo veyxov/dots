@@ -9,7 +9,7 @@ Base alpha layout is [Hands Down Gold](https://sites.google.com/alanreiser.com/h
 ┌─────┬─────┬─────┬─────┬─────┐         ┌─────┬─────┬─────┬─────┬─────┐
 │OSL/N│  J  │  F  │  M  │  P  │  V       Scrn   │  .  │  /  │  ?  │  '  │  _  │
 ├─────┼─────┼─────┼─────┼─────┤         ├─────┼─────┼─────┼─────┼─────┤
-│ DEL │  R  │  S  │  N  │  D  │  W        ,    │  A  │  E  │  I  │  H  │  :  │
+│BSPC │  R  │  S  │  N  │  D  │  W        ,    │  A  │  E  │  I  │  H  │  :  │
 ├─────┼─────┼─────┼─────┼─────┤         ├─────┼─────┼─────┼─────┼─────┤
 │ HYP │  X  │  G  │  L  │  C  │  B        -    │  U  │  O  │  Y  │  K  │ GUI │
 └─────┴─────┴─────┼─────┼─────┼─────┐ ┌─────┼─────┼─────┴─────┴─────┴─────┘
@@ -46,11 +46,11 @@ right: . / ? ' _  /  , A E I H  /  - U O Y K
 
 English adaptive pairs are disabled on CYR. Custom Shift mappings and all combos work on both base layers. NAV, NUM, and SYM work over either base layer.
 
-**NAV** (hold `T`) — arrow cluster (`Home ← ↓ ↑ → End`) on the right home row, one-hand mods on the left home row, window/monitor management, app switching (`⌥1..4`).
+**NAV** (hold `T`) — arrow cluster (`Home ← ↓ ↑ → End`) on the right home row, one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod), `Del` on the outer key, window/monitor management, app switching (`⌥1..4`).
 
 ```
 left:  ·    ·   ⌥F   ·   ⌥P  ⌥V    |  right:  ·   ⌥1  ⌥2  ⌥3  ⌥4   ·
-       ·  ⌘⇧S Alt  Sft  Ctl  Gui   |         Home  ←   ↓   ↑   →  End
+     Del  Alt  Sft  Ctl  Gui  ⌘⇧S  |         Home  ←   ↓   ↑   →  End
        ·    ·  ⌘⇧G  ⌥→   ·    ·    |          ·   ⌥C ⌘Spc  ⌥K  Mon WinMon
 thumbs:  ·    ·    ·    ·          |   ·  ⌘⇧S  ⌘⇧Spc  ⌘⇧C
 ```

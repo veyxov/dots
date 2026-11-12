@@ -8,7 +8,7 @@
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         OSL(_NUM), KC_J,    KC_F,    KC_M,    KC_P,    KC_V,       SCRNSHT, KC_DOT,  KC_SLSH, S(KC_SLSH), KC_QUOT, S(KC_MINS),
-        KC_DEL,    KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
+        KC_BSPC,   KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
         HYPR_HD,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
                             REP,     LTNAV,   OS_SFT,  KC_TAB,     OS_LOCK, CTL_LFT, SYM_SPC, ALT_RGT
     ),
@@ -17,14 +17,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Keep this layer explicit so Cyrillic-specific keys can diverge later.
     [_CYR] = LAYOUT(
         OSL(_NUM), KC_J,    KC_F,    KC_M,    KC_P,    KC_V,       SCRNSHT, KC_DOT,  KC_SLSH, S(KC_SLSH), KC_QUOT, S(KC_MINS),
-        KC_DEL,    KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
+        KC_BSPC,   KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
         HYPR_HD,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
                             REP,     LTNAV,   OS_SFT,  KC_TAB,     OS_LOCK, CTL_LFT, SYM_SPC, ALT_RGT
     ),
 
     [_NAV] = LAYOUT(
         _______, _______,    A(KC_F),    _______,    A(KC_P), A(KC_V),     _______, A(KC_1),    A(KC_2),      A(KC_3),    A(KC_4), _______,
-        _______, G(S(KC_S)), KC_LALT,    KC_LSFT,    KC_LCTL, KC_LGUI,     KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
+        KC_DEL,  OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), G(S(KC_S)),     KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
         _______, _______,    G(S(KC_G)), A(KC_RGHT), _______, _______,     _______, A(KC_C),    G(KC_SPC),    A(KC_K),    MON_TOG, MON_MOV,
                              _______,    _______,    _______, _______,     _______, G(S(KC_S)), G(S(KC_SPC)), G(S(KC_C))
     ),
