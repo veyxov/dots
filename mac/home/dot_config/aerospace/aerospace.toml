@@ -19,10 +19,11 @@ automatically-unhide-macos-hidden-apps = true
 
     # Ported from archive/hypr/.config/hypr/hyprland.conf
     #alt-r = 'exec-and-forget osascript -e "tell application \"System Events\" to key code 49 using command down"' # launcher (Spotlight), hypr: albert
-    alt-f = 'fullscreen'
-    alt-c = 'close'
-    alt-v = 'layout floating tiling'
+    cmd-alt-ctrl-shift-f = 'fullscreen'
+    cmd-alt-ctrl-shift-w = 'close'
+    cmd-alt-ctrl-shift-t = 'layout floating tiling'
 
+    # Workspaces stay on alt: Hyper already includes shift, so it can't do the shift=move variant.
     alt-1 = 'workspace 1'
     alt-2 = 'workspace 2'
     alt-3 = 'workspace 3'
@@ -36,8 +37,8 @@ automatically-unhide-macos-hidden-apps = true
     alt-backslash = 'layout tiles accordion'
 
     # Cycle through windows in the current workspace
-    alt-j = 'focus --wrap-around dfs-next'
-    alt-k = 'focus --wrap-around dfs-prev'
+    cmd-alt-ctrl-shift-j = 'focus --wrap-around dfs-next'
+    cmd-alt-ctrl-shift-k = 'focus --wrap-around dfs-prev'
 
     alt-tab = 'workspace-back-and-forth'
 

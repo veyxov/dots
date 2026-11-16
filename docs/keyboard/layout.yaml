@@ -2,26 +2,27 @@
 # Regenerate: uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg
 draw_config:
   dark_mode: auto
+  footer_text: "✦ = Hyper (⌃⌥⇧⌘). NAV keys send a chord; AeroSpace/neru/Vorssaint bind it. Workspaces stay ⌥ so ⇧ can move windows."
 layers:
   base:
-    - [{t: NUM, h: one-shot}, J, F, M, P, V,   Scrn, {t: ., s: "~"}, {t: /, s: "&"}, {t: "?", s: "!"}, "'", {t: _, s: "`"}]
+    - [{t: NUM, h: one-shot}, J, F, M, P, V,   {t: Scrn, h: ⌃⌥⌘4}, {t: ., s: "~"}, {t: /, s: "&"}, {t: "?", s: "!"}, "'", {t: _, s: "`"}]
     - [Bspc, R, S, N, D, W,                      {t: ",", s: "|"}, A, E, I, H, {t: ":", s: ;}]
     - [{t: Hyper, h: hold}, X, G, L, C, B,      {t: "-", s: +}, U, O, Y, K, Cmd]
     - [REP, {t: T, h: NAV}, {t: Shift, h: one-shot},   {t: ←, h: Ctrl}, {t: Space, h: SYM}, {t: →, h: Alt}]
   nav:
-    - ["", {t: Shelf, h: "^⌥⌘D"}, {t: Full, h: screen}, {t: Clips, h: "^⌥⌘V"}, {t: Float, h: toggle}, "",   "", {t: WS 1}, {t: WS 2}, {t: WS 3}, {t: WS 4}, ""]
-    - [Del, {t: Alt, h: one-shot}, {t: Shift, h: one-shot}, {t: Ctrl, h: one-shot}, {t: Cmd, h: one-shot}, {t: Scroll, h: mouse},                      Home, ←, ↓, ↑, →, End]
-    - ["", "", {t: Grid, h: mouse}, {t: Hints, h: mouse}, {t: Grid², h: mouse}, {t: Paste, h: plain},   "", {t: Close, h: window}, Launcher, {t: Prev, h: window}, {t: Monitor, h: focus}, {t: Monitor, h: move win}]
-    - ["", {t: NAV, type: held}, "",   "", "", ""]
+    - ["", "", {t: Full, h: ✦F}, "", {t: Clip, h: ⌃⌥⌘V}, {t: Float, h: ✦T},   "", {t: WS 1, h: ⌥1}, {t: WS 2, h: ⌥2}, {t: WS 3, h: ⌥3}, {t: WS 4, h: ⌥4}, ""]
+    - [Del, {t: Alt, h: one-shot}, {t: Shift, h: one-shot}, {t: Ctrl, h: one-shot}, {t: Cmd, h: one-shot}, {t: Hyper, h: one-shot},   Home, ←, ↓, ↑, →, End]
+    - ["", "", {t: Grid, h: ✦G}, {t: Word →, h: ⌥→}, "", "",   "", {t: Close, h: ✦W}, {t: Launch, h: ⌘Space}, {t: Prev win, h: ✦K}, {t: Mon, h: focus}, {t: Mon, h: move}]
+    - ["", {t: NAV, type: held}, "",   {t: Scroll, h: ✦S}, {t: Hints, h: ✦Space}, {t: Grid², h: ✦C}]
   num:
-    - ["", "", "", "", "", "",          "", ., "", "", "", ""]
-    - ["", "6", "4", "0", "2", "",      ",", "3", "1", "5", "7", +]
-    - ["", "", "", "", "8", "",         "-", "9", "", "", "", ""]
-    - [{t: REP, type: trans}, "", "",   ., "", "-"]
+    - ["", "", "", "", "", "",          Mute, Vol-, Bri-, Bri+, Vol+, ""]
+    - ["", "6", "4", "0", "2", "",      "", "3", "1", "5", "7", +]
+    - ["", "", "", "", "8", "",         "", "9", Prev, Play, Next, ""]
+    - ["", Bspc, "",                    ., Space, "-"]
   sym:
-    - ["", "'", <, ">", '"', "",        "", "&", "]", "[", "%", ""]
-    - ["", "!", "-", +, "=", "#",       "", ;, ), (, $, ""]
-    - ["", "^", "|", "@", \, "",        "", "*", "}", "{", "`", ""]
+    - ["", "'", <, ">", '"', "",        ., "&", "]", "[", "%", ""]
+    - ["", "!", "-", +, "=", "#",       "0", ;, ), (, $, ""]
+    - ["", "^", /, "@", \, "",         "~", "*", "}", "{", "@", ""]
     - [Bspc, Space, Enter,              "", {t: SYM, type: held}, ""]
 combos:
   - {p: [1, 2], k: Q, l: [base]}

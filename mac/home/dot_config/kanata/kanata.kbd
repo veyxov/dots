@@ -7,7 +7,7 @@
 ;;
 ;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _
 ;;   tab  q w e r t   |  i o p [ ] ret         row2: bspc r s n d w | , a e i h :
-;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
+;;   caps a s d f g   |  k l ; ' \  rsft       row3: hyp x g l c b | - u o y k ·
 ;;   z  x c v b  spc  n m , .                  z=Cmd, thumbs: REP NAV/t SYM/spc TAB | LOCK CTL/left SYM/spc ALT/right (spacebar = one-shot Shift)
 ;;
 ;; lsft stays native shift (imperial has none; zero-cost safety net).
@@ -78,6 +78,10 @@
   altrght (tap-hold-press 0 200 rght lalt)             ;; MT(MOD_LALT, KC_RGHT)
   lock    C-M-q                                          ;; macOS native Lock Screen (was Cmd+L, clashed w/ browser addr bar)
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
+  hyp     (multi lctl lalt lsft lmet)                    ;; hold-only Hyper (QMK HYPR_HD)
+  ;; NAV actions send Hyper+key; AeroSpace/neru bind them, not the keyboard.
+  oshyp   (one-shot-press-pcancel 65535 C-A-S-lmet)
+  clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
   ;; monitor toggle/move (macOS shortcuts, same as QMK MON_TOG/MON_MOV)
   montog M-C-rght
@@ -144,7 +148,7 @@
   grv  grv
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
-  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      k      XX
+  @hyp   @ax  @ag  @al  @ac  b    XX   XX   @fmins u   o    y      k      XX
   XX rpt  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght XX
   @cmdl
   XX   XX   XX   XX
@@ -153,10 +157,10 @@
 (deflayer nav
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   j    A-f  m    A-p  A-v  XX   @scrn  A-1    A-2    A-3    A-4     @funds
-  del    @osalt @ossft @osctl @osmet M-S-s XX   XX    home left  down   up     rght   end
-  x      M-S-g A-n  C-z  C-S-z XX   XX   XX   @fmins A-c M-spc A-k  @montog @monmov
-  XX rpt  @ltnav M-S-spc tab @smous @lock M-S-s M-S-spc M-S-c XX
+  @osl   j    C-A-S-M-f m  @clip C-A-S-M-t XX @scrn A-1  A-2    A-3    A-4     @funds
+  del    @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
+  @hyp   x    C-A-S-M-g A-rght c b XX  XX   @fmins C-A-S-M-w M-spc C-A-S-M-k @montog @monmov
+  XX rpt  @ltnav C-A-S-M-spc tab @smous @lock C-A-S-M-s C-A-S-M-spc C-A-S-M-c XX
   @cmdl
   XX   XX   XX   XX
 )
@@ -166,7 +170,7 @@
   grv  grv
   @osl   j    f    m    p    v    XX   @scrn  @fdot  S-=    @fques '       @funds
   bspc   6    4    0    2    w    XX   XX    @fcomm 3   1      5      7      @fcoln
-  x      g    l    8    b    XX   XX   XX   @fmins 9   o    y      k      XX
+  @hyp   x    g    l    8    b    XX   XX   @fmins 9   o    y      k      XX
   XX rpt  bspc spc tab @smous @lock .    spc - XX
   @cmdl
   XX   XX   XX   XX
@@ -179,7 +183,7 @@
   grv  grv
   (t! ex @osl) (t! ex j) (t! ex f) (t! ex m) (t! ex p) (t! ex v) XX (t! ex @scrn) @fdot S-= (t! ex @fques) (t! ex ') (t! ex @funds)
   bspc         6    4    0    2    (t! ex w) XX XX (t! ex @fcomm) 3   1      5      7      (t! ex @fcoln)
-  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) XX
+  @hyp (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) XX
   XX rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @lock) . (t! ex spc) - XX
   @cmdl
   XX   XX   XX   XX
@@ -190,7 +194,7 @@
   grv  grv
   @osl   '    S-,  S-.  S-'  v    XX   @fdot S-7    ]      [      S-5     @funds
   bspc   S-1  @fmins S-= =   S-3  XX   XX   0    ;     S-0    S-9    S-4    @fcoln
-  S-6    @fslsh S-2 \   b    XX   XX   XX   S-grv S-8 S-]   S-[    S-2    XX
+  @hyp   S-6  @fslsh S-2 \  b    XX   XX   S-grv S-8 S-]   S-[    S-2    XX
   XX bspc spc  @symspc tab  ret @lock @ctlleft @symspc @altrght XX
   @cmdl
   XX   XX   XX   XX

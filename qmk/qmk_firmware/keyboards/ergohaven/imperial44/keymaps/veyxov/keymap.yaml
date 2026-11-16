@@ -19,10 +19,10 @@ layers:
     - [REP, {t: т, h: NAV}, "⇧", TAB,     "⌘Lock", {t: "←", h: CTRL}, {t: SPC, h: SYM}, {t: "→", h: ALT}]
 
   NAV:
-    - [{type: trans}, {type: trans}, "⌥F", {type: trans}, "⌥P", "⌥V",        {type: trans}, "⌥1", "⌥2", "⌥3", "⌥4", {type: trans}]
-    - [DEL, {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, "⌘⇧S",                             HOME, "←", "↓", "↑", "→", END]
-    - [{type: trans}, {type: trans}, "⌘⇧G", "⌥→", {type: trans}, {type: trans},    {type: trans}, "⌥C", "⌘Spc", "⌥K", Mon, WinMon]
-    - [{type: trans}, {type: trans}, {type: trans}, {type: trans},    {type: trans}, "⌘⇧S", "⌘⇧Spc", "⌘⇧C"]
+    - [{type: trans}, {type: trans}, "✦F", {type: trans}, Clip, "✦T",        {type: trans}, "⌥1", "⌥2", "⌥3", "⌥4", {type: trans}]
+    - [DEL, {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, {t: HYPR, h: one-shot},                             HOME, "←", "↓", "↑", "→", END]
+    - [{type: trans}, {type: trans}, "✦G", "⌥→", {type: trans}, {type: trans},    {type: trans}, "✦W", "⌘Spc", "✦K", Mon, WinMon]
+    - [{type: trans}, {type: trans}, {type: trans}, {type: trans},    {type: trans}, "✦S", "✦Spc", "✦C"]
 
   NUM:
     - [{type: trans}, {type: trans}, {type: trans}, {type: trans}, {type: trans}, {type: trans},    MUTE, "Vol-", "Bri-", "Bri+", "Vol+", {type: trans}]

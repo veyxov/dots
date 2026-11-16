@@ -23,10 +23,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_NAV] = LAYOUT(
-        _______, _______,    A(KC_F),    _______,    A(KC_P), A(KC_V),     _______, A(KC_1),    A(KC_2),      A(KC_3),    A(KC_4), _______,
-        KC_DEL,  OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), G(S(KC_S)),     KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
-        _______, _______,    G(S(KC_G)), A(KC_RGHT), _______, _______,     _______, A(KC_C),    G(KC_SPC),    A(KC_K),    MON_TOG, MON_MOV,
-                             _______,    _______,    _______, _______,     _______, G(S(KC_S)), G(S(KC_SPC)), G(S(KC_C))
+        _______, _______,    HYPR(KC_F), _______,    CLIP,    HYPR(KC_T),  _______, A(KC_1),    A(KC_2),      A(KC_3),    A(KC_4), _______,
+        KC_DEL,  OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_HYPR),  KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
+        _______, _______,    HYPR(KC_G), A(KC_RGHT), _______, _______,     _______, HYPR(KC_W), G(KC_SPC),    HYPR(KC_K), MON_TOG, MON_MOV,
+                             _______,    _______,    _______, _______,     _______, HYPR(KC_S), HYPR(KC_SPC), HYPR(KC_C)
     ),
 
     [_NUM] = LAYOUT(

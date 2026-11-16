@@ -22,10 +22,10 @@ on_accent_alt = "#081022"
 text = "#E8EEFF"
 
 [hotkeys]
-"Primary+Shift+Space" = "hints --action left_click"
-"Primary+Shift+G" = "grid --action left_click"
-"Primary+Shift+C" = "recursive_grid --action left_click"
-"Primary+Shift+S" = "scroll"
+"Primary+Ctrl+Option+Shift+Space" = "hints --action left_click"
+"Primary+Ctrl+Option+Shift+G" = "grid --action left_click"
+"Primary+Ctrl+Option+Shift+C" = "recursive_grid --action left_click"
+"Primary+Ctrl+Option+Shift+S" = "scroll"
 
 [[app_configs]]
 bundle_id = "com.tdesktop.Telegram"

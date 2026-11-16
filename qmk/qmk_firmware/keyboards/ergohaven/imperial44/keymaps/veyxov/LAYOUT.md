@@ -17,7 +17,7 @@ Base alpha layout is [Hands Down Gold](https://sites.google.com/alanreiser.com/h
                    └─────┴─────┴─────┘ └─────┴─────┴─────┴─────┘
 ```
 - Shifted punctuation: `.`→`~`, `/`→`&`, `?`→`!`, `,`→`|`, `_`→`` ` ``, `-`→`+`, `:`↔`;` (custom shift keys, `keymap.c`).
-- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = hold-only Hyper (`Ctrl+Alt+Shift+Cmd`); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `⌘Lock` = `OS_LOCK` (macOS lock screen, `Cmd+Ctrl+Q`). `Scrn` = `Cmd+Shift+Ctrl+4` (macOS region screenshot to clipboard).
+- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = hold-only Hyper (`Ctrl+Alt+Shift+Cmd`); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `⌘Lock` = `OS_LOCK` (macOS lock screen, `Cmd+Ctrl+Q`). `Scrn` = `Ctrl+Alt+Cmd+4` (Vorssaint screenshot).
 
 ### Differences from stock Hands Down Gold
 
@@ -46,13 +46,13 @@ right: . / ? ' _  /  , A E I H  /  - U O Y K
 
 English adaptive pairs are disabled on CYR. Custom Shift mappings and all combos work on both base layers. NAV, NUM, and SYM work over either base layer.
 
-**NAV** (hold `T`) — arrow cluster (`Home ← ↓ ↑ → End`) on the right home row, one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod), `Del` on the outer key, window/monitor management, app switching (`⌥1..4`).
+**NAV** (hold `T`) — arrow cluster (`Home ← ↓ ↑ → End`) on the right home row, one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod), `Del` on the outer key, window/monitor management, workspaces (`⌥1..4`, add one-shot Shift to move a window). `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`): the key only sends the chord, AeroSpace (`✦F` fullscreen, `✦T` float, `✦W` close, `✦K` previous window) and neru (`✦S` scroll, `✦Spc` hints, `✦G` grid, `✦C` recursive grid) bind it. `Clip` = Vorssaint clipboard (`Ctrl+Alt+Cmd+V`).
 
 ```
-left:  ·    ·   ⌥F   ·   ⌥P  ⌥V    |  right:  ·   ⌥1  ⌥2  ⌥3  ⌥4   ·
-     Del  Alt  Sft  Ctl  Gui  ⌘⇧S  |         Home  ←   ↓   ↑   →  End
-       ·    ·  ⌘⇧G  ⌥→   ·    ·    |          ·   ⌥C ⌘Spc  ⌥K  Mon WinMon
-thumbs:  ·    ·    ·    ·          |   ·  ⌘⇧S  ⌘⇧Spc  ⌘⇧C
+left:  ·    ·   ✦F   ·  Clip  ✦T   |  right:  ·   ⌥1  ⌥2  ⌥3  ⌥4   ·
+     Del  Alt  Sft  Ctl  Gui  Hyp   |         Home  ←   ↓   ↑   →  End
+       ·    ·   ✦G  ⌥→   ·    ·    |          ·   ✦W ⌘Spc  ✦K  Mon WinMon
+thumbs:  ·    ·    ·    ·          |   ·   ✦S  ✦Spc   ✦C
 ```
 
 **NUM** (one-shot from `OSL/N`, double-tap locked from `OSL/N`, or NUMWORD combo) — numpad-style digits (`6 4 0 2` / `8` and `3 1 5 7` / `9`), `+` on right home pinky, `.`/`SPC`/`BSPC`/`-` on thumbs. The physical `S`+`N` Escape combo closes a locked NUM layer. The right top row provides macOS consumer controls (`Mute`, `Vol-`, `Bri-`, `Bri+`, `Vol+`), and the right bottom row provides media transport. `QK_BOOT` is deliberately left off — `reflash.sh` enters bootloader over raw HID (falling back to the physical board button), so a keymap bootloader key is only accidental-trigger risk.
