@@ -2,7 +2,7 @@
 # Regenerate: uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg
 draw_config:
   dark_mode: auto
-  footer_text: "✦ = Hyper (⌃⌥⇧⌘). NAV keys send a chord; AeroSpace/neru/Vorssaint bind it. Workspaces stay ⌥ so ⇧ can move windows."
+  footer_text: "✦ = Hyper. NAV sends the chord, the app binds it."
 layers:
   base:
     - [{t: NUM, h: one-shot}, J, F, M, P, V,   {t: Scrn, h: ⌃⌥⌘4}, {t: ., s: "~"}, {t: /, s: "&"}, {t: "?", s: "!"}, "'", {t: _, s: "`"}]
