@@ -58,17 +58,19 @@
 (defalias
   ;; Cyrillic: letter + REP = Tajik/Russian letter macOS puts behind Option
   ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ) or on digit keys (ч->ҷ я->ю).
+  ;; release-key: on a fast roll the letter is still held, so Option+letter
+  ;; would be swallowed as a repeat.
   rep (switch
-    ((and (input virtual cyr) (key-history i 1))) (macro bspc A-i) break
-    ((and (input virtual cyr) (key-history u 1))) (macro bspc A-u) break
-    ((and (input virtual cyr) (key-history g 1))) (macro bspc A-g) break
-    ((and (input virtual cyr) (key-history z 1))) (macro bspc A-z) break
-    ((and (input virtual cyr) (key-history e 1))) (macro bspc A-e) break
-    ((and (input virtual cyr) (key-history w 1))) (macro bspc A-y) break
-    ((and (input virtual cyr) (key-history t 1))) (macro bspc A-w) break
-    ((and (input virtual cyr) (key-history ] 1))) (macro bspc A-h) break
-    ((and (input virtual cyr) (key-history c 1))) (macro bspc 2) break
-    ((and (input virtual cyr) (key-history / 1))) (macro bspc 3) break
+    ((and (input virtual cyr) (key-history i 1))) (multi (release-key i) (macro bspc A-i)) break
+    ((and (input virtual cyr) (key-history u 1))) (multi (release-key u) (macro bspc A-u)) break
+    ((and (input virtual cyr) (key-history g 1))) (multi (release-key g) (macro bspc A-g)) break
+    ((and (input virtual cyr) (key-history z 1))) (multi (release-key z) (macro bspc A-z)) break
+    ((and (input virtual cyr) (key-history e 1))) (multi (release-key e) (macro bspc A-e)) break
+    ((and (input virtual cyr) (key-history w 1))) (multi (release-key w) (macro bspc A-y)) break
+    ((and (input virtual cyr) (key-history t 1))) (multi (release-key t) (macro bspc A-w)) break
+    ((and (input virtual cyr) (key-history ] 1))) (multi (release-key ]) (macro bspc A-h)) break
+    ((and (input virtual cyr) (key-history c 1))) (multi (release-key c) (macro bspc 2)) break
+    ((and (input virtual cyr) (key-history / 1))) (multi (release-key /) (macro bspc 3)) break
     () rpt break)
   ;; layer holds / one-shots
   osl    (one-shot 65535 (layer-while-held num))         ;; OSL(_NUM)

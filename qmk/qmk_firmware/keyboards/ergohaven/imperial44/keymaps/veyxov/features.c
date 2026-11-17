@@ -80,6 +80,10 @@ static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed && get_highest_layer(default_layer_state) == _CYR) {
                 uint16_t target = cyr_rep_target(get_last_keycode());
                 if (target != KC_NO) {
+                    uint16_t last = get_last_keycode();
+                    // On a fast roll the letter is still held; release it or the
+                    // host ignores the Option+letter press as a repeat.
+                    if (IS_BASIC_KEYCODE(last)) unregister_code(last);
                     tap_code(KC_BSPC);
                     tap_code16(target);
                     set_last_keycode(target);
