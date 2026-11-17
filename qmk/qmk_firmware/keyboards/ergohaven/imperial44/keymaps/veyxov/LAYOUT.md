@@ -44,7 +44,7 @@ right: . / ? ' _  /  , A E I H  /  - U O Y K
 
 **CYR** is the second base layer for the macOS Russian–Tajik Phonetic input source. Its physical letter keycodes currently match BASE, so macOS still performs the Cyrillic mapping. This separate layer leaves room for Cyrillic-specific keys and adaptives later. The `S`+`D` combo switches both the QMK base layer and macOS input source with `Ctrl+Space`; QMK starts in English after power-up. If the OS input source changes on its own, the two can drift until the next `S`+`D`; the firmware also accepts `SETLANG0`/`SETLANG1` over Raw HID from a host helper (not currently installed).
 
-English adaptive pairs are disabled on CYR. Custom Shift mappings and all combos work on both base layers. NAV, NUM, and SYM work over either base layer.
+English adaptive pairs are disabled on CYR. On CYR, a letter then `REP` swaps it for the letter macOS hides behind Option or a digit key: `и→ӣ у→ӯ г→ғ з→ж е→ё ш→щ т→ц ь→ъ ч→ҷ я→ю`. `J`+`F` gives `э` and `F`+`M` gives `ь` (the RussianTajikPhonetic keylayout maps them to Q and `]`). Custom Shift mappings and all combos work on both base layers. NAV, NUM, and SYM work over either base layer.
 
 **NAV** (hold `T`) — arrow cluster (`Home ← ↓ ↑ → End`) on the right home row, one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod), `Del` on the outer key, window/monitor management, workspaces (`⌥1..4`, add one-shot Shift to move a window). `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`): the key only sends the chord, AeroSpace (`✦F` fullscreen, `✦T` float, `✦W` close, `✦K` previous window) and neru (`✦S` scroll, `✦Spc` hints, `✦G` grid, `✦C` recursive grid) bind it. `Clip` = Vorssaint clipboard (`Ctrl+Alt+Cmd+V`).
 
@@ -77,7 +77,7 @@ thumbs:  ·    ·    ·    ·          |   ·   ✦S  ✦Spc   ✦C
 |---|---|---|
 | `M`+`P` | `Z` | BASE, CYR |
 | `J`+`F` | `Q` | BASE, CYR |
-| `F`+`M` | `qu` (string) | BASE, CYR |
+| `F`+`M` | `qu` (string); `ь` on CYR | BASE, CYR |
 | `E`+`I` | Enter | BASE, CYR |
 | `S`+`N` | Esc | BASE, CYR, NUM |
 | `N`+`D` | Tab | BASE, CYR |

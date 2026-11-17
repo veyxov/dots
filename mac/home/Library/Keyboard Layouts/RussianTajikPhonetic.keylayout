@@ -48,6 +48,7 @@
             <key code="9" output="в" /> <!-- V -->
             <key code="11" output="б" /> <!-- B -->
             <!-- code 12 (Q) intentionally undefined, matches source's disabled AD01 -->
+            <key code="12" output="э" /> <!-- Q -->
             <key code="13" output="ш" /> <!-- W -->
             <key code="14" output="е" /> <!-- E -->
             <key code="15" output="р" /> <!-- R -->
@@ -65,7 +66,7 @@
             <key code="27" output="-" />
             <key code="28" output="8" />
             <key code="29" output="0" />
-            <key code="30" output="ҳ" /> <!-- ] -->
+            <key code="30" output="ь" /> <!-- ] -->
             <key code="31" output="о" /> <!-- O -->
             <key code="32" output="у" /> <!-- U -->
             <key code="33" output="и" /> <!-- [ -->
@@ -110,6 +111,7 @@
             <key code="8" output="Ч" />
             <key code="9" output="В" />
             <key code="11" output="Б" />
+            <key code="12" output="Э" /> <!-- Q -->
             <key code="13" output="Ш" />
             <key code="14" output="Е" />
             <key code="15" output="Р" />
@@ -127,7 +129,7 @@
             <key code="27" output="_" />
             <key code="28" output="*" />
             <key code="29" output=")" />
-            <key code="30" output="Ҳ" />
+            <key code="30" output="Ь" />
             <key code="31" output="О" />
             <key code="32" output="У" />
             <key code="33" output="И" />
@@ -172,6 +174,7 @@
             <key code="8" output="ч" /> <!-- C (no L3 in source, falls back) -->
             <key code="9" output="в" /> <!-- V -->
             <key code="11" output="б" /> <!-- B (no L3 in source, falls back) -->
+            <key code="12" output="э" /> <!-- Q -->
             <key code="13" output="ц" /> <!-- W -->
             <key code="14" output="ё" /> <!-- E -->
             <key code="15" output="р" /> <!-- R -->
@@ -234,6 +237,7 @@
             <key code="8" output="Ч" />
             <key code="9" output="В" />
             <key code="11" output="Б" />
+            <key code="12" output="Э" /> <!-- Q -->
             <key code="13" output="Ц" />
             <key code="14" output="Ё" />
             <key code="15" output="Р" />

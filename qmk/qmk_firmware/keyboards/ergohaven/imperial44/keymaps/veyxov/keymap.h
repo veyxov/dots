@@ -6,6 +6,7 @@ enum custom_keycodes {
     LANG_SW = SAFE_RANGE,
     NUMWORD,
     REP,
+    QU_SOFT, // "qu" on BASE, ь on CYR
 };
 
 #define LTNAV LT(_NAV, KC_T)

@@ -10,6 +10,27 @@
 #define LANGUAGE_ARG (sizeof(LANGUAGE_MAGIC) - 1)
 #define RAW_HID_REPORT_SIZE 32
 
+// CYR: letter + REP gives the Tajik/Russian letter macOS hides behind Option
+// (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ) or on digit keys (ч->ҷ я->ю).
+static uint16_t cyr_rep_target(uint16_t last) {
+    switch (last) {
+        case KC_I: return A(KC_I);
+        case KC_U: return A(KC_U);
+        case KC_G: return A(KC_G);
+        case KC_Z: return A(KC_Z);
+        case KC_E: return A(KC_E);
+        case KC_W: return A(KC_Y);
+        case KC_T:
+        case LTNAV: return A(KC_W);
+        case QU_SOFT: return A(KC_H);
+        case KC_C: return KC_2;
+        case KC_SLSH: return KC_3;
+        default: return KC_NO;
+    }
+}
+
+static bool cyr_rep_used;
+
 static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
     // Escape also clears a NUM layer locked by double-tapping OSL(_NUM).
     // reset_oneshot_layer() only clears one-shot bookkeeping; layer_off() is
@@ -46,7 +67,30 @@ static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
         case NUMWORD:
             if (record->event.pressed) layer_invert(_NUM);
             return false;
+        case QU_SOFT:
+            if (record->event.pressed) {
+                if (get_highest_layer(default_layer_state) == _CYR) {
+                    tap_code(KC_RBRC);
+                } else {
+                    SEND_STRING("qu");
+                }
+            }
+            return false;
         case REP:
+            if (record->event.pressed && get_highest_layer(default_layer_state) == _CYR) {
+                uint16_t target = cyr_rep_target(get_last_keycode());
+                if (target != KC_NO) {
+                    tap_code(KC_BSPC);
+                    tap_code16(target);
+                    set_last_keycode(target);
+                    cyr_rep_used = true;
+                    return false;
+                }
+            }
+            if (!record->event.pressed && cyr_rep_used) {
+                cyr_rep_used = false;
+                return false;
+            }
             if (!record->event.pressed) {
                 keyevent_t press_event = record->event;
                 press_event.pressed = true;

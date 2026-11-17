@@ -57,6 +57,20 @@
 (deftemplate ex (k) (multi $k (layer-switch base)))
 
 (defalias
+  ;; Cyrillic: letter + REP = Tajik/Russian letter macOS puts behind Option
+  ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ) or on digit keys (ч->ҷ я->ю).
+  rep (switch
+    ((and (input virtual cyr) (key-history i 1))) (macro bspc A-i) break
+    ((and (input virtual cyr) (key-history u 1))) (macro bspc A-u) break
+    ((and (input virtual cyr) (key-history g 1))) (macro bspc A-g) break
+    ((and (input virtual cyr) (key-history z 1))) (macro bspc A-z) break
+    ((and (input virtual cyr) (key-history e 1))) (macro bspc A-e) break
+    ((and (input virtual cyr) (key-history w 1))) (macro bspc A-y) break
+    ((and (input virtual cyr) (key-history t 1))) (macro bspc A-w) break
+    ((and (input virtual cyr) (key-history ] 1))) (macro bspc A-h) break
+    ((and (input virtual cyr) (key-history c 1))) (macro bspc 2) break
+    ((and (input virtual cyr) (key-history / 1))) (macro bspc 3) break
+    () rpt break)
   ;; layer holds / one-shots
   osl    (one-shot 65535 (layer-while-held num))         ;; OSL(_NUM)
   ;; T straight after REP stays a plain tap (QMK repeat-guard); input-history
@@ -130,7 +144,7 @@
 (defchordsv2
   (4 5)   (multi z @exnw)              20 first-release (nav sym)                       ;; mp -> z
   (2 3)   (multi q @exnw)              20 first-release (nav sym)                       ;; jf -> q
-  (3 4)   (multi (macro q u) @exnw)    20 first-release (nav sym)                       ;; fm -> "qu"
+  (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 20 first-release (nav sym)                       ;; fm -> "qu", ь in Cyrillic
   (p [)   ret            20 first-release (nav num numw)                                ;; ei -> enter, () -> enter
   (w e)   esc            20 first-release (nav sym num numw)                            ;; sn -> esc
   (w r)   (multi C-spc (on-press toggle-virtualkey cyr)) 20 first-release (nav sym num numw)                            ;; sd -> lang switch (ctrl+space)
@@ -154,7 +168,7 @@
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
   @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      k      XX
-  XX rpt  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght XX
+  XX @rep  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght XX
   @cmdl
   XX   XX   XX   XX
 )

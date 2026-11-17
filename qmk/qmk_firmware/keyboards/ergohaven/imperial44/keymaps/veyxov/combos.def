@@ -1,6 +1,6 @@
 COMB(mp_z, KC_Z, KC_M, KC_P)
 COMB(jf_q, KC_Q, KC_J, KC_F)
-SUBS(fm_qu, "qu", KC_F, KC_M)
+COMB(fm_qu, QU_SOFT, KC_F, KC_M)
 
 COMB(ei_enter, KC_ENT, KC_E, KC_I)
 COMB(sn_esc, KC_ESC, KC_S, KC_N)
