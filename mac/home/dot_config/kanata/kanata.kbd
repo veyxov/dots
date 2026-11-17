@@ -41,8 +41,7 @@
   left down up rght
 )
 
-;; On while macOS is in Cyrillic (flipped by the sd combo, like QMK's CYR
-;; layer). Drifts if the input source is changed some other way.
+;; Held by kanata-lang-sync (lang-sync.swift) while macOS is in Cyrillic.
 (defvirtualkeys cyr XX)
 
 ;; One adaptive-key case: fire $out when the previous emitted key was $prior
@@ -147,7 +146,7 @@
   (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 20 first-release (nav sym)                       ;; fm -> "qu", ь in Cyrillic
   (p [)   ret            20 first-release (nav num numw)                                ;; ei -> enter, () -> enter
   (w e)   esc            20 first-release (nav sym num numw)                            ;; sn -> esc
-  (w r)   (multi C-spc (on-press toggle-virtualkey cyr)) 20 first-release (nav sym num numw)                            ;; sd -> lang switch (ctrl+space)
+  (w r)   C-spc          20 first-release (nav sym num numw)                            ;; sd -> lang switch (ctrl+space)
   (e r)   tab            20 first-release (nav sym num numw)                            ;; nd -> tab
   (o p)   A-bspc         20 first-release (nav sym num numw)                            ;; ae -> word-bspc
   (a s)   (switch ((layer numw)) (multi M-c @exnw) break

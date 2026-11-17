@@ -1,0 +1,8 @@
+#!/bin/sh
+# lang-sync.swift hash: {{ include "dot_config/kanata/lang-sync.swift" | sha256sum }}
+set -e
+mkdir -p "$HOME/.local/bin"
+swiftc -O "$HOME/.config/kanata/lang-sync.swift" -o "$HOME/.local/bin/kanata-lang-sync"
+plist="$HOME/Library/LaunchAgents/com.veyxov.kanata-lang-sync.plist"
+launchctl bootout "gui/$(id -u)" "$plist" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$plist"
