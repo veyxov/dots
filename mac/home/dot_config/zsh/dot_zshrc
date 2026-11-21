@@ -109,7 +109,8 @@ y() {
 }
 
 # Bug-bounty engagement scaffolding (bug-bounty-claude-skills)
-[[ -r ~/.claude/scripts/hunt.sh ]] && source ~/.claude/scripts/hunt.sh
+alias claude-sec='CLAUDE_CONFIG_DIR=~/.claude-sec claude'
+[[ -r ~/.claude-sec/scripts/hunt.sh ]] && source ~/.claude-sec/scripts/hunt.sh
 
 [[ -r ${ZDOTDIR:-$HOME}/.p10k.zsh ]] && source ${ZDOTDIR:-$HOME}/.p10k.zsh
 
