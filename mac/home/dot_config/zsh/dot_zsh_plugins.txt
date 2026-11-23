@@ -1,4 +1,4 @@
 Aloxaf/fzf-tab
 zsh-users/zsh-autosuggestions
 zdharma-continuum/fast-syntax-highlighting
-romkatv/powerlevel10k
+sindresorhus/pure kind:fpath

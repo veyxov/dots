@@ -1,8 +1,3 @@
-# p10k instant prompt: keep above anything that may print or prompt
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 typeset -U path PATH
@@ -53,6 +48,10 @@ source <(fzf --zsh) # Ctrl-T: fuzzy insert file, Alt-C: fuzzy cd, Ctrl-R: fuzzy 
 # Antidote also rebuilds the static bundle when its plugin cache is cleared.
 source "$HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh"
 antidote load
+
+# Pure prompt; no background git fetch, matching the old p10k behaviour
+PURE_GIT_PULL=0
+autoload -Uz promptinit && promptinit && prompt pure
 
 # init output is static per binary version — cache it instead of forking 3 tools every shell
 _cached_init() {
@@ -111,6 +110,3 @@ y() {
 # Bug-bounty engagement scaffolding (bug-bounty-claude-skills)
 alias claude-sec='CLAUDE_CONFIG_DIR=~/.claude-sec claude'
 [[ -r ~/.claude-sec/scripts/hunt.sh ]] && source ~/.claude-sec/scripts/hunt.sh
-
-[[ -r ${ZDOTDIR:-$HOME}/.p10k.zsh ]] && source ${ZDOTDIR:-$HOME}/.p10k.zsh
-
