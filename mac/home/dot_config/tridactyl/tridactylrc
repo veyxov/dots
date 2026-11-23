@@ -1,5 +1,5 @@
 " General Settings
-set theme midnight
+colourscheme kanagawa
 set hintchars nerisadt
 set hintfiltermode vimperator-reflow
 

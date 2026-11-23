@@ -7,19 +7,21 @@ passthrough_unbounded_keys_blacklist = []
 hide_overlay_in_screen_share = true
 shell = { darwin = ["/bin/zsh", "-lc"] }   # 1.60+: per-platform; unnamed platforms keep their default
 
+# Kanagawa Lotus
 [theme.light]
-surface = "#EEF2FF"
-accent = "#465FBC"
-accent_alt = "#0B2377"
-on_accent_alt = "#F8FAFF"
-text = "#17327A"
+surface = "#F2ECBC"
+accent = "#624C83"
+accent_alt = "#4D699B"
+on_accent_alt = "#F2ECBC"
+text = "#545464"
 
+# Kanagawa Wave
 [theme.dark]
-surface = "#0A1338"
-accent = "#6E82D6"
-accent_alt = "#8FA2F0"
-on_accent_alt = "#081022"
-text = "#E8EEFF"
+surface = "#1F1F28"
+accent = "#957FB8"
+accent_alt = "#7E9CD8"
+on_accent_alt = "#1F1F28"
+text = "#DCD7BA"
 
 [hotkeys]
 "Primary+Ctrl+Option+Shift+Space" = "hints --action left_click"

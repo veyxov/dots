@@ -1,0 +1,139 @@
+/* Kanagawa for Tridactyl: midnight's layout with Kanagawa Wave colors.
+   Hints sit on the page, so they follow light/dark (Lotus); the command line stays Wave. */
+:root {
+    --tridactyl-font-family: "San Francisco", sans-serif;
+    --tridactyl-bg: #1f1f28;
+    --tridactyl-fg: #dcd7ba;
+
+    --tridactyl-status-font-size: 12px;
+    --tridactyl-status-font-family: "CommitMono Nerd Font Mono", "San Francisco";
+    --tridactyl-status-font-bg: var(--tridactyl-cmdl-bg);
+    --tridactyl-status-border: 2px solid #16161d;
+    --tridactyl-status-border-radius: 4px;
+
+    --tridactyl-header-font-size: 16px;
+
+    --tridactyl-of-fg: #1f1f28;
+    --tridactyl-of-bg: #957fb8;
+
+    --tridactyl-hintspan-fg: #1f1f28;
+    --tridactyl-hintspan-bg: #957fb8;
+
+    --tridactyl-hint-active-fg: #1f1f28;
+    --tridactyl-hint-active-bg: #98bb6c;
+    --tridactyl-hint-active-outline: 1px solid #16161d;
+
+    --tridactyl-hint-bg: rgba(149, 127, 184, 0.2);
+    --tridactyl-hint-outline: 1px solid var(--tridactyl-hintspan-bg);
+
+    --tridactyl-cmdl-font-size: 1.5rem;
+    --tridactyl-cmplt-option-height: 1.9em;
+
+    --tridactyl-border-radius: 4px;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not(.TridactylOwnNamespace) {
+        --tridactyl-hintspan-fg: #f2ecbc;
+        --tridactyl-hintspan-bg: #624c83;
+        --tridactyl-hint-active-fg: #f2ecbc;
+        --tridactyl-hint-active-bg: #6f894e;
+        --tridactyl-hint-bg: rgba(98, 76, 131, 0.15);
+    }
+}
+
+:root.TridactylOwnNamespace {
+    scrollbar-width: thin;
+}
+
+:root.TridactylOwnNamespace a {
+    color: #7fb4ca;
+}
+
+:root.TridactylOwnNamespace code {
+    background-color: #2a2a37;
+    padding: 3px 7px;
+}
+
+:root #command-line-holder {
+    order: 1;
+}
+
+:root #command-line-holder,
+:root #tridactyl-input {
+    border-radius: var(--tridactyl-border-radius) !important;
+}
+
+:root #tridactyl-colon::before {
+    content: "";
+}
+
+:root #tridactyl-input {
+    width: 96%;
+    padding: 1rem;
+}
+
+:root #completions table {
+    table-layout: fixed;
+    padding: 1rem;
+    padding-top: 0;
+}
+
+:root #completions > div {
+    max-height: calc(20 * var(--tridactyl-cmplt-option-height));
+    min-height: calc(10 * var(--tridactyl-cmplt-option-height));
+}
+
+:root #completions {
+    border: none !important;
+    font-family: var(--tridactyl-font-family);
+    order: 2;
+    margin-top: 10px;
+    border-radius: var(--tridactyl-border-radius);
+}
+
+:root #completions .HistoryCompletionSource table {
+    width: 100%;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+:root #completions .BufferCompletionSource table {
+    width: unset;
+    font-size: unset;
+    border-spacing: unset;
+    table-layout: unset;
+}
+
+:root #completions table tr .title {
+    width: 50%;
+}
+
+:root #completions tr .documentation {
+    white-space: nowrap;
+    overflow: auto;
+    text-overflow: ellipsis;
+}
+
+:root #completions .sectionHeader {
+    background: transparent;
+    padding: 1rem 1rem 0.4rem !important;
+}
+
+:root #cmdline_iframe {
+    position: fixed !important;
+    bottom: unset;
+    top: 25% !important;
+    left: 10% !important;
+    z-index: 2147483647 !important;
+    width: 80% !important;
+    filter: drop-shadow(0px 0px 20px #000000) !important;
+    color-scheme: only light; /* Prevent Firefox from adding a white background on dark-mode sites */
+}
+
+:root .TridactylStatusIndicator {
+    position: fixed !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    padding: 5px !important;
+}
