@@ -38,6 +38,7 @@ configuration. Neovim's configuration is maintained in a separate repository.
 brew bundle --file mac/Brewfile       # macOS packages
 ./install.sh                         # select the OS source and apply dotfiles
 ya pkg install                        # yazi plugins and flavors from package.toml
+brew services start colima            # Docker engine VM at login (vz, virtiofs, Rosetta; see below)
 
 # Explicit source roots; use the one for the current operating system.
 chezmoi -S "$HOME/dots/mac/home" diff
@@ -48,6 +49,10 @@ chezmoi -S "$HOME/dots/linux/home" apply
 
 Edit the source tree for the target OS, then use the matching explicit
 `chezmoi -S ... apply` command.
+
+Docker runs in Colima. Create the VM once with
+`colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 8 --disk 80`;
+`brew services start colima` then reuses that config at every login.
 
 ## Maintenance and discoveries
 
