@@ -1,0 +1,25 @@
+# Port of kitty/themes/glass-light.conf; contrast tuned for 0.82 background opacity.
+background = #f6f8fa
+foreground = #1f2328
+selection-background = #b6d4fe
+selection-foreground = #1f2328
+cursor-color = #0550ae
+cursor-text = #f6f8fa
+palette = 0=#24292f
+palette = 1=#a0231b
+palette = 2=#116329
+palette = 3=#7d4e00
+palette = 4=#0550ae
+palette = 5=#5f36b0
+palette = 6=#0b5f66
+palette = 7=#4b535c
+palette = 8=#656d76
+palette = 9=#b91c25
+palette = 10=#146c2e
+palette = 11=#7a5000
+palette = 12=#0757b8
+palette = 13=#6e3fc9
+palette = 14=#126a70
+palette = 15=#424a53
+palette = 16=#a04000
+palette = 17=#a40e26

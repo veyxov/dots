@@ -27,6 +27,7 @@ cask "dotnet-sdk"
 cask "firefox"
 cask "fluidvoice"
 cask "debugtheworldbot/keystats/keystats", trusted: true
+cask "ghostty"
 cask "kitty"
 cask "not-in-stock/tap/kanata-bar", trusted: true
 cask "monitorcontrol"
