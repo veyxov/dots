@@ -74,6 +74,7 @@ _cached_init() {
 }
 _cached_init zoxide
 _cached_init atuin
+(( $+commands[mise] )) && eval "$(mise activate zsh)" # per-directory tool versions and tasks
 
 alias claudepersonal="CLAUDE_CONFIG_DIR=~/.claude-personal claude"
 alias nd="zi"

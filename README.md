@@ -25,7 +25,10 @@ The repo lives at `~/dots`. That path is fixed: `hyprland.lua` calls the
     - `defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults; run
       manually with `./mac/macos/defaults.sh`.
 - `linux/` — Arch Linux:
-  - `home/` — Linux chezmoi source state.
+  - `home/` — Linux chezmoi source state. Hyprland (`hypr/hyprland.lua`) is the
+    daily compositor; `niri/config.kdl` is a trial port with the same keys
+    (`sudo pacman -S niri xwayland-satellite`, `niri validate`, then pick niri
+    at login).
   - `pkglist.txt` — explicit package list, rewritten by the pacman hook.
     Restore with `yay -S --needed - < linux/pkglist.txt`.
   - `pacman/etc/pacman.d/hooks/pkglist.hook` — manual install into `/etc`

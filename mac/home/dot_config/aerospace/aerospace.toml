@@ -1,6 +1,9 @@
 config-version = 2
 start-at-login = true
 
+# Focus border (JankyBorders), Kanagawa blue on the focused window
+after-startup-command = ['exec-and-forget borders active_color=0xff7e9cd8 inactive_color=0xff54546d width=4.0']
+
 # Workspaces that stay alive even when empty and invisible
 persistent-workspaces = ["1", "2", "3", "4"]
 
