@@ -2,7 +2,7 @@
 
 Scope: current official Hands Down material and the requested
 [`neonfuzz/HandsDown`](https://github.com/neonfuzz/HandsDown) history, compared
-with this keymap's four-layer firmware. This is research only; no firmware is
+with this keymap's six-layer firmware. This is research only; no firmware is
 changed.
 
 ## Result

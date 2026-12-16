@@ -9,23 +9,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         OSL(_NUM), KC_J,    KC_F,    KC_M,    KC_P,    KC_V,       SCRNSHT, KC_DOT,  KC_SLSH, S(KC_SLSH), KC_QUOT, S(KC_MINS),
         KC_BSPC,   KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
-        HYPR_HD,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
-                            REP,     LTNAV,   OS_SFT,  KC_TAB,     OS_LOCK, CTL_LFT, SYM_SPC, ALT_RGT
+        KC_HYPR,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
+                            REP,     LTNAV,   OS_SFT,  KC_TAB,     WIN_TAB, CTL_LFT, SYM_SPC, ALT_RGT
     ),
 
-    // macOS maps these physical keycodes through Russian-Tajik Phonetic.
-    // Keep this layer explicit so Cyrillic-specific keys can diverge later.
+    // Default layer while macOS is on RussianTajikPhonetic2: same keycodes as BASE,
+    // except / is its own key here so Shift+я stays Я (key_overrides below).
+    // The symbol keys that type letters in Cyrillic get Left Option in features.c.
     [_CYR] = LAYOUT(
-        OSL(_NUM), KC_J,    KC_F,    KC_M,    KC_P,    KC_V,       SCRNSHT, KC_DOT,  KC_SLSH, S(KC_SLSH), KC_QUOT, S(KC_MINS),
-        KC_BSPC,   KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
-        HYPR_HD,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
-                            REP,     LTNAV,   OS_SFT,  KC_TAB,     OS_LOCK, CTL_LFT, SYM_SPC, ALT_RGT
+        _______, _______, _______, _______, _______, _______,     _______, _______, KC_SLSH, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______,
+                          _______, _______, _______, _______,     _______, _______, _______, _______
     ),
 
     [_NAV] = LAYOUT(
-        _______, _______,    HYPR(KC_F), _______,    CLIP,    HYPR(KC_T),  _______, A(KC_1),    A(KC_2),      A(KC_3),    A(KC_4), _______,
+        _______, G(KC_Z),    C(S(KC_TAB)), C(KC_TAB), CLIP,    G(S(KC_Z)),  _______, MS_WHLL,    MS_WHLD,      MS_WHLU,    MS_WHLR, _______,
         KC_DEL,  OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_HYPR),  KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
-        _______, _______,    HYPR(KC_G), A(KC_RGHT), _______, _______,     _______, HYPR(KC_W), G(KC_SPC),    HYPR(KC_K), MON_TOG, MON_MOV,
+        _______, MS_BTN2,    G(KC_LBRC), A(KC_RGHT), G(KC_RBRC), _______,     _______, HYPR(KC_W), G(KC_SPC),    XXXXXXX,    XXXXXXX, XXXXXXX,
                              _______,    _______,    _______, _______,     _______, HYPR(KC_S), HYPR(KC_SPC), HYPR(KC_C)
     ),
 
@@ -37,27 +38,53 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_SYM] = LAYOUT(
-        _______, KC_QUOT, S(KC_COMM), S(KC_DOT), S(KC_QUOT), _______,     KC_DOT,    S(KC_7), KC_RBRC,    KC_LBRC,    S(KC_5), _______,
-        _______, S(KC_1), KC_MINS,    S(KC_EQL), KC_EQL,     S(KC_3),     KC_0,      KC_SCLN, S(KC_0),    S(KC_9),    S(KC_4), _______,
-        _______, S(KC_6), KC_SLSH,    S(KC_2),   KC_BSLS,    _______,     S(KC_GRV), S(KC_8), S(KC_RBRC), S(KC_LBRC), S(KC_2), _______,
-                          KC_BSPC,    KC_SPC,    KC_ENT,     _______,     _______,   _______, _______,    _______
+        _______, KC_QUOT, S(KC_COMM), S(KC_DOT), S(KC_EQL),  _______,     KC_DOT,    S(KC_7), KC_RBRC,    KC_LBRC,    S(KC_5), _______,
+        _______, S(KC_1), KC_MINS,    S(KC_QUOT), KC_EQL,     S(KC_3),     KC_0,      KC_SCLN, S(KC_0),    S(KC_9),    S(KC_4), _______,
+        _______, S(KC_6), KC_SLSH,    S(KC_2),   KC_BSLS,    _______,     S(KC_GRV), S(KC_8), S(KC_RBRC), S(KC_LBRC), KC_GRV,  _______,
+                          KC_BSPC,    KC_SPC,    S(KC_ENT),  _______,     _______,   _______, _______,    _______
+    ),
+
+    // Hold the WIN thumb. Mirrors the laptop's WIN layer: Cmd+1..4, workspaces (+ one-shot Shift = move),
+    // monitor focus/move, move window (arrows) and resize, AeroSpace and Neru Hyper keys, Lock on the outer key.
+    [_WIN] = LAYOUT(
+        OS_LOCK, G(KC_1),    G(KC_2),    G(KC_3),    G(KC_4),    MON_MOV,     XXXXXXX,       XXXXXXX,          XXXXXXX,          XXXXXXX,        XXXXXXX,          XXXXXXX,
+        XXXXXXX, A(KC_1),    A(KC_2),    A(KC_3),    A(KC_4),    MON_TOG,     C(A(KC_MINS)), C(A(S(KC_LEFT))), C(A(S(KC_DOWN))), C(A(S(KC_UP))), C(A(S(KC_RGHT))), C(A(KC_EQL)),
+        XXXXXXX, XXXXXXX,    HYPR(KC_T), HYPR(KC_F), HYPR(KC_A), C(KC_TAB),   HYPR(KC_S),    HYPR(KC_C),       HYPR(KC_B),       HYPR(KC_V),     HYPR(KC_M),       HYPR(KC_G),
+                             HYPR(KC_K), HYPR(KC_J), _______,    A(KC_TAB),   _______,       XXXXXXX,          XXXXXXX,          XXXXXXX
     ),
 };
 
-const custom_shift_key_t custom_shift_keys[] = {
-    {KC_DOT,     S(KC_GRV)},  // . -> ~
-    {KC_SLSH,    S(KC_7)},    // / -> &
-    {S(KC_SLSH), S(KC_1)},    // ? -> !
-    {KC_COMM,    S(KC_BSLS)}, // , -> |
-    {S(KC_MINS), KC_GRV},     // _ -> `
-    {KC_MINS,    S(KC_EQL)},  // - -> +
-    {S(KC_SCLN), KC_SCLN},    // : -> ;
+// Shifted punctuation. Every layer, except that Shift+я on CYR stays Я.
+static const key_override_t dot_tilde   = ko_make_basic(MOD_MASK_SHIFT, KC_DOT, S(KC_GRV));
+static const key_override_t slash_amp   = ko_make_with_layers(MOD_MASK_SHIFT, KC_SLSH, S(KC_7), ~((layer_state_t)1 << _CYR));
+static const key_override_t ques_exclam = ko_make_basic(MOD_MASK_SHIFT, S(KC_SLSH), S(KC_1));
+static const key_override_t comma_pipe  = ko_make_basic(MOD_MASK_SHIFT, KC_COMM, S(KC_BSLS));
+static const key_override_t unds_grave  = ko_make_basic(MOD_MASK_SHIFT, S(KC_MINS), KC_GRV);
+static const key_override_t minus_plus  = ko_make_basic(MOD_MASK_SHIFT, KC_MINS, S(KC_EQL));
+static const key_override_t colon_semi  = ko_make_basic(MOD_MASK_SHIFT, S(KC_SCLN), KC_SCLN);
+
+const key_override_t *key_overrides[] = {
+    &dot_tilde, &slash_amp, &ques_exclam, &comma_pipe, &unds_grave, &minus_plus, &colon_semi,
 };
 // clang-format on
 
-// CUSTOM_SHIFT_KEYS_LAYER_MASK in config.h and the RGB layer indices in
-// display.c both assume this order.
-_Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4, "Update custom Shift layer mask");
+// The RGB layer list and OLED layer names in display.c assume this order.
+_Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4 && _WIN == 5, "Update display.c");
+
+// Rare chords get 35 ms (fewer accidental fires); everything else keeps COMBO_TERM.
+// Names come from combos.def. Kanata equivalents: (2 3) (3 4) (0 -) (- =) (a s d) (o p [).
+uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
+    switch (combo_index) {
+        case jf_q:
+        case fm_qu:
+        case pg_up:
+        case pg_dw:
+        case glc_all:
+        case aei_scol:
+            return 35;
+    }
+    return COMBO_TERM;
+}
 
 void keyboard_post_init_user(void) {
     display_init();

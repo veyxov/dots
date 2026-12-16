@@ -6,4 +6,5 @@ enum layers {
     _NAV,
     _NUM,
     _SYM,
+    _WIN,
 };

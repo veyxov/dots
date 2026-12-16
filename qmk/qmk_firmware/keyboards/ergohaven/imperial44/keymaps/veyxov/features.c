@@ -10,26 +10,46 @@
 #define LANGUAGE_ARG (sizeof(LANGUAGE_MAGIC) - 1)
 #define RAW_HID_REPORT_SIZE 32
 
+static bool cyrillic(void) {
+    return get_highest_layer(default_layer_state) == _CYR;
+}
+
 // CYR: letter + REP gives the Tajik/Russian letter macOS hides behind Option
-// (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ) or on digit keys (ч->ҷ я->ю).
+// (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ ч->ҷ я->ю). Needs RussianTajikPhonetic2:
+// з is on the ' key (its ж stays on Option+z), ҷ on Option+c, ю on Option+.
 static uint16_t cyr_rep_target(uint16_t last) {
     switch (last) {
         case KC_I: return A(KC_I);
         case KC_U: return A(KC_U);
         case KC_G: return A(KC_G);
-        case KC_Z: return A(KC_Z);
+        case KC_QUOT: return A(KC_Z);
         case KC_E: return A(KC_E);
         case KC_W: return A(KC_Y);
         case KC_T:
         case LTNAV: return A(KC_W);
         case QU_SOFT: return A(KC_H);
-        case KC_C: return KC_2;
-        case KC_SLSH: return KC_3;
+        case KC_C: return A(KC_C);
+        case KC_SLSH: return A(KC_DOT);
         default: return KC_NO;
     }
 }
 
-static bool cyr_rep_used;
+// CYR: Phonetic 2 types з я ь (З Я Ь) on these keycodes and keeps the ASCII
+// symbol behind Left Option. ' and / are the letters з я on BASE, symbols on SYM.
+static bool cyr_symbol(uint16_t keycode) {
+    switch (keycode) {
+        case S(KC_SLSH):
+        case S(KC_QUOT):
+        case KC_RBRC:
+        case S(KC_RBRC):
+            return true;
+        case KC_QUOT:
+        case KC_SLSH:
+            return layer_state_is(_SYM);
+        default:
+            return false;
+    }
+}
 
 static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
     // Escape also clears a NUM layer locked by double-tapping OSL(_NUM).
@@ -56,12 +76,28 @@ static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
         }
     }
 
+    // Left Option only: Right Option is the dictation hotkey.
+    if (cyrillic() && cyr_symbol(keycode)) {
+        if (record->event.pressed) {
+            uint16_t out = LALT(keycode);
+            // Key overrides never see these keys, so apply the two Shift pairs here.
+            if (get_mods() & MOD_MASK_SHIFT) {
+                if (keycode == S(KC_SLSH)) out = S(KC_1); // ? gives !
+                if (keycode == KC_SLSH) out = S(KC_7);    // SYM / gives &
+            }
+            tap_code16(out);
+            set_last_keycode(out); // REP repeats the symbol, not the letter rule
+        }
+        return false;
+    }
+
     switch (keycode) {
         case LANG_SW:
             if (record->event.pressed) {
                 reset_adaptive_user();
-                set_single_default_layer(get_highest_layer(default_layer_state) == _BASE ? _CYR : _BASE);
-                tap_code16(C(KC_SPC));
+                set_single_default_layer(cyrillic() ? _BASE : _CYR);
+                // Same as the laptop (K9): Ctrl, 20 ms, Space, 20 ms, Ctrl up.
+                SEND_STRING(SS_DOWN(X_LCTL) SS_DELAY(20) SS_TAP(X_SPC) SS_DELAY(20) SS_UP(X_LCTL));
             }
             return false;
         case NUMWORD:
@@ -69,7 +105,7 @@ static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
             return false;
         case QU_SOFT:
             if (record->event.pressed) {
-                if (get_highest_layer(default_layer_state) == _CYR) {
+                if (cyrillic()) {
                     tap_code(KC_RBRC);
                 } else {
                     SEND_STRING("qu");
@@ -77,42 +113,63 @@ static bool process_record_features(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
         case REP:
-            if (record->event.pressed && get_highest_layer(default_layer_state) == _CYR) {
-                uint16_t target = cyr_rep_target(get_last_keycode());
+            if (!record->event.pressed) return false;
+            // After a Cmd/Ctrl shortcut (or with Cmd/Ctrl held) REP is a plain repeat in both languages.
+            if (cyrillic() && !((get_mods() | get_last_mods()) & MOD_MASK_CG)) {
+                const uint16_t last   = get_last_keycode();
+                uint16_t       target = cyr_rep_target(last);
                 if (target != KC_NO) {
-                    uint16_t last = get_last_keycode();
+                    if (get_last_mods() & MOD_MASK_SHIFT) target = S(target); // includes one-shot Shift: Ч REP = Ҷ
                     // On a fast roll the letter is still held; release it or the
                     // host ignores the Option+letter press as a repeat.
                     if (IS_BASIC_KEYCODE(last)) unregister_code(last);
                     tap_code(KC_BSPC);
                     tap_code16(target);
-                    set_last_keycode(target);
-                    cyr_rep_used = true;
+                    set_last_keycode(target); // a second REP repeats the REP letter
                     return false;
                 }
             }
-            if (!record->event.pressed && cyr_rep_used) {
-                cyr_rep_used = false;
-                return false;
-            }
-            if (!record->event.pressed) {
-                keyevent_t press_event = record->event;
-                press_event.pressed = true;
-                // Ctrl+Repeat re-invokes the alt-repeat (e.g. Ctrl+C twice = exit).
-                if (get_mods() & MOD_MASK_CTRL) {
-                    uint8_t temp_mods = get_mods();
-                    del_mods(MOD_MASK_CTRL);
-                    alt_repeat_key_invoke(&press_event);
-                    alt_repeat_key_invoke(&record->event);
-                    set_mods(temp_mods);
-                } else {
-                    repeat_key_invoke(&press_event);
-                    repeat_key_invoke(&record->event);
-                }
+            // Tap the repeat on press so a key rolled in after REP lands after it.
+            keyevent_t release = record->event;
+            release.pressed    = false;
+            // Ctrl+Repeat re-invokes the alt-repeat (e.g. Ctrl+C twice = exit).
+            if (get_mods() & MOD_MASK_CTRL) {
+                const uint8_t mods = get_mods();
+                del_mods(MOD_MASK_CTRL);
+                alt_repeat_key_invoke(&record->event);
+                alt_repeat_key_invoke(&release);
+                set_mods(mods);
+            } else {
+                repeat_key_invoke(&record->event);
+                repeat_key_invoke(&release);
             }
             return false;
         default:
             return true;
+    }
+}
+
+// Caps Word: QMK's default list, plus the Cyrillic letters on ' / and the ь key (Kanata K2).
+bool caps_word_press_user(uint16_t keycode) {
+    switch (keycode) {
+        case KC_QUOT:
+        case KC_SLSH:
+            if (!cyrillic() || cyr_symbol(keycode)) return false;
+            // fall through: з я
+        case KC_A ... KC_Z:
+        case QU_SOFT:
+            add_weak_mods(MOD_BIT(KC_LSFT));
+            return true;
+        case KC_MINS:
+            if (!cyrillic()) add_weak_mods(MOD_BIT(KC_LSFT)); // - stays - in Cyrillic, as on the laptop
+            return true;
+        case KC_1 ... KC_0:
+        case KC_BSPC:
+        case KC_DEL:
+        case KC_UNDS:
+            return true;
+        default:
+            return false;
     }
 }
 
@@ -122,6 +179,11 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     return keycode == ALT_RGT || keycode == CTL_LFT;
 }
 
+// WIN thumb, like the laptop's tap-hold-release: a key tapped inside the hold is a WIN key.
+bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
+    return keycode == WIN_TAB;
+}
+
 // Repeated taps must stay within a nonzero window for QMK to reach
 // ONESHOT_TAP_TOGGLE. Keep quick-tap disabled for every other dual-role key.
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
@@ -129,12 +191,14 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (keycode == LANG_SW) return process_record_features(keycode, record);
-
     switch (keycode) {
         case QK_MOD_TAP ... QK_MOD_TAP_MAX:
         case QK_LAYER_TAP ... QK_LAYER_TAP_MAX:
             if (record->tap.count == 0) return true; // let QMK resolve tap/hold first
+            if (keycode == WIN_TAB) { // tap: Alt+Tab, AeroSpace's last workspace
+                if (record->event.pressed) tap_code16(A(KC_TAB));
+                return false;
+            }
             // Tapping LTNAV mid-repeat sends plain T directly, bypassing repeat
             // bookkeeping, so T after REP can't disturb the sequence.
             if (keycode == LTNAV && get_repeat_key_count() > 0) {
@@ -153,10 +217,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 
     return process_record_features(keycode, record);
-}
-
-void matrix_scan_user(void) {
-    matrix_adaptive_user();
 }
 
 bool remember_last_key_user(uint16_t keycode, keyrecord_t *record, uint8_t *remembered_mods) {

@@ -28,14 +28,16 @@ static void receive_caps_word(uint8_t in_size, const void *in_data, uint8_t out_
 #define HSV_NAV 85, 255, 120
 #define HSV_NUM 32, 255, 120
 #define HSV_SYM 170, 255, 120
+#define HSV_WIN 213, 255, 120
 
 static const rgblight_segment_t PROGMEM base_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_BASE});
 static const rgblight_segment_t PROGMEM cyr_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_CYR});
 static const rgblight_segment_t PROGMEM nav_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_NAV});
 static const rgblight_segment_t PROGMEM num_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_NUM});
 static const rgblight_segment_t PROGMEM sym_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_SYM});
+static const rgblight_segment_t PROGMEM win_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_WIN});
 static const rgblight_segment_t *const PROGMEM lighting_layers[] =
-    RGBLIGHT_LAYERS_LIST(base_layer, cyr_layer, nav_layer, num_layer, sym_layer);
+    RGBLIGHT_LAYERS_LIST(base_layer, cyr_layer, nav_layer, num_layer, sym_layer, win_layer);
 #endif
 
 void display_init(void) {
@@ -53,7 +55,7 @@ void display_init(void) {
 void display_layer_state_set(layer_state_t state) {
 #ifdef RGBLIGHT_ENABLE
     const uint8_t layer = get_highest_layer(state);
-    for (uint8_t i = 0; i <= _SYM; i++) {
+    for (uint8_t i = 0; i <= _WIN; i++) {
         rgblight_set_layer_state(i, i == layer);
     }
 #else
@@ -91,7 +93,7 @@ typedef struct {
     bool hyper;
 } display_status_t;
 
-static const char *const layer_names[] = {"BASE", "CYR", "NAV", "NUM", "SYM"};
+static const char *const layer_names[] = {"BASE", "CYR", "NAV", "NUM", "SYM", "WIN"};
 
 static void render_status(void) {
     static bool drawn;

@@ -14,7 +14,7 @@ The status display writes only when its values change. Keycat updates every
 and alternating taps at 40+ WPM. The renderer does not own display power.
 
 Both RGB LEDs indicate the active layer: dim white for BASE, cyan for CYR,
-green for NAV, amber for NUM, and blue for SYM. RGB initialization is independent of OLED
+green for NAV, amber for NUM, blue for SYM, and magenta for WIN. RGB initialization is independent of OLED
 rendering. The hardware data pin is GP28.
 
 ## Artwork source
@@ -26,7 +26,8 @@ are preserved; rendering is separated from Imperial44's sleep/wake policy.
 
 ## Build and flash
 
-Build with `qmk compile -kb ergohaven/imperial44 -km veyxov`.
+Build with `../../build.sh` (Docker, QMK master, no external modules; it prints the
+firmware size and never flashes), or `qmk compile -kb ergohaven/imperial44 -km veyxov`.
 Run the board's `reflash.sh` for each half, moving USB between them.
 Both halves must receive the same firmware, especially after split transport
 configuration changes.
