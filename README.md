@@ -4,28 +4,42 @@ Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
 
 ## Layout
 
-- `mac/` — macOS setup:
-  - `home/` — macOS chezmoi source state. Targets `~`:
-    `dot_config/` → `~/.config/`, plus `dot_zshenv`, `Library/`, etc.
+The repo lives at `~/dots`. That path is fixed: `hyprland.conf` calls the
+`sony/` scripts through it and the pacman hook writes into it.
+
+- `mac/` — macOS:
+  - `home/` — macOS chezmoi source state, targets `~`. Includes `dot_config/`
+    (kitty, kanata, git, jj, zsh, ...), the agent configs `dot_claude*`,
+    `dot_codex` and `dot_agents`, Firefox, `Library/`, and the
+    `run_onchange_*` scripts.
   - `Brewfile` — Homebrew packages and casks (`brew bundle`).
-  - `macos/launchdaemons/` — LaunchDaemon plists for kanata and the
-    Karabiner VirtualHIDDevice daemon.
-  - `macos/install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-    what kanata 1.12 needs) and bootstraps the driver daemon; run manually.
-    Kanata Bar manages Kanata itself. Open it with `kr`, then use its menu bar
-    Start/Stop controls. Grant Accessibility when prompted. Remapping and crash
-    restarts are off by default; Launch at Login can be enabled in the app menu.
-    The installer disables the legacy Kanata LaunchDaemon to avoid conflicts.
-  - `macos/defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults,
-    not applied automatically; run manually with `./mac/macos/defaults.sh`.
-- `linux/` — Arch Linux setup:
+  - `macos/` — manual system-level installs, never touched by chezmoi:
+    - `launchdaemons/` — LaunchDaemon plists for kanata and the Karabiner
+      VirtualHIDDevice daemon.
+    - `install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
+      what kanata 1.12 needs) and bootstraps the driver daemon. Kanata Bar
+      manages Kanata itself. Open it with `kr`, then use its menu bar
+      Start/Stop controls. Grant Accessibility when prompted. Remapping and
+      crash restarts are off by default; Launch at Login can be enabled in
+      the app menu. The installer disables the legacy Kanata LaunchDaemon.
+    - `defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults; run
+      manually with `./mac/macos/defaults.sh`.
+- `linux/` — Arch Linux:
   - `home/` — Linux chezmoi source state.
-  - `pacman/etc/pacman.d/hooks/precommit.hook` is system-level and remains a
-    manual install; chezmoi manages only home-relative Linux files.
-- `install.sh` — bootstrap: clone the repo, choose the OS-specific chezmoi
-  source state, then run `chezmoi apply`.
-- `qmk/` — QMK keyboard firmware/layout.
-- `bin/`, `sony/` — personal utility scripts.
+  - `pkglist.txt` — explicit package list, rewritten by the pacman hook.
+    Restore with `yay -S --needed - < linux/pkglist.txt`.
+  - `pacman/etc/pacman.d/hooks/pkglist.hook` — manual install into `/etc`
+    (replace the installed copy by hand after changes).
+- `qmk/` — overlay for a `qmk_firmware` checkout. `reflash.sh` symlinks the
+  keyboard into it. Keymap docs are in `keymaps/veyxov`.
+- `docs/` — `keyboard/` (keymap-drawer layout; regenerate with
+  `uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg`)
+  and [`macbook-power-research.md`](docs/macbook-power-research.md).
+- `bin/` — macOS updater (`update.sh`, see Maintenance).
+- `sony/` — Linux headphone scripts, bound in Hyprland.
+- `install.sh` — bootstrap: clone the repo, write chezmoi's `sourceDir` for
+  the current OS, run `chezmoi apply`.
+- `CLAUDE.md` — instructions for coding agents.
 
 ## Usage
 
@@ -40,15 +54,16 @@ brew bundle --file mac/Brewfile       # macOS packages
 ya pkg install                        # yazi plugins and flavors from package.toml
 brew services start colima            # Docker engine VM at login (vz, virtiofs, Rosetta; see below)
 
-# Explicit source roots; use the one for the current operating system.
-chezmoi -S "$HOME/dots/mac/home" diff
-chezmoi -S "$HOME/dots/mac/home" apply
-chezmoi -S "$HOME/dots/linux/home" diff
-chezmoi -S "$HOME/dots/linux/home" apply
+chezmoi diff
+chezmoi apply
 ```
 
-Edit the source tree for the target OS, then use the matching explicit
-`chezmoi -S ... apply` command.
+`install.sh` writes `sourceDir` for the current OS into chezmoi's config on a
+fresh machine. The root `.chezmoiroot` points at `mac/home`, so a config with
+`sourceDir = "~/dots"` also resolves to the macOS tree; on Linux use
+`chezmoi -S ~/dots/linux/home`.
+
+Edit the source tree for the target OS, review `chezmoi diff`, then apply.
 
 Docker runs in Colima. Create the VM once with
 `colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 8 --disk 80`;
@@ -57,7 +72,7 @@ Docker runs in Colima. Create the VM once with
 ## Maintenance and discoveries
 
 Run `brew bundle check --file mac/Brewfile --no-upgrade --verbose` to check
-for missing packages without upgrading them. Review `chezmoi -S ... diff`
+for missing packages without upgrading them. Review `chezmoi diff`
 before applying: live configuration can contain changes not yet in this repo.
 
 Use `./bin/update.sh --check` to refresh Homebrew metadata and preview available

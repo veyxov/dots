@@ -1,4 +1,4 @@
-partial alphanumeric_keys
+default partial alphanumeric_keys
 xkb_symbols "rulemak" {
 
     name[Group1]= "Russian (Rulemak, phonetic Hands Down)";
@@ -10,8 +10,7 @@ xkb_symbols "rulemak" {
     key <AE12> { [ Cyrillic_ze,           Cyrillic_ZE                               ] }; // - -> з З
 
     // Row D (Top Letter Row)
-    // key <AD01> { [ Cyrillic_er,           Cyrillic_ER                               ] }; // q -> р Р
-    key <AD02> { [ Cyrillic_sha,          Cyrillic_SHA,          Cyrillic_tse,       Cyrillic_TSE       ] }; // w -> с С (L3: ц Ц)
+    key <AD02> { [ Cyrillic_sha,          Cyrillic_SHA,          Cyrillic_tse,       Cyrillic_TSE       ] }; // w -> ш Ш (L3: ц Ц)
     key <AD03> { [ Cyrillic_ie,           Cyrillic_IE,           Cyrillic_io,        Cyrillic_IO        ] }; // e -> е Е (L3: ё Ё)
     key <AD04> { [ Cyrillic_er,           Cyrillic_ER                               ] }; // r -> р Р
     key <AD05> { [ Cyrillic_te,           Cyrillic_TE,           Cyrillic_shcha,     Cyrillic_SHCHA     ] }; // t -> т Т (L3: щ Щ)

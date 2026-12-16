@@ -1,4 +1,4 @@
-# Proposed layout for Imperial44 (3x6 + 3 thumbs per side); kanata mirrors it on the laptop.
+# Layout for Imperial44 (3x6 + 3 thumbs per side); kanata mirrors it on the laptop.
 # Regenerate: uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg
 draw_config:
   dark_mode: auto

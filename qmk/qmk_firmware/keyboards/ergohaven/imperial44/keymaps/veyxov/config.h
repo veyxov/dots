@@ -1,10 +1,8 @@
 #pragma once
 
-#define COMBO_TERM 20
-#define COMBO_VARIABLE_LEN
+#define SPLIT_TRANSACTION_IDS_USER RPC_SYNC_CAPS_WORD
 
-// Keep custom Shift behavior on both base layers and their utility layers.
-#define CUSTOM_SHIFT_KEYS_LAYER_MASK 0x1F
+#define COMBO_TERM 20
 
 #define ADAPTIVE_TERM 200
 

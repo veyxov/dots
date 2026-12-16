@@ -1,7 +1,8 @@
 #!/bin/bash
 input=$(cat)
 
-badge=$(echo "$input" | bash "$HOME/.claude/plugins/cache/caveman/caveman/0d95a81d35a9/src/hooks/caveman-statusline.sh" 2>/dev/null)
+cs=("$HOME/.claude/plugins/cache"/caveman/caveman/*/src/hooks/caveman-statusline.sh)
+badge=$(echo "$input" | bash "${cs[${#cs[@]}-1]}" 2>/dev/null)
 
 read -r ctx five seven <<<"$(echo "$input" | jq -r '[
   (.context_window.used_percentage // 0 | floor),

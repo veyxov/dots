@@ -46,7 +46,10 @@ def main() -> int:
             dev.write(b"\0" + payload)
             dev.set_nonblocking(1)
             time.sleep(0.25)
-            dev.read(REPORT_SIZE)
+            try:
+                dev.read(REPORT_SIZE)
+            except OSError:
+                pass
         finally:
             dev.close()
 

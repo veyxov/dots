@@ -71,8 +71,8 @@
                 {"matrix": [6, 4], "x": 13.25, "y": 2.3, "label": "\""},
                 {"matrix": [6, 5], "x": 14.25, "y": 2.5, "label": "Shift"},
 
-                {"matrix": [3, 3], "x": 4, "y": 3.25, "label": "Ctrl"},
-                {"matrix": [3, 2], "x": 5, "y": 3.4, "label": "Lower"},
+                {"matrix": [3, 3], "x": 3, "y": 3, "label": "Ctrl"},
+                {"matrix": [3, 2], "x": 4, "y": 3.25, "label": "Lower"},
                 {"matrix": [3, 1], "x": 5, "y": 3.4, "label": "Space"},
                 {"matrix": [3, 0], "x": 6, "y": 3.8, "label": "["},
 

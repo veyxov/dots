@@ -1,6 +1,6 @@
 # Global instructions
 
-Loaded every session by Codex and both Claude Code profiles. Keep it short: language rules live in `~/.agents/rules/`, procedures in `~/.agents/skills/`, hard rules in hooks. Add a line only after a mistake repeats.
+Loaded every session by Codex and every Claude Code profile. Keep it short: Claude-only language rules live in `~/.agents/rules/`, procedures in `~/.agents/skills/`, hard rules in hooks. Add a line only after a mistake repeats.
 
 ## Me
 

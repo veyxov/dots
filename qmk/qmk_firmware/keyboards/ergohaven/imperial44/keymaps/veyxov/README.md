@@ -26,6 +26,13 @@ are preserved; rendering is separated from Imperial44's sleep/wake policy.
 
 ## Build and flash
 
+Prerequisites:
+
+- `qmk setup` for the QMK CLI and a checkout at `$QMK_HOME` (default `~/qmk_firmware`).
+- The `getreuer/custom_shift_keys` community module: inside `$QMK_HOME`, run
+  `git submodule add https://github.com/getreuer/qmk-modules.git modules/getreuer`.
+- `python3 -m pip install hid` (or `hidapi`) for the raw-HID bootloader jump.
+
 Build with `qmk compile -kb ergohaven/imperial44 -km veyxov`.
 Run the board's `reflash.sh` for each half, moving USB between them.
 Both halves must receive the same firmware, especially after split transport

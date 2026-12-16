@@ -57,7 +57,7 @@ thumbs:  ·    ·    ·    ·          |   ·   ✦S  ✦Spc   ✦C
 
 **NUM** (one-shot from `OSL/N`, double-tap locked from `OSL/N`, or NUMWORD combo) — numpad-style digits (`6 4 0 2` / `8` and `3 1 5 7` / `9`), `+` on right home pinky, `.`/`SPC`/`BSPC`/`-` on thumbs. The physical `S`+`N` Escape combo closes a locked NUM layer. The right top row provides macOS consumer controls (`Mute`, `Vol-`, `Bri-`, `Bri+`, `Vol+`), and the right bottom row provides media transport. `QK_BOOT` is deliberately left off — `reflash.sh` enters bootloader over raw HID (falling back to the physical board button), so a keymap bootloader key is only accidental-trigger risk.
 
-**SYM** (hold `SPC/S`) — full symbol layer: brackets, quotes, math operators, `!@#$%^&*()`, backtick/tilde, with `BSPC`/`SPC`/`ENT` on thumbs.
+**SYM** (hold `SPC/S`) — full symbol layer: brackets, quotes, math operators, `!@#$%^&*()`, tilde, with `BSPC`/`SPC`/`ENT` on thumbs.
 
 ## Behaviors (`features.c`, `adaptive.h`)
 
@@ -101,8 +101,8 @@ thumbs:  ·    ·    ·    ·          |   ·   ✦S  ✦Spc   ✦C
 | Constant | Value |
 |---|---|
 | `COMBO_TERM` | 20ms |
-| `ADAPTIVE_TERM` | 200ms |
-| `QUICK_TAP_TERM` | 0 (disabled — `REP` covers repeats) |
+| `ADAPTIVE_TERM` | 200ms (must stay <= `TAPPING_TERM` so a buffered P flushes before layer-tap symbols) |
+| `QUICK_TAP_TERM` | 0 except `OSL/N` and `Sh` (`TAPPING_TERM`, needed for `ONESHOT_TAP_TOGGLE`) |
 
 ## File map
 

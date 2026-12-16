@@ -1,22 +1,11 @@
 (defcfg
     process-unmapped-keys yes
-    sequence-input-mode visible-backspaced
-    concurrent-tap-hold true
 )
 
-(defsrc
-  j f m p v . / '
-  r s n d w , a e i h
-  x g l c b - u o y k
-  t spc
-)
+(defsrc m v c h)
 
-(deflayer main
-  j f @mOrL p @vOrL . / '
-  r s n d w , a e i @hOrA
-  x g l @cOrP b - u o y k
-  t spc
-)
+(deflayer main @mOrL @vOrL @cOrP @hOrA)
+
 (defalias
   mOrL (switch
     ((key-history p 1)) l break ;;PM -> PL

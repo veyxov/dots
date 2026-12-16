@@ -21,7 +21,7 @@ func send() {
 // kanata broadcasts layer changes to clients; drain them so its writes never block.
 func drain(_ c: NWConnection) {
     c.receive(minimumIncompleteLength: 1, maximumLength: 65536) { _, _, done, err in
-        if done || err != nil { return }
+        if done || err != nil { c.cancel(); return }
         drain(c)
     }
 }

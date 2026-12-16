@@ -10,12 +10,12 @@ if grep -qE '(git (-C [^ ]+ )?commit|gh (pr|issue) (create|edit|comment))' <<<"$
 fi
 
 if grep -qE 'git (-C [^ ]+ )?push' <<<"$cmd" &&
-   grep -qE '(--force|-f\b|--force-with-lease)' <<<"$cmd" &&
+   grep -qE '(--force|-f\b|--force-with-lease|\+(main|master)\b)' <<<"$cmd" &&
    grep -qE '\b(main|master)\b' <<<"$cmd"; then
   deny "force-push to main/master. Ask the user first."
 fi
 
-if grep -qE '\brm -[a-zA-Z]*r[a-zA-Z]*f?[a-zA-Z]* +(/|~|\$HOME|\*)( |$)' <<<"$cmd"; then
+if grep -qE '\brm( +-[a-zA-Z-]+)* +-[a-zA-Z]*[rR][a-zA-Z]*( +-[a-zA-Z-]+)* +"?(/|~|\$\{?HOME\}?)?/?\*?"?( |;|&|$)' <<<"$cmd"; then
   deny "recursive rm on /, ~ or a bare wildcard."
 fi
 exit 0

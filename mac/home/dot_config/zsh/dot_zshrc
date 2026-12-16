@@ -49,7 +49,7 @@ FZF_CTRL_R_COMMAND= source <(fzf --zsh) # Ctrl-T: fuzzy insert file, Alt-C: fuzz
 source "$HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh"
 antidote load
 
-# Pure prompt; no background git fetch, matching the old p10k behaviour
+# Pure prompt; PURE_GIT_PULL=0 skips its background git fetch
 PURE_GIT_PULL=0
 autoload -Uz promptinit && promptinit && prompt pure
 

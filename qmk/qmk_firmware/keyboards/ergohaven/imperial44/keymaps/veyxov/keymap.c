@@ -55,9 +55,8 @@ const custom_shift_key_t custom_shift_keys[] = {
 };
 // clang-format on
 
-// CUSTOM_SHIFT_KEYS_LAYER_MASK in config.h and the RGB layer indices in
-// display.c both assume this order.
-_Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4, "Update custom Shift layer mask");
+// The RGB layer indices in display.c assume this order.
+_Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4, "Update RGB layer order in display.c");
 
 void keyboard_post_init_user(void) {
     display_init();
