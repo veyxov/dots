@@ -1,9 +1,9 @@
 #!/bin/bash
-file="/tmp/brew_pkg_list"
+file="${TMPDIR:-/tmp}/brew_pkg_list"
 # refresh daily so new formulae show up without a reboot clearing /tmp
 if [ -z "$(find "$file" -mtime -1 2>/dev/null)" ]; then
     echo "Creating cache..."
-    { brew formulae; brew casks; } > "$file"
+    { brew formulae && brew casks; } > "$file.tmp" && mv "$file.tmp" "$file"
 fi
 
 if [ $# -eq 0 ]; then

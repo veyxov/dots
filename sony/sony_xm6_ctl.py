@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
 """Set ANC/Ambient mode on Sony WH-1000XM* headphones over RFCOMM.
 
-Protocol reverse-engineered from mos9527/SonyHeadphonesClient
-(src/CommandSerializer.cpp, src/Constants.h, src/Headphones.cpp @ tag 1.4.4).
+Protocol from mos9527/SonyHeadphonesClient (legacy tag 1.4.4: src/CommandSerializer.cpp,
+src/Constants.h, src/Headphones.cpp; current code lives in libmdr on the v1-compat branch).
 No external deps -- CPython's socket module has native AF_BLUETOOTH/RFCOMM
 support on Linux.
 
 MAC is auto-discovered via bluez DBus (matched by Sony's HPC service UUID)
 unless passed explicitly with --mac.
-
-Usage:
-    sony_xm6_ctl.py ambient [--level N] [--voice] [--mac AA:BB:CC:DD:EE:FF]
-    sony_xm6_ctl.py anc     [--level N]
-    sony_xm6_ctl.py off
 """
 import argparse
 import json
@@ -24,7 +19,6 @@ START_MARKER = 0x3E
 END_MARKER = 0x3C
 ESCAPE_SENTRY = 0x3D
 ESCAPE_MAP = {0x3C: 0x2C, 0x3D: 0x2D, 0x3E: 0x2E}
-UNESCAPE_MAP = {v: k for k, v in ESCAPE_MAP.items()}
 
 SERVICE_UUID = "956c7b26-d49a-4ba8-b03f-b17d393cb6e2"
 DEFAULT_CHANNEL = 9  # fixed RFCOMM channel per upstream SDP dump comment
@@ -77,7 +71,7 @@ def find_headphones_mac() -> str:
         if SERVICE_UUID in [u.lower() for u in uuids]:
             candidates.append((connected, dev["Address"]["data"], dev.get("Name", {}).get("data", "")))
     if not candidates:
-        raise SystemExit("No paired Sony headphones found (no device advertises the HPC UUID). Pass MAC manually.")
+        raise SystemExit("No paired Sony headphones found (no device advertises the HPC UUID). Pass --mac.")
     candidates.sort(key=lambda c: not c[0])  # connected devices first
     connected, mac, name = candidates[0]
     if not connected:
@@ -102,11 +96,20 @@ def read_frame(sock: socket.socket) -> bytes:
     return bytes(buf)
 
 
+def send(sock: socket.socket, payload: bytes):
+    sock.send(package(payload, DATA_MDR, 0))
+    try:
+        read_frame(sock)  # drain ack, ignore contents
+    except socket.timeout:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["ambient", "anc", "off"])
     ap.add_argument("--mac", help="headphones MAC address (default: auto-discover via bluez)")
-    ap.add_argument("--level", type=int, default=20, help="ambient/NC level (default 20)")
+    ap.add_argument("--level", type=int, choices=range(21), metavar="0-20", default=20,
+                    help="ambient/NC level 0-20 (default 20)")
     ap.add_argument("--voice", action="store_true", help="voice passthrough (ambient mode only)")
     ap.add_argument("--channel", type=int, default=DEFAULT_CHANNEL)
     args = ap.parse_args()
@@ -126,17 +129,8 @@ def main():
     try:
         sock.connect((mac, args.channel))
 
-        sock.send(package(bytes([INIT_REQUEST, 0x00]), DATA_MDR, 0))
-        try:
-            read_frame(sock)  # drain ack/init response, ignore contents
-        except socket.timeout:
-            pass
-
-        sock.send(package(ncasm_set(effect, setting_type, voice, level), DATA_MDR, 0))
-        try:
-            read_frame(sock)  # drain ack
-        except socket.timeout:
-            pass
+        send(sock, bytes([INIT_REQUEST, 0x00]))
+        send(sock, ncasm_set(effect, setting_type, voice, level))
     finally:
         sock.close()
 

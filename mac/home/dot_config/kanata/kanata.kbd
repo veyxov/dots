@@ -17,9 +17,6 @@
 ;; likewise treats a rewrite's output as the prior), the LTNAV repeat-guard
 ;; only looks one input back (T right after REP), one-shots expire after
 ;; 65.5s (kanata max; QMK never).
-;; FN/CRYL layers removed (matches QMK); media/volume/brightness already
-;; come from the Mac's native F-row hardware keys, untouched by kanata's
-;; defsrc, so nothing was lost by dropping the FN layer.
 
 (defcfg
   macos-dev-names-include (
@@ -79,8 +76,6 @@
   ltnav  (switch ((input-history real x 2)) t break
                  () (tap-hold 0 200 t (layer-while-held nav)) break) ;; LT(_NAV, KC_T)
   symspc (tap-hold 0 200 spc (layer-while-held sym))   ;; LT(_SYM, KC_SPC)
-  ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
-  ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   ;; Cmd tap opens the launcher (Vorssaint command bar = Opt+Space); hold stays Cmd
   cmdl   (tap-hold-press 0 200 A-spc lmet)
   ;; NAV home-row mods (QMK OSM): tap Cmd under NAV, release T, tap a
@@ -89,6 +84,8 @@
   ossft  (one-shot-press-pcancel 65535 lsft)
   osctl  (one-shot-press-pcancel 65535 lctl)
   osmet  (one-shot-press-pcancel 65535 lmet)
+  ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
+  ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   smous  (switch ((or lalt ralt lmet rmet lctl rctl)) spc break
                  () (one-shot 65535 lsft) break)         ;; OSM(MOD_LSFT)
 

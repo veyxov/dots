@@ -27,6 +27,8 @@ if [ "$installed" != "$VERSION" ]; then
   sudo launchctl bootout "system/$VHID" 2>/dev/null || true
   sudo installer -pkg "$tmp/$pkg" -target /
 fi
+# Outside the version check so a failed or unapproved activation is retried on rerun.
+/Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager activate
 
 sudo launchctl bootout system/dev.kanata.kanata 2>/dev/null || true
 sudo launchctl disable system/dev.kanata.kanata
@@ -35,5 +37,4 @@ for label in "$VHID"; do
   sudo install -m 644 -o root -g wheel "$SCRIPT_DIR/launchdaemons/$label.plist" "$DAEMONS/$label.plist"
   sudo launchctl bootout "system/$label" 2>/dev/null || true
   sudo launchctl bootstrap system "$DAEMONS/$label.plist"
-  sleep 2
 done

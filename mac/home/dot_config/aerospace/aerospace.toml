@@ -7,8 +7,6 @@ persistent-workspaces = ["1", "2", "3", "4"]
 automatically-unhide-macos-hidden-apps = true
 
 [mode.main.binding]
-    #alt-right = 'focus --wrap-around dfs-next'
-
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-left = 'move left'
     alt-shift-down = 'move down'
@@ -17,8 +15,6 @@ automatically-unhide-macos-hidden-apps = true
 
     alt-minus = 'resize smart -50'
 
-    # Ported from archive/hypr/.config/hypr/hyprland.conf
-    #alt-r = 'exec-and-forget osascript -e "tell application \"System Events\" to key code 49 using command down"' # launcher (Spotlight), hypr: albert
     cmd-alt-ctrl-shift-f = 'fullscreen'
     cmd-alt-ctrl-shift-w = 'close'
     cmd-alt-ctrl-shift-t = 'layout floating tiling'

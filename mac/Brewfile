@@ -40,6 +40,7 @@ brew "sniffnet"
 brew "tree-sitter-cli"
 brew "typst"
 brew "whisper.cpp"
+brew "uv"
 brew "yazi"
 brew "zoxide"
 brew "openclaw/tap/peekaboo", trusted: true

@@ -30,7 +30,7 @@ prepend_preloaders = [
 
 [opener]
 video = [
-	{ run = "mpv -- %s", orphan = true, desc = "Play with mpv", for = "unix" },
+	{ run = "mpv -- %s", orphan = true, desc = "Play with mpv" },
 ]
 extract = [
 	{ run = "ouch d -y %s", desc = "Extract here with ouch" },
