@@ -1,5 +1,8 @@
 {
   "cleanupPeriodDays": 90,
+  "env": {
+    "DOTNET_ROOT": "/Users/shekhovismoil/.dotnet"
+  },
   "attribution": {
     "commit": "",
     "pr": "",
@@ -78,7 +81,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true
+    "i-have-adhd@i-have-adhd": true,
+    "dotnet@dotnet-agent-skills": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -104,6 +108,12 @@
         "source": "github",
         "repo": "ayghri/i-have-adhd"
       }
+    },
+    "dotnet-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dotnet/skills"
+      }
     }
   },
   "effortLevel": "medium",
@@ -123,8 +133,5 @@
   },
   "tui": "fullscreen",
   "theme": "auto",
-  "switchModelsOnFlag": true,
-  "env": {
-    "DOTNET_ROOT": "/Users/shekhovismoil/.dotnet"
-  }
+  "switchModelsOnFlag": true
 }

@@ -9,7 +9,7 @@ on `PATH` and the archived Linux configs call scripts through it.
 
 - `mac/` — macOS:
   - `home/` — macOS chezmoi source state, targets `~`. Includes `dot_config/`
-    (kanata, aerospace, git, jj, zsh, ...), the agent configs `dot_claude*`,
+    (kanata, aerospace, git, zsh, ...), the agent configs `dot_claude*`,
     `dot_codex` and `dot_agents`, Firefox, `Library/`, and the
     `run_onchange_*` scripts.
   - `Brewfile` — Homebrew packages and casks (`brew bundle`).

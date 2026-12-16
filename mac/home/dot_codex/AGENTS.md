@@ -7,6 +7,11 @@
 - Keep long tasks focused; use the client's compaction or a fresh thread with a concise handoff when context becomes unwieldy. Retain decisions, constraints, and unfinished work.
 - Delegate only when the expected benefit warrants the extra context and usage; respect explicit delegation requests and project rules.
 
+## Tools
+
+- `ast-grep` (`sg`) is installed: use it for syntax-aware search and rewrites, for example `sg -p '$A.Result' -l csharp`, when a text grep would match comments or strings.
+- `mise` is installed: when a project has a `mise.toml`, run its tools and tasks through it (`mise exec -- <cmd>`, `mise run <task>`) so versions match the project.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
