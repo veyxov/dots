@@ -194,7 +194,8 @@ const U = () => parseFloat(getComputedStyle(board).getPropertyValue("--u")) || 6
 const caps = {};
 let current = 0, pinned = null;
 // Cyrillic view: what keys type with the Russian-Tajik Phonetic 2 input source (DATA.repeat is null without it).
-let cyr = !!DATA.repeat && localStorage.getItem("kanata-layout-view") === "cyr";
+let cyr = false;
+try { cyr = !!DATA.repeat && localStorage.getItem("kanata-layout-view") === "cyr"; } catch {}
 
 function place() {
   const u = board.getBoundingClientRect().width / 14.5 || 64, gap = u * .08;
@@ -358,7 +359,7 @@ function script() {
   group.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || (b.dataset.cyr === "1") === cyr) return;
-    cyr = !cyr; localStorage.setItem("kanata-layout-view", cyr ? "cyr" : "lat");
+    cyr = !cyr; try { localStorage.setItem("kanata-layout-view", cyr ? "cyr" : "lat"); } catch {}
     mark(); render(true);
   });
   mark();
