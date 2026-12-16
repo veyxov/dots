@@ -4,7 +4,7 @@ Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
 
 ## Layout
 
-The repo lives at `~/dots`. That path is fixed: `hyprland.conf` calls the
+The repo lives at `~/dots`. That path is fixed: `hyprland.lua` calls the
 `sony/` scripts through it and the pacman hook writes into it.
 
 - `mac/` — macOS:
