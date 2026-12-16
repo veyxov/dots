@@ -8,7 +8,7 @@
 ;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _   (Cyrillic: ' = з, / = я)
 ;;   tab  q w e r t   |  i o p [ ] ret         row2: bspc r s n d w | , a e i h :
 ;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
-;; thumbs: REP NAV/t SYM/spc TAB | A-tab/WIN CTL/left SYM/spc ALT/right Hints/WIN (spacebar = one-shot Shift)
+;; thumbs: REP NAV/t SYM/spc TAB | CTL/left SYM/spc Hints/WIN | ALT/right (spacebar = one-shot Shift)
 ;;
 ;; Left Shift + Right Shift toggles the plain QWERTY `standard` layer (games,
 ;; YouTube, someone else typing). It sticks until toggled back or kanata restarts.
@@ -117,9 +117,6 @@
   ctlleft (tap-hold-press 0 175 left lctl)             ;; MT(MOD_LCTL, KC_LEFT)
   altrght (tap-hold-press 0 175 rght lalt)             ;; MT(MOD_LALT, KC_RGHT)
   lock    C-M-q                                          ;; macOS native Lock Screen (on WIN+Esc)
-  ;; Thumb n (right thumb, beside the spacebar): tap = Alt+Tab (AeroSpace: last
-  ;; workspace), hold = WIN layer. Right Cmd stays the other way into WIN.
-  winn    (tap-hold-release 0 175 A-tab (layer-while-held win)) ;; -release: rolling off n into a letter stays a tap
   ;; Caps word. Cyrillic letters sit on a-z ' / ] (з ы я ь), which the default
   ;; caps word would not shift; REP letters (Option chords) end the word.
   cw      (switch ((input virtual cyr))
@@ -221,9 +218,9 @@
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
   @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @std
-  XX @rep  @ltnav @symspc tab @smous @winn @ctlleft @symspc @altrght @win
+  XX @rep  @ltnav @symspc tab @smous XX @ctlleft @symspc @win XX
   @cmdl
-  XX   XX   XX   XX   XX
+  XX   XX   XX   XX   @altrght
 )
 
 ;; NAV left hand: 2 undo, 3/4 previous/next tab, 5 clipboard, 6 redo;
