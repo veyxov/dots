@@ -2,7 +2,7 @@
 passthrough_unbounded_keys = true
 should_exit_after_passthrough = true
 hide_overlay_in_screen_share = true
-shell = { darwin = ["/bin/zsh", "-lc"] }   # 1.60+: per-platform; unnamed platforms keep their default
+shell = { darwin = ["/bin/sh", "-c"] }     # cheap non-login sh (skips zsh/zprofile; macOS /bin/sh supports /dev/tcp)
 
 # Kanagawa Lotus
 [theme.light]
@@ -25,13 +25,25 @@ text = "#DCD7BA"
 "Primary+Ctrl+Option+Shift+G" = "grid --action left_click"
 "Primary+Ctrl+Option+Shift+C" = "recursive_grid --action left_click"
 "Primary+Ctrl+Option+Shift+S" = "scroll"
+"Primary+Ctrl+Option+Shift+B" = "bisect"
+"Primary+Ctrl+Option+Shift+V" = "vim"
+"Primary+Ctrl+Option+Shift+M" = "monitor_select"
 
 [[app_configs]]
 bundle_id = "com.tdesktop.Telegram"
 hotkeys = { "Primary+Shift+R" = "action feed cmd+up" } # Telegram's native reply-to-last-message shortcut
 
+# Kanata's `neru` layer (no chords, no adaptive keys) is on while a mode is open.
+# Serialized via lockf + live `neru status --json` so concurrent enter/exit hooks never
+# race (fast cancel can't leave kanata stuck in `neru`), and never leaves `game`.
+# Uses macOS /bin/sh /dev/tcp to read kanata's greeting before sending without nc's close wait.
+[hooks]
+on_mode_enter = '''exec exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"game"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
+on_mode_exit = '''exec [ "$NERU_REASON" = switched ] && exit 0; exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"game"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
+
 [hints]
-hint_characters = "nesidarht"               # veyxov home row: RSND | AEIH + thumb T
+hint_characters = "rsndlcaeihuo"            # left hand | right hand, for label_alternation; no T (tap-hold thumb)
+label_alternation = "halves"                # alternating hands can't hit kanata's chords or adaptive keys
 
 [grid]
 characters = "nesidarhtm/f?gyloxkcu"        # veyxov layout, home row first then outward reach
@@ -47,13 +59,20 @@ keys = "aeisndrth"                          # 3x3 = veyxov home row
 "Left" = "action scroll_left"
 "Right" = "action scroll_right"
 "gg" = "action go_top"
+"gf" = "action go_top"                      # fast gg: kanata's adaptive key turns the second g into f
 "Shift+G" = "action go_bottom"
 "/" = "action page_down"
-"e" = "action left_click"
-"i" = "action right_click"
-"o" = "action middle_click"
-"u" = "action left_click --state down"
-"y" = "action left_click --state up"
+"." = "action page_up"
+# Right-hand home row = scroll, same fingers as the NAV arrows but without holding NAV
+"a" = "action scroll_left"
+"e" = "action scroll_down"
+"i" = "action scroll_up"
+"h" = "action scroll_right"
+"k" = "action left_click"
+"y" = "action left_mouse_toggle"            # drag: press once to grab, again to drop
+"Shift+R" = "action right_click"
+"Shift+M" = "action middle_click"
+# Leave o and u unbound: kanata turns fast eh into eo and fast ah into au.
 # Left-hand home row = mouse move (right hand carries the NAV layer)
 "s" = "action move_mouse_relative --dx=0 --dy=-2"
 "n" = "action move_mouse_relative --dx=0 --dy=2"
@@ -85,3 +104,6 @@ enabled = false
 [logging]
 log_level = "warn"
 disable_file_logging = false
+
+[monitor_select]
+enabled = true

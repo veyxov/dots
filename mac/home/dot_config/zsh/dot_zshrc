@@ -2,10 +2,10 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 typeset -U path PATH
 path=(
+    "$HOME/.dotnet" "$HOME/.dotnet/tools"
     "$HOME/.local/bin"
     "$HOME/dots/bin"
     $path
-    "$HOME/.dotnet/tools"
 )
 
 KEYTIMEOUT=1 # kill the lag switching in/out of vi mode
@@ -41,8 +41,16 @@ zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compcache"
 zstyle ':fzf-tab:complete:*:*' fzf-preview 'if [[ -d $realpath ]]; then ls -A $realpath; elif [[ -f $realpath ]]; then head -200 $realpath; fi'
 zstyle ':fzf-tab:complete:git-(checkout|switch|rebase|merge|log):*' fzf-preview 'git log --oneline --graph --color=always $word 2>/dev/null | head -50'
-zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff $word | git-delta-theme'
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff --color=always $word'
 zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview 'ps -o command= -p $word'
+export FZF_DEFAULT_COMMAND='fd --type f --hidden' # fd: faster than find, honors ~/.config/fd/ignore
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+# ANSI palette numbers, so fzf follows the terminal theme (dark/light, Ghostty/kitty)
+export FZF_DEFAULT_OPTS='--layout=reverse --height=50% --border=rounded --info=inline-right --prompt="❯ " --pointer="▌" --marker="┃"
+  --color=fg:-1,bg:-1,hl:4:bold,fg+:-1:bold,bg+:0,hl+:12:bold,gutter:-1
+  --color=info:8,prompt:5,pointer:1,marker:2,spinner:6,header:6,border:8,query:-1:regular'
+export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then ls -A {}; else head -200 {}; fi' --preview-window=right,55%,border-left"
+export FZF_ALT_C_COMMAND='fd --type d --hidden'
 FZF_CTRL_R_COMMAND= source <(fzf --zsh) # Ctrl-T: fuzzy insert file, Alt-C: fuzzy cd; Ctrl-R is atuin's
 
 # Antidote also rebuilds the static bundle when its plugin cache is cleared.
@@ -67,6 +75,7 @@ _cached_init() {
 _cached_init zoxide
 _cached_init atuin
 
+alias claudepersonal="CLAUDE_CONFIG_DIR=~/.claude-personal claude"
 alias nd="zi"
 alias d="z"
 alias n="nvim"
@@ -77,7 +86,7 @@ alias nvil="nvim" # "Hands down" did this to me :)
 alias rm="rm -iv"
 alias mv="mv -v"
 alias cp="cp -v"
-alias kr='open -a "Kanata Bar"'
+alias kr="sudo launchctl kickstart -k system/dev.kanata.kanata"
 
 cmd_to_clip() {
     print -rn -- $BUFFER | pbcopy
@@ -109,4 +118,13 @@ y() {
 
 # Bug-bounty engagement scaffolding (bug-bounty-claude-skills)
 alias claude-sec='CLAUDE_CONFIG_DIR=~/.claude-sec claude'
+# Abbreviations: "bi<space>" becomes "brew install ", "bu<space>" "brew uninstall ".
+# Only the first word of the line expands, and only when typed (history keeps the full command).
+typeset -A _abbr=(bi 'brew install' bu 'brew uninstall')
+_abbr_space() {
+  [[ -n ${_abbr[$LBUFFER]} && -z $RBUFFER ]] && LBUFFER=${_abbr[$LBUFFER]}
+  zle self-insert
+}
+zle -N _abbr_space
+bindkey ' ' _abbr_space
 [[ -r ~/.claude-sec/scripts/hunt.sh ]] && source ~/.claude-sec/scripts/hunt.sh

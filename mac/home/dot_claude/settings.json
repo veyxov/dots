@@ -32,62 +32,55 @@
       "Bash(rg:*)",
       "Bash(tail:*)",
       "Bash(wc:*)",
-      "WebSearch"
+      "WebSearch",
+      "mcp__codegraph__*"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Grep",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "graphify hook-guard search",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Read|Glob",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "graphify hook-guard read",
-            "timeout": 10
-          }
-        ]
-      },
-      {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "~/.agents/hooks/guard-bash.sh",
-            "timeout": 5
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codegraph prompt-hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/projects/taom/bin/taom-format-hook",
+            "timeout": 60
           }
         ]
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/statusline.sh"
-  },
   "enabledPlugins": {
-    "caveman@caveman": true,
     "ponytail@ponytail": true,
     "humanizer@humanizer": true,
+    "csharp-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "grafana-mcp@claude-plugins-official": true,
-    "dotnet-claude-kit@dotnet-claude-kit": true
+    "i-have-adhd@i-have-adhd": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "ponytail": {
       "source": {
         "source": "github",
@@ -100,10 +93,16 @@
         "repo": "blader/humanizer"
       }
     },
-    "dotnet-claude-kit": {
+    "claude-plugins-official": {
       "source": {
         "source": "github",
-        "repo": "codewithmukesh/dotnet-claude-kit"
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
       }
     }
   },
@@ -122,15 +121,10 @@
       "effortLevel": "medium"
     }
   },
-  "pluginConfigs": {
-    "grafana-mcp@claude-plugins-official": {
-      "options": {
-        "grafana_url": "https://dev-taom.aliftech.tj/grafana",
-        "grafana_service_account_token": "{{ keyring "chezmoi-grafana-mcp" "token" }}"
-      }
-    }
-  },
   "tui": "fullscreen",
   "theme": "auto",
-  "switchModelsOnFlag": true
+  "switchModelsOnFlag": true,
+  "env": {
+    "DOTNET_ROOT": "/Users/shekhovismoil/.dotnet"
+  }
 }
