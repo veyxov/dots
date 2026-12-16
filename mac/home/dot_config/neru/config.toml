@@ -38,11 +38,11 @@ hotkeys = { "Primary+Shift+R" = "action feed cmd+up" } # Telegram's native reply
 
 # Kanata's `neru` layer (no chords, no adaptive keys) is on while a mode is open.
 # Serialized via lockf + live `neru status --json` so concurrent enter/exit hooks never
-# race (fast cancel can't leave kanata stuck in `neru`), and never leaves `game`.
+# race (fast cancel can't leave kanata stuck in `neru`), and never leaves `standard`.
 # Uses macOS /bin/sh /dev/tcp to read kanata's greeting before sending without nc's close wait.
 [hooks]
-on_mode_enter = '''exec exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"game"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
-on_mode_exit = '''exec [ "$NERU_REASON" = switched ] && exit 0; exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"game"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
+on_mode_enter = '''exec exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"standard"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
+on_mode_exit = '''exec [ "$NERU_REASON" = switched ] && exit 0; exec 9>"${TMPDIR:-/tmp}/neru-kanata.lock" && /usr/bin/lockf -s -t 1 9 || exit 0; case "$(/opt/homebrew/bin/neru status --json 2>/dev/null)" in *'"mode": "idle"'*|*'"mode":"idle"'*) l=base;; *'"mode": "'*|*'"mode":"'*) l=neru;; *) exit 0;; esac; { exec 3<>/dev/tcp/127.0.0.1/5829; } 2>/dev/null || exit 0; read -r -t 1 x <&3 || exit 0; case "$x" in *'"standard"'*|*'"'"$l"'"'*) exit 0;; esac; printf '{"ChangeLayer":{"new":"%s"}}\n' "$l" >&3'''
 
 [hints]
 enabled = true

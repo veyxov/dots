@@ -10,7 +10,7 @@
 ;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
 ;;   z  x c v b  spc  n m , .                  z=Cmd, thumbs: REP NAV/t SYM/spc TAB | A-tab/WIN CTL/left SYM/spc ALT/right (spacebar = one-shot Shift)
 ;;
-;; Left Shift + Right Shift toggles the plain QWERTY `game` layer (games,
+;; Left Shift + Right Shift toggles the plain QWERTY `standard` layer (games,
 ;; YouTube, someone else typing). It sticks until toggled back or kanata restarts.
 ;;
 ;; lsft stays native shift (imperial has none; zero-cost safety net).
@@ -164,9 +164,9 @@
   ;; Right Cmd (easy right-thumb key): tap = Neru hints (click by label), hold = WIN layer.
   win     (tap-hold-press 0 200 C-A-S-M-spc (layer-while-held win))
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
-  ;; Left Shift + Right Shift: base <-> game
-  game    (switch ((input real lsft)) (layer-switch game) break () XX break)
-  ungame  (switch ((input real lsft)) (layer-switch base) break () rsft break)
+  ;; Left Shift + Right Shift: base <-> standard
+  std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
+  unstd   (switch ((input real lsft)) (layer-switch base) break () rsft break)
   ;; NAV actions send Hyper+key; AeroSpace/neru bind them, not the keyboard.
   oshyp   (one-shot-press-pcancel 65535 C-A-S-lmet)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
@@ -234,24 +234,24 @@
 ;; inputs; each chord is disabled on layers where QMK remaps its keys away from the
 ;; combo's keycodes. (p [) covers both ei_enter and fnc "()"->enter.
 (defchordsv2
-  (4 5)   (multi z @exnw)              20 first-release (nav sym game win neru)                  ;; mp -> z, ы in Cyrillic
-  (2 3)   (multi q @exnw)              35 first-release (nav sym game win neru)                  ;; jf -> q
-  (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 35 first-release (nav sym game win neru) ;; fm -> "qu", ь in Cyrillic
-  (p [)   ret            20 first-release (nav num numw game win neru)                           ;; ei -> enter, () -> enter
-  (w e)   esc            20 first-release (nav sym num numw game win neru)                       ;; sn -> esc
-  (w r)   (macro C-(20 spc 20)) 20 first-release (nav sym num numw game win neru)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
-  (e r)   tab            20 first-release (nav sym num numw game win neru)                       ;; nd -> tab
-  (o p)   A-bspc         20 first-release (nav sym num numw game win neru)                       ;; ae -> word-bspc
+  (4 5)   (multi z @exnw)              20 first-release (nav sym standard win neru)                  ;; mp -> z, ы in Cyrillic
+  (2 3)   (multi q @exnw)              35 first-release (nav sym standard win neru)                  ;; jf -> q
+  (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 35 first-release (nav sym standard win neru) ;; fm -> "qu", ь in Cyrillic
+  (p [)   ret            20 first-release (nav num numw standard win neru)                           ;; ei -> enter, () -> enter
+  (w e)   esc            20 first-release (nav sym num numw standard win neru)                       ;; sn -> esc
+  (w r)   (macro C-(20 spc 20)) 20 first-release (nav sym num numw standard win neru)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
+  (e r)   tab            20 first-release (nav sym num numw standard win neru)                       ;; nd -> tab
+  (o p)   A-bspc         20 first-release (nav sym num numw standard win neru)                       ;; ae -> word-bspc
   (a s)   (switch ((layer numw)) (multi @exnw M-c) break
-                  () M-c break)           20 first-release (nav sym game win neru)               ;; gl -> direct copy; also leave numword
-  (s d)   M-v            20 first-release (nav sym num numw game win neru)                       ;; lc -> paste (num: c is 8)
-  (a s d) M-a            35 first-release (nav sym num numw game win neru)                       ;; glc -> select all (num: c is 8)
-  (o p [) ;              35 first-release (nav sym num numw game win neru)                       ;; aei -> ;
-  (, c)   @cw            20 first-release (nav sym num numw game win neru)              ;; caps word, sym/spc + nav/t
-  (v spc) @numword       20 first-release (nav sym game win neru)                                ;; sym/spc + shift -> numword toggle
-  (0 -)   pgup           35 first-release (nav sym num numw game win neru)                       ;; / ? -> pgup
-  (- =)   (multi pgdn @exnw)           35 first-release (nav sym game win neru)                  ;; ? ' -> pgdn
-  (0 p)   (macro = S-.)  20 first-release (nav sym num numw game win neru)                       ;; /e -> "=>"
+                  () M-c break)           20 first-release (nav sym standard win neru)               ;; gl -> direct copy; also leave numword
+  (s d)   M-v            20 first-release (nav sym num numw standard win neru)                       ;; lc -> paste (num: c is 8)
+  (a s d) M-a            35 first-release (nav sym num numw standard win neru)                       ;; glc -> select all (num: c is 8)
+  (o p [) ;              35 first-release (nav sym num numw standard win neru)                       ;; aei -> ;
+  (, c)   @cw            20 first-release (nav sym num numw standard win neru)              ;; caps word, sym/spc + nav/t
+  (v spc) @numword       20 first-release (nav sym standard win neru)                                ;; sym/spc + shift -> numword toggle
+  (0 -)   pgup           35 first-release (nav sym num numw standard win neru)                       ;; / ? -> pgup
+  (- =)   (multi pgdn @exnw)           35 first-release (nav sym standard win neru)                  ;; ? ' -> pgdn
+  (0 p)   (macro = S-.)  20 first-release (nav sym num numw standard win neru)                       ;; /e -> "=>"
 )
 
 (deflayer base
@@ -259,7 +259,7 @@
   grv  grv
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
-  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @game
+  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @std
   XX @rep  @ltnav @symspc tab @smous @winn @ctlleft @symspc @altrght XX
   @cmdl
   XX   XX   XX   XX   @win
@@ -269,24 +269,24 @@
 ;;   caps right click, a back, s Opt+Right, d forward.  Right top row 9 0 - = scroll.
 (deflayer nav
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
-  grv  grv
-  @osl   M-z  C-S-tab C-tab @clip M-S-z XX @scrn @mwl @mwd @mwu   @mwr    @funds
+  XX   XX
+  XX     M-z  C-S-tab C-tab @clip M-S-z XX XX @mwl @mwd @mwu   @mwr    XX
   del    @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
-  mrtp   M-[  A-rght M-] b XX  XX   XX   @fmins C-A-S-M-w M-spc XX XX XX
-  XX rpt  @ltnav XX tab @smous @winn XX XX XX XX
-  @cmdl
-  XX   XX   XX   XX   @win
+  mrtp   M-[  A-rght M-] XX XX  XX   XX   XX C-A-S-M-w M-spc XX XX XX
+  XX rpt  @ltnav XX tab @smous XX XX XX XX XX
+  XX
+  XX   XX   XX   XX   XX
 )
 
 (deflayer num
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
-  grv  grv
-  @osl   j    f    m    p    v    XX   @scrn  @fdot  S-=    @fques '       @funds
-  bspc   6    4    0    2    w    XX   XX    @fcomm 3   1      5      7      @fcoln
-  x      g    l    8    b    XX   XX   XX   @fmins 9   o    y      k      XX
-  XX rpt  bspc spc tab @smous @winn .    spc - XX
-  @cmdl
-  XX   XX   XX   XX   @win
+  XX   XX
+  XX     XX   XX   XX   XX   XX   XX   XX     XX     S-=    XX     XX      XX
+  bspc   6    4    0    2    XX   XX   XX     XX     3      1      5       7      XX
+  XX     XX   XX   8    XX   XX   XX   XX     XX     9      XX     XX      XX     XX
+  XX rpt  bspc spc tab XX XX .    spc - XX
+  XX
+  XX   XX   XX   XX   XX
 )
 
 ;; NUMWORD layer, same keys as num; anything outside QMK's allowlist (digits
@@ -296,7 +296,7 @@
   grv  grv
   (t! ex @osl) (t! ex j) (t! ex f) (t! ex m) (t! ex p) (t! ex v) XX (t! ex @scrn) @fdot S-= (t! ex @fques) (t! ex ') (t! ex @funds)
   bspc         6    4    0    2    (t! ex w) XX XX (t! ex @fcomm) 3   1      5      7      (t! ex @fcoln)
-  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) @game
+  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) @std
   XX rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @winn) . (t! ex spc) - XX
   @cmdl
   XX   XX   XX   XX   (t! ex @win)
@@ -304,13 +304,13 @@
 
 (deflayer sym
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
-  grv  grv
-  @osl   @sq  S-,  S-.  S-=  v    XX   @fdot S-7    @srb   [      S-5     @funds
-  bspc   S-1  @fmins @sdq =   S-3  XX   XX   0    ;     S-0    S-9    S-4    @fcoln
-  S-6    @symslsh S-2 \   b    XX   XX   XX   S-grv S-8 @srcb  S-[    grv    XX
-  XX bspc spc  @symspc tab  S-ret @winn @ctlleft @symspc @altrght XX
-  @cmdl
-  XX   XX   XX   XX   @win
+  XX   XX
+  XX     @sq  S-,  S-.  S-=  XX   XX   XX    S-7    @srb   [      S-5     XX
+  bspc   S-1  @fmins @sdq =   S-3  XX   XX   0    ;     S-0    S-9    S-4    XX
+  S-6    @symslsh S-2 \   XX   XX   XX   XX   S-grv S-8 @srcb  S-[    grv    XX
+  XX bspc spc  @symspc tab  S-ret XX XX @symspc XX XX
+  XX
+  XX   XX   XX   XX   XX
 )
 
 ;; WIN layer: hold Right Cmd or thumb n (right thumb), left thumb helps. Same fingers as NAV, but for windows.
@@ -349,7 +349,7 @@
   grv  grv
   @osl   j    f    m    p    v    XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    d    w    XX   XX    @fcomm a   e      i      h       @fcoln
-  x      g    l    c    b    XX   XX   XX   @fmins u   o    y      k      @game
+  x      g    l    c    b    XX   XX   XX   @fmins u   o    y      k      @std
   XX rpt  @ltnav @symspc tab @smous A-tab @ctlleft @symspc @altrght XX
   @cmdl
   XX   XX   XX   XX   @win
@@ -357,12 +357,12 @@
 
 ;; Plain QWERTY with the Mac's F-row legends (F3-F6 have no kanata 1.12 names).
 ;; No chords, tap-holds or one-shots, so held keys behave in games.
-(deflayer game
+(deflayer standard
   esc  brdn brup f3   f4   f5   f6   prev pp   next mute vold volu
   grv  nubs
   1    2    3    4    5    6    7    8    9    0    -    =    bspc
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    ret
-  caps a    s    d    f    g    h    j    k    l    ;    '    \    @ungame
+  caps a    s    d    f    g    h    j    k    l    ;    '    \    @unstd
   z    x    c    v    b    spc  n    m    ,    .    /
   lmet
   left down up rght rmet
