@@ -32,6 +32,7 @@
     "Apple Internal Keyboard / Trackpad"
   )
   concurrent-tap-hold yes
+  chords-v2-min-idle 25
   log-layer-changes no ;; each change dumps the whole layer into the root-owned log (36 MB by Oct 28)
   process-unmapped-keys yes ;; keeps modifiers and F-row passing through; smous needs physical Opt/Cmd/Ctrl
 )
@@ -58,83 +59,50 @@
         (not (input virtual cyr))))
   $out break)
 
+;; Cyrillic repeat templates:
+;;   rep-re: repeats already-Option-emitted letters (and their shifted forms)
+;;   rep-sym: repeats Option-wrapped SYM symbols (', ], /)
+;;   rep-key: rewrites base key $k -> Option+$out (shifted -> Option+Shift+$out)
+(deftemplate rep-re (k out sout)
+  ((and (input virtual cyr) (key-history $k 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history $k 4)))) $sout break
+  ((and (input virtual cyr) (key-history $k 1) (key-history lalt 2) (or (key-history bspc 3) (key-history $k 3)))) $out break)
+
+(deftemplate rep-sym (k out sout)
+  ((and (input virtual cyr) (key-history $k 1) (key-history lsft 2) (key-history lalt 3))) $sout break
+  ((and (input virtual cyr) (key-history $k 1) (key-history lalt 2))) $out break)
+
+(deftemplate rep-key (k out sout)
+  ((and (input virtual cyr) (key-history $k 1) (key-history lsft 2))) (multi (release-key $k) (macro bspc $sout)) break
+  ((and (input virtual cyr) (key-history $k 1))) (multi (release-key $k) (macro bspc $out)) break)
+
 (defalias
-  ;; Cyrillic: letter + REP = Tajik/Russian letter macOS puts behind Left Option
-  ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ ч->ҷ я->ю). з is on keycode ' (its
-  ;; ж stays on Option+z); REP after ы (keycode z) is a plain repeat.
-  ;; release-key: on a fast roll the letter is still held, so Option+letter
-  ;; would be swallowed as a repeat.
-  ;; key-history counts modifiers as emitted keys (A-S-k is emitted lalt, lsft, k):
-  ;;  - Cmd/Ctrl right before the key = a shortcut (Cmd+C is lmet, c): REP does
-  ;;    nothing in Cyrillic rather than rewrite c to ҷ.
-  ;;  - lalt before the key = the last character was sent with Option: a REP letter
-  ;;    (ж ҷ ...) or a SYM symbol (' ] / ? } "). A second REP repeats it exactly
-  ;;    (з REP REP was жы, т REP REP was щ, ? REP was ю). For letters the REP's own
-  ;;    bspc (or the same letter, for a third REP) must precede, so Option held
-  ;;    alone and then и + REP is still ӣ, not иӣ.
-  ;;  - lsft before the key = the letter was capitalised (one-shot or held Shift);
-  ;;    REP then sends Option+Shift so the REP letter stays capital (Ч REP = Ҷ).
+  ;; Cyrillic: letter + REP = Tajik/Russian letter behind Left Option
+  ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ ч->ҷ я->ю).
+  ;; Cmd/Ctrl right before the key = shortcut: REP does nothing in Cyrillic.
   rep (switch
     ((and (input virtual cyr) (or (key-history lmet 2) (key-history lctl 2)
                  (and (key-history lsft 2) (or (key-history lmet 3) (key-history lctl 3)))))) XX break
-    ((and (input virtual cyr) (key-history i 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history i 4)))) A-S-i break
-    ((and (input virtual cyr) (key-history u 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history u 4)))) A-S-u break
-    ((and (input virtual cyr) (key-history g 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history g 4)))) A-S-g break
-    ((and (input virtual cyr) (key-history z 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history z 4)))) A-S-z break
-    ((and (input virtual cyr) (key-history e 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history e 4)))) A-S-e break
-    ((and (input virtual cyr) (key-history y 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history y 4)))) A-S-y break
-    ((and (input virtual cyr) (key-history w 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history w 4)))) A-S-w break
-    ((and (input virtual cyr) (key-history h 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history h 4)))) A-S-h break
-    ((and (input virtual cyr) (key-history c 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history c 4)))) A-S-c break
-    ((and (input virtual cyr) (key-history . 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history . 4)))) A-S-. break
-    ((and (input virtual cyr) (key-history ' 1) (key-history lsft 2) (key-history lalt 3))) A-S-' break
-    ((and (input virtual cyr) (key-history ] 1) (key-history lsft 2) (key-history lalt 3))) A-S-] break
-    ((and (input virtual cyr) (key-history / 1) (key-history lsft 2) (key-history lalt 3))) A-S-/ break
-    ((and (input virtual cyr) (key-history i 1) (key-history lalt 2) (or (key-history bspc 3) (key-history i 3)))) A-i break
-    ((and (input virtual cyr) (key-history u 1) (key-history lalt 2) (or (key-history bspc 3) (key-history u 3)))) A-u break
-    ((and (input virtual cyr) (key-history g 1) (key-history lalt 2) (or (key-history bspc 3) (key-history g 3)))) A-g break
-    ((and (input virtual cyr) (key-history z 1) (key-history lalt 2) (or (key-history bspc 3) (key-history z 3)))) A-z break
-    ((and (input virtual cyr) (key-history e 1) (key-history lalt 2) (or (key-history bspc 3) (key-history e 3)))) A-e break
-    ((and (input virtual cyr) (key-history y 1) (key-history lalt 2) (or (key-history bspc 3) (key-history y 3)))) A-y break
-    ((and (input virtual cyr) (key-history w 1) (key-history lalt 2) (or (key-history bspc 3) (key-history w 3)))) A-w break
-    ((and (input virtual cyr) (key-history h 1) (key-history lalt 2) (or (key-history bspc 3) (key-history h 3)))) A-h break
-    ((and (input virtual cyr) (key-history c 1) (key-history lalt 2) (or (key-history bspc 3) (key-history c 3)))) A-c break
-    ((and (input virtual cyr) (key-history . 1) (key-history lalt 2) (or (key-history bspc 3) (key-history . 3)))) A-. break
-    ((and (input virtual cyr) (key-history ' 1) (key-history lalt 2))) A-' break
-    ((and (input virtual cyr) (key-history ] 1) (key-history lalt 2))) A-] break
-    ((and (input virtual cyr) (key-history / 1) (key-history lalt 2))) A-/ break
-    ((and (input virtual cyr) (key-history i 1) (key-history lsft 2))) (multi (release-key i) (macro bspc A-S-i)) break
-    ((and (input virtual cyr) (key-history u 1) (key-history lsft 2))) (multi (release-key u) (macro bspc A-S-u)) break
-    ((and (input virtual cyr) (key-history g 1) (key-history lsft 2))) (multi (release-key g) (macro bspc A-S-g)) break
-    ((and (input virtual cyr) (key-history ' 1) (key-history lsft 2))) (multi (release-key ') (macro bspc A-S-z)) break
-    ((and (input virtual cyr) (key-history e 1) (key-history lsft 2))) (multi (release-key e) (macro bspc A-S-e)) break
-    ((and (input virtual cyr) (key-history w 1) (key-history lsft 2))) (multi (release-key w) (macro bspc A-S-y)) break
-    ((and (input virtual cyr) (key-history t 1) (key-history lsft 2))) (multi (release-key t) (macro bspc A-S-w)) break
-    ((and (input virtual cyr) (key-history ] 1) (key-history lsft 2))) (multi (release-key ]) (macro bspc A-S-h)) break
-    ((and (input virtual cyr) (key-history c 1) (key-history lsft 2))) (multi (release-key c) (macro bspc A-S-c)) break
-    ((and (input virtual cyr) (key-history / 1) (key-history lsft 2))) (multi (release-key /) (macro bspc A-S-.)) break
-    ((and (input virtual cyr) (key-history i 1))) (multi (release-key i) (macro bspc A-i)) break
-    ((and (input virtual cyr) (key-history u 1))) (multi (release-key u) (macro bspc A-u)) break
-    ((and (input virtual cyr) (key-history g 1))) (multi (release-key g) (macro bspc A-g)) break
-    ((and (input virtual cyr) (key-history ' 1))) (multi (release-key ') (macro bspc A-z)) break
-    ((and (input virtual cyr) (key-history e 1))) (multi (release-key e) (macro bspc A-e)) break
-    ((and (input virtual cyr) (key-history w 1))) (multi (release-key w) (macro bspc A-y)) break
-    ((and (input virtual cyr) (key-history t 1))) (multi (release-key t) (macro bspc A-w)) break
-    ((and (input virtual cyr) (key-history ] 1))) (multi (release-key ]) (macro bspc A-h)) break
-    ((and (input virtual cyr) (key-history c 1))) (multi (release-key c) (macro bspc A-c)) break
-    ((and (input virtual cyr) (key-history / 1))) (multi (release-key /) (macro bspc A-.)) break
+    (t! rep-re  i A-i A-S-i) (t! rep-re  u A-u A-S-u) (t! rep-re  g A-g A-S-g)
+    (t! rep-re  z A-z A-S-z) (t! rep-re  e A-e A-S-e) (t! rep-re  y A-y A-S-y)
+    (t! rep-re  w A-w A-S-w) (t! rep-re  h A-h A-S-h) (t! rep-re  c A-c A-S-c)
+    (t! rep-re  . A-. A-S-.)
+    (t! rep-sym ' A-' A-S-') (t! rep-sym ] A-] A-S-]) (t! rep-sym / A-/ A-S-/)
+    (t! rep-key i A-i A-S-i) (t! rep-key u A-u A-S-u) (t! rep-key g A-g A-S-g)
+    (t! rep-key ' A-z A-S-z) (t! rep-key e A-e A-S-e) (t! rep-key w A-y A-S-y)
+    (t! rep-key t A-w A-S-w) (t! rep-key ] A-h A-S-h) (t! rep-key c A-c A-S-c)
+    (t! rep-key / A-. A-S-.)
     () rpt break)
   ;; layer holds / one-shots
   osl    (one-shot 65535 (layer-while-held num))         ;; OSL(_NUM)
   ;; T straight after REP stays a plain tap (QMK repeat-guard); input-history
   ;; recency 2 = previous input, 1 is this press. x is the physical REP key.
   ltnav  (switch ((input-history real x 2)) t break
-                 () (tap-hold 0 200 t (layer-while-held nav)) break) ;; LT(_NAV, KC_T)
-  symspc (tap-hold 0 200 spc (layer-while-held sym))   ;; LT(_SYM, KC_SPC)
+                 () (tap-hold 0 175 t (layer-while-held nav)) break) ;; LT(_NAV, KC_T)
+  symspc (tap-hold 0 175 spc (layer-while-held sym))   ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
   ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   ;; Cmd tap opens the launcher (Vorssaint command bar = Opt+Space); hold stays Cmd
-  cmdl   (tap-hold-press 0 200 A-spc lmet)
+  cmdl   (tap-hold-press 0 175 A-spc lmet)
   ;; NAV home-row mods (QMK OSM): tap Cmd under NAV, release T, tap a
   ;; letter -> Cmd+letter; held they act as normal mods (shift-select).
   osalt  (one-shot-press-pcancel 65535 lalt)
@@ -146,19 +114,19 @@
 
   ;; thumb row
   ;; HOLD_ON_OTHER_KEY_PRESS for the arrow mod-taps (fast Alt+M rolls)
-  ctlleft (tap-hold-press 0 200 left lctl)             ;; MT(MOD_LCTL, KC_LEFT)
-  altrght (tap-hold-press 0 200 rght lalt)             ;; MT(MOD_LALT, KC_RGHT)
+  ctlleft (tap-hold-press 0 175 left lctl)             ;; MT(MOD_LCTL, KC_LEFT)
+  altrght (tap-hold-press 0 175 rght lalt)             ;; MT(MOD_LALT, KC_RGHT)
   lock    C-M-q                                          ;; macOS native Lock Screen (on WIN+Esc)
   ;; Thumb n (right thumb, beside the spacebar): tap = Alt+Tab (AeroSpace: last
   ;; workspace), hold = WIN layer. Right Cmd stays the other way into WIN.
-  winn    (tap-hold-release 0 200 A-tab (layer-while-held win)) ;; -release: rolling off n into a letter stays a tap
+  winn    (tap-hold-release 0 175 A-tab (layer-while-held win)) ;; -release: rolling off n into a letter stays a tap
   ;; Caps word. Cyrillic letters sit on a-z ' / ] (з ы я ь), which the default
   ;; caps word would not shift; REP letters (Option chords) end the word.
   cw      (switch ((input virtual cyr))
                   (caps-word-custom-toggle 5000 (a b c d e f g h i j k l m n o p q r s t u v w x y z ' / ]) (- bspc 0 1 2 3 4 5 6 7 8 9)) break
                   () (caps-word-toggle 5000) break)
   ;; Right Cmd (easy right-thumb key): tap = Neru hints (click by label), hold = WIN layer.
-  win     (tap-hold-press 0 200 C-A-S-M-spc (layer-while-held win))
+  win     (tap-hold-press 0 175 C-A-S-M-spc (layer-while-held win))
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
@@ -249,7 +217,7 @@
 
 (deflayer base
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
-  grv  grv
+  grv  XX
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
   @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @std
@@ -272,7 +240,7 @@
 )
 
 (deflayer num
-  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  (layer-switch base) XX XX XX XX XX XX XX XX XX XX XX XX
   XX   XX
   XX     XX   XX   XX   XX   XX   XX   XX     XX     S-=    XX     XX      XX
   bspc   6    4    0    2    XX   XX   XX     XX     3      1      5       7      XX
@@ -287,7 +255,7 @@
   XX   XX
   XX     @sq  S-,  S-.  S-=  XX   XX   XX    S-7    @srb   [      S-5     XX
   bspc   S-1  @fmins @sdq =   S-3  XX   XX   0    ;     S-0    S-9    S-4    XX
-  S-6    @symslsh S-2 \   XX   XX   XX   XX   S-grv S-8 @srcb  S-[    grv    XX
+  S-6    @symslsh S-2 \   XX   XX   XX   XX   XX    S-8 @srcb  S-[    XX     XX
   XX bspc spc  @symspc tab  S-ret XX XX @symspc XX XX
   XX
   XX   XX   XX   XX   XX

@@ -25,7 +25,7 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 |---|---|---|
 | `base` | Default | Hands Down TSX alphas, adaptive keys, chords, thumb holds |
 | `nav` | Hold `T` (`@ltnav`) | Editing, one-shot mods (`@osalt/ossft/osctl/osmet/oshyp`), arrows, scroll (`@mwl/d/u/r`), `mrtp` |
-| `num` | One-shot `1` (`@osl`) or toggle `v + spc` (`@numtog`) | Digits `0–9`, `+` (`S-=`), `.`, `-`, `bspc`, `rpt`, `spc`, `tab` |
+| `num` | One-shot `1` (`@osl`) or toggle `v + spc` (`@numtog`) | Digits `0–9`, `+` (`S-=`), `.`, `-`, `bspc`, `rpt`, `spc`, `tab`, `esc` (exit) |
 | `sym` | Hold `Space` (`@symspc`) | Programming/punctuation symbols, `S-ret` on thumb |
 | `win` | Hold `Right ⌘` (`@win`) or `n` thumb (`@winn`) | AeroSpace workspaces (`1–4`), window move/resize, Neru modes, `Lock` (`win + esc`) |
 | `standard` | `LShift + RShift` (`@std` / `@unstd`) | Plain QWERTY with Mac F-row legends for games/video |
