@@ -7,6 +7,7 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 
 ## Design Principles & User Preferences
 - **Minimal layers, zero transparency (`_`), block unused keys (`XX`)**: Never use `_` transparency on overlay layers. Unused keys on `nav`, `num`, `sym`, `win` must be `XX`.
+- **Always show diff + visualization**: After any layout edit, show the `git diff` and render the updated layout visualization (`html_preview` → `html_render`).
 - **Left-thumb primary**: User prefers the left thumb. Keep `T` + `NAV` on left thumb (`@ltnav`) and `SYM` + `Space` on `@symspc`.
 - **Tajik 95% / Russian 5%**: Prioritize Tajik ergonomics (`з` on `'` base key, `ж` on `Repeat` after `з`).
 - **Voice-first English, hand-typed Tajik**: FluidVoice (`Right Option`) handles most English prose (~441k chars / 72 days); Tajik is typed by hand, so Cyrillic ergonomics matter most.
