@@ -11,11 +11,14 @@ Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
   - `macos/launchdaemons/` — LaunchDaemon plists for kanata and the
     Karabiner VirtualHIDDevice daemon.
   - `macos/install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-    what kanata 1.12 needs) and bootstraps the driver daemon; run manually.
-    Kanata Bar manages Kanata itself. Open it with `kr`, then use its menu bar
-    Start/Stop controls. Grant Accessibility when prompted. Remapping and crash
-    restarts are off by default; Launch at Login can be enabled in the app menu.
-    The installer disables the legacy Kanata LaunchDaemon to avoid conflicts.
+    what kanata 1.12 needs) and bootstraps both daemons; run manually. Kanata
+    then starts at every boot. Left Shift + Right Shift toggles plain QWERTY
+    for games and video. Tap Right Cmd for Neru hints (click by label). Hold it for the WIN layer
+    (right-hand lower row there = Neru grid/scroll/recursive/bisect/vim/monitor):
+    `q w e r` = workspace 1-4, `o p [ ]` = move window left/down/up/right, Space or
+    Left Shift sends it to a workspace, left thumb `x c v` = previous window / next window /
+    previous workspace (see `aerospace.toml`). `kr` restarts kanata.
+    After `brew upgrade kanata`, re-grant Input Monitoring and Accessibility to the new binary.
   - `macos/defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults,
     not applied automatically; run manually with `./mac/macos/defaults.sh`.
 - `linux/` — Arch Linux setup:

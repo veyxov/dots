@@ -5,10 +5,13 @@
 ;; laptop mimics the split board. Letters live one row up from their qwerty
 ;; position; bottom letter row is the thumb row.
 ;;
-;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _
+;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _   (Cyrillic: ' = з, / = я)
 ;;   tab  q w e r t   |  i o p [ ] ret         row2: bspc r s n d w | , a e i h :
 ;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
-;;   z  x c v b  spc  n m , .                  z=Cmd, thumbs: REP NAV/t SYM/spc TAB | LOCK CTL/left SYM/spc ALT/right (spacebar = one-shot Shift)
+;;   z  x c v b  spc  n m , .                  z=Cmd, thumbs: REP NAV/t SYM/spc TAB | A-tab/WIN CTL/left SYM/spc ALT/right (spacebar = one-shot Shift)
+;;
+;; Left Shift + Right Shift toggles the plain QWERTY `game` layer (games,
+;; YouTube, someone else typing). It sticks until toggled back or kanata restarts.
 ;;
 ;; lsft stays native shift (imperial has none; zero-cost safety net).
 ;; Known deviations from QMK: no alt-repeat (Ctrl+REP), PV->LV uses a
@@ -17,6 +20,9 @@
 ;; likewise treats a rewrite's output as the prior), the LTNAV repeat-guard
 ;; only looks one input back (T right after REP), one-shots expire after
 ;; 65.5s (kanata max; QMK never).
+;; Cyrillic needs the RussianTajikPhonetic2 keylayout (Tajik-first: ' = з, the
+;; (4 5) chord = ы); Kanata only ever adds LEFT Option, never right Option
+;; (physical Right Option is the dictation hotkey).
 ;; FN/CRYL layers removed (matches QMK); media/volume/brightness already
 ;; come from the Mac's native F-row hardware keys, untouched by kanata's
 ;; defsrc, so nothing was lost by dropping the FN layer.
@@ -38,7 +44,7 @@
   caps a    s    d    f    g    h    j    k    l    ;    '    \    rsft
   z    x    c    v    b    spc  n    m    ,    .    /
   lmet
-  left down up rght
+  left down up rght rmet
 )
 
 ;; Held by kanata-lang-sync (lang-sync.swift) while macOS is in Cyrillic.
@@ -48,29 +54,79 @@
 ;; within 200ms (ADAPTIVE_TERM) and no mods are held (QMK guard).
 (deftemplate adapt (prior out)
   ((and (key-timing 1 less-than 200) (key-history $prior 1)
-        (not lctl) (not rctl) (not lalt) (not ralt) (not lmet) (not rmet)
+        (not lctl) (not rctl) (not lalt) (not ralt) (not lmet)
         (not (input virtual cyr))))
   $out break)
 
-;; numw key that also leaves numword
-(deftemplate ex (k) (multi $k (layer-switch base)))
+;; numw key that also leaves numword. Switch first: kanata clears an output chord (A-tab, M-c)
+;; or one-shot as soon as another action runs after it.
+(deftemplate ex (k) (multi (layer-switch base) $k))
 
 (defalias
-  ;; Cyrillic: letter + REP = Tajik/Russian letter macOS puts behind Option
-  ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ) or on digit keys (ч->ҷ я->ю).
+  ;; Cyrillic: letter + REP = Tajik/Russian letter macOS puts behind Left Option
+  ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ ч->ҷ я->ю). з is on keycode ' (its
+  ;; ж stays on Option+z); REP after ы (keycode z) is a plain repeat.
   ;; release-key: on a fast roll the letter is still held, so Option+letter
   ;; would be swallowed as a repeat.
+  ;; key-history counts modifiers as emitted keys (A-S-k is emitted lalt, lsft, k):
+  ;;  - Cmd/Ctrl right before the key = a shortcut (Cmd+C is lmet, c): REP does
+  ;;    nothing in Cyrillic rather than rewrite c to ҷ.
+  ;;  - lalt before the key = the last character was sent with Option: a REP letter
+  ;;    (ж ҷ ...) or a SYM symbol (' ] / ? } "). A second REP repeats it exactly
+  ;;    (з REP REP was жы, т REP REP was щ, ? REP was ю). For letters the REP's own
+  ;;    bspc (or the same letter, for a third REP) must precede, so Option held
+  ;;    alone and then и + REP is still ӣ, not иӣ.
+  ;;  - lsft before the key = the letter was capitalised (one-shot or held Shift);
+  ;;    REP then sends Option+Shift so the REP letter stays capital (Ч REP = Ҷ).
   rep (switch
+    ((and (input virtual cyr) (or (key-history lmet 2) (key-history lctl 2)
+                 (and (key-history lsft 2) (or (key-history lmet 3) (key-history lctl 3)))))) XX break
+    ((and (input virtual cyr) (key-history i 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history i 4)))) A-S-i break
+    ((and (input virtual cyr) (key-history u 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history u 4)))) A-S-u break
+    ((and (input virtual cyr) (key-history g 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history g 4)))) A-S-g break
+    ((and (input virtual cyr) (key-history z 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history z 4)))) A-S-z break
+    ((and (input virtual cyr) (key-history e 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history e 4)))) A-S-e break
+    ((and (input virtual cyr) (key-history y 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history y 4)))) A-S-y break
+    ((and (input virtual cyr) (key-history w 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history w 4)))) A-S-w break
+    ((and (input virtual cyr) (key-history h 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history h 4)))) A-S-h break
+    ((and (input virtual cyr) (key-history c 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history c 4)))) A-S-c break
+    ((and (input virtual cyr) (key-history . 1) (key-history lsft 2) (key-history lalt 3) (or (key-history bspc 4) (key-history . 4)))) A-S-. break
+    ((and (input virtual cyr) (key-history ' 1) (key-history lsft 2) (key-history lalt 3))) A-S-' break
+    ((and (input virtual cyr) (key-history ] 1) (key-history lsft 2) (key-history lalt 3))) A-S-] break
+    ((and (input virtual cyr) (key-history / 1) (key-history lsft 2) (key-history lalt 3))) A-S-/ break
+    ((and (input virtual cyr) (key-history i 1) (key-history lalt 2) (or (key-history bspc 3) (key-history i 3)))) A-i break
+    ((and (input virtual cyr) (key-history u 1) (key-history lalt 2) (or (key-history bspc 3) (key-history u 3)))) A-u break
+    ((and (input virtual cyr) (key-history g 1) (key-history lalt 2) (or (key-history bspc 3) (key-history g 3)))) A-g break
+    ((and (input virtual cyr) (key-history z 1) (key-history lalt 2) (or (key-history bspc 3) (key-history z 3)))) A-z break
+    ((and (input virtual cyr) (key-history e 1) (key-history lalt 2) (or (key-history bspc 3) (key-history e 3)))) A-e break
+    ((and (input virtual cyr) (key-history y 1) (key-history lalt 2) (or (key-history bspc 3) (key-history y 3)))) A-y break
+    ((and (input virtual cyr) (key-history w 1) (key-history lalt 2) (or (key-history bspc 3) (key-history w 3)))) A-w break
+    ((and (input virtual cyr) (key-history h 1) (key-history lalt 2) (or (key-history bspc 3) (key-history h 3)))) A-h break
+    ((and (input virtual cyr) (key-history c 1) (key-history lalt 2) (or (key-history bspc 3) (key-history c 3)))) A-c break
+    ((and (input virtual cyr) (key-history . 1) (key-history lalt 2) (or (key-history bspc 3) (key-history . 3)))) A-. break
+    ((and (input virtual cyr) (key-history ' 1) (key-history lalt 2))) A-' break
+    ((and (input virtual cyr) (key-history ] 1) (key-history lalt 2))) A-] break
+    ((and (input virtual cyr) (key-history / 1) (key-history lalt 2))) A-/ break
+    ((and (input virtual cyr) (key-history i 1) (key-history lsft 2))) (multi (release-key i) (macro bspc A-S-i)) break
+    ((and (input virtual cyr) (key-history u 1) (key-history lsft 2))) (multi (release-key u) (macro bspc A-S-u)) break
+    ((and (input virtual cyr) (key-history g 1) (key-history lsft 2))) (multi (release-key g) (macro bspc A-S-g)) break
+    ((and (input virtual cyr) (key-history ' 1) (key-history lsft 2))) (multi (release-key ') (macro bspc A-S-z)) break
+    ((and (input virtual cyr) (key-history e 1) (key-history lsft 2))) (multi (release-key e) (macro bspc A-S-e)) break
+    ((and (input virtual cyr) (key-history w 1) (key-history lsft 2))) (multi (release-key w) (macro bspc A-S-y)) break
+    ((and (input virtual cyr) (key-history t 1) (key-history lsft 2))) (multi (release-key t) (macro bspc A-S-w)) break
+    ((and (input virtual cyr) (key-history ] 1) (key-history lsft 2))) (multi (release-key ]) (macro bspc A-S-h)) break
+    ((and (input virtual cyr) (key-history c 1) (key-history lsft 2))) (multi (release-key c) (macro bspc A-S-c)) break
+    ((and (input virtual cyr) (key-history / 1) (key-history lsft 2))) (multi (release-key /) (macro bspc A-S-.)) break
     ((and (input virtual cyr) (key-history i 1))) (multi (release-key i) (macro bspc A-i)) break
     ((and (input virtual cyr) (key-history u 1))) (multi (release-key u) (macro bspc A-u)) break
     ((and (input virtual cyr) (key-history g 1))) (multi (release-key g) (macro bspc A-g)) break
-    ((and (input virtual cyr) (key-history z 1))) (multi (release-key z) (macro bspc A-z)) break
+    ((and (input virtual cyr) (key-history ' 1))) (multi (release-key ') (macro bspc A-z)) break
     ((and (input virtual cyr) (key-history e 1))) (multi (release-key e) (macro bspc A-e)) break
     ((and (input virtual cyr) (key-history w 1))) (multi (release-key w) (macro bspc A-y)) break
     ((and (input virtual cyr) (key-history t 1))) (multi (release-key t) (macro bspc A-w)) break
     ((and (input virtual cyr) (key-history ] 1))) (multi (release-key ]) (macro bspc A-h)) break
-    ((and (input virtual cyr) (key-history c 1))) (multi (release-key c) (macro bspc 2)) break
-    ((and (input virtual cyr) (key-history / 1))) (multi (release-key /) (macro bspc 3)) break
+    ((and (input virtual cyr) (key-history c 1))) (multi (release-key c) (macro bspc A-c)) break
+    ((and (input virtual cyr) (key-history / 1))) (multi (release-key /) (macro bspc A-.)) break
     () rpt break)
   ;; layer holds / one-shots
   osl    (one-shot 65535 (layer-while-held num))         ;; OSL(_NUM)
@@ -89,23 +145,44 @@
   ossft  (one-shot-press-pcancel 65535 lsft)
   osctl  (one-shot-press-pcancel 65535 lctl)
   osmet  (one-shot-press-pcancel 65535 lmet)
-  smous  (switch ((or lalt ralt lmet rmet lctl rctl)) spc break
+  smous  (switch ((or lalt ralt lmet lctl rctl)) spc break
                  () (one-shot 65535 lsft) break)         ;; OSM(MOD_LSFT)
 
   ;; thumb row
   ;; HOLD_ON_OTHER_KEY_PRESS for the arrow mod-taps (fast Alt+M rolls)
   ctlleft (tap-hold-press 0 200 left lctl)             ;; MT(MOD_LCTL, KC_LEFT)
   altrght (tap-hold-press 0 200 rght lalt)             ;; MT(MOD_LALT, KC_RGHT)
-  lock    C-M-q                                          ;; macOS native Lock Screen (was Cmd+L, clashed w/ browser addr bar)
+  lock    C-M-q                                          ;; macOS native Lock Screen (on WIN+Esc)
+  ;; Thumb n (right thumb, beside the spacebar): tap = Alt+Tab (AeroSpace: last
+  ;; workspace), hold = WIN layer. Right Cmd stays the other way into WIN.
+  winn    (tap-hold-release 0 200 A-tab (layer-while-held win)) ;; -release: rolling off n into a letter stays a tap
+  ;; Caps word. Cyrillic letters sit on a-z ' / ] (з ы я ь), which the default
+  ;; caps word would not shift; REP letters (Option chords) end the word.
+  cw      (switch ((input virtual cyr))
+                  (caps-word-custom-toggle 5000 (a b c d e f g h i j k l m n o p q r s t u v w x y z ' / ]) (- bspc 0 1 2 3 4 5 6 7 8 9)) break
+                  () (caps-word-toggle 5000) break)
+  ;; Right Cmd (easy right-thumb key): tap = Neru hints (click by label), hold = WIN layer.
+  win     (tap-hold-press 0 200 C-A-S-M-spc (layer-while-held win))
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
-  hyp     (multi lctl lalt lsft lmet)                    ;; hold-only Hyper (QMK HYPR_HD)
+  ;; Left Shift + Right Shift: base <-> game
+  game    (switch ((input real lsft)) (layer-switch game) break () XX break)
+  ungame  (switch ((input real lsft)) (layer-switch base) break () rsft break)
   ;; NAV actions send Hyper+key; AeroSpace/neru bind them, not the keyboard.
   oshyp   (one-shot-press-pcancel 65535 C-A-S-lmet)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
-  ;; monitor toggle/move (macOS shortcuts, same as QMK MON_TOG/MON_MOV)
-  montog M-C-rght
-  monmov M-C-S-rght
+  ;; non-modal NAV scroll (3 lines per step). kanata 1.12 posts up/down with the sign
+  ;; macOS reads the other way round, so the two are swapped here on purpose.
+  mwl     (mwheel-left 40 3)
+  mwd     (mwheel-up 40 3)
+  mwu     (mwheel-down 40 3)
+  mwr     (mwheel-right 40 3)
+
+  ;; monitor focus/move (relocated to WIN+t / WIN+6; Hyper+n / Hyper+p to match aerospace.toml).
+  ;; fork makes WIN+Shift+t (via @ossft or lsft) also emit Hyper+p despite Hyper holding Shift;
+  ;; WIN+6 emits Hyper+p directly. Update QMK MON_TOG/MON_MOV in keymap.h to HYPR(KC_N)/HYPR(KC_P).
+  montog (fork C-A-S-M-n C-A-S-M-p (lsft rsft))
+  monmov C-A-S-M-p
 
   ;; NUMWORD: switches the base layer to numw, whose non-numeric keys fall
   ;; back to base (QMK allowlist: digits . - + bspc rep). Chord toggles it off.
@@ -115,8 +192,18 @@
 
   ;; custom shift keys (QMK custom_shift_keys[])
   fdot  (fork . S-grv (lsft rsft))          ;; . -> ~
-  fslsh (fork / S-7 (lsft rsft))            ;; / -> &
-  fques (fork S-/ S-1 (lsft rsft))          ;; ? -> !
+  ;; Cyrillic: keycode / is я (Shift = Я), so base / types я; ? is Option+Shift+/.
+  fslsh (switch ((input virtual cyr)) (fork / S-/ (lsft rsft)) break
+                () (fork / S-7 (lsft rsft)) break)        ;; / -> & (Cyrillic: я -> Я)
+  fques (switch ((input virtual cyr)) (fork A-S-/ S-1 (lsft rsft)) break
+                () (fork S-/ S-1 (lsft rsft)) break)      ;; ? -> !  (base, num, numw)
+  ;; SYM symbols whose keycodes carry letters in Cyrillic (/ я, ' з, ] ь) are
+  ;; sent with Left Option, where the keylayout keeps the ASCII symbol.
+  symslsh (switch ((input virtual cyr)) (fork A-/ S-7 (lsft rsft)) break () @fslsh break) ;; / -> &
+  sq    (switch ((input virtual cyr)) A-' break () ' break)
+  sdq   (switch ((input virtual cyr)) A-S-' break () S-' break)
+  srb   (switch ((input virtual cyr)) A-] break () ] break)
+  srcb  (switch ((input virtual cyr)) A-S-] break () S-] break)
   fcomm (fork , S-\ (lsft rsft))            ;; , -> |
   funds (fork S-- (unshift grv) (lsft rsft)) ;; _ -> `
   fmins (fork - S-= (lsft rsft))            ;; - -> +
@@ -136,31 +223,35 @@
   ag  (switch (t! adapt g f) () g break)                      ;; GG -> GF
   ax  (switch (t! adapt g s) () x break)                      ;; GX -> GS
   ah  (switch (t! adapt u a) (t! adapt a u)                   ;; UH -> UA, AH -> AU
-              (t! adapt o e) (t! adapt e o) () h break)       ;; OH -> OE, EH -> EO
+              (t! adapt e o) (t! adapt n (macro l)) () h break) ;; EH -> EO, NH -> NL
+  ak  (switch (t! adapt y (macro i)) () k break)              ;; YK -> YI
+  ;; NL/YI are sent as taps: a held output l (or i) would swallow the next real l
+  ;; typed while h (or k) is still down ("inhale" lost its l at fast typing).
 )
 
-;; combos (combos.def), 20ms COMBO_TERM. Keys are physical inputs; each
-;; chord is disabled on layers where QMK remaps its keys away from the
+;; combos (combos.def), 20ms COMBO_TERM; 35ms for the rarely used q, qu/ь,
+;; PgUp, PgDn and the two three-key chords (missed at 20). Keys are physical
+;; inputs; each chord is disabled on layers where QMK remaps its keys away from the
 ;; combo's keycodes. (p [) covers both ei_enter and fnc "()"->enter.
 (defchordsv2
-  (4 5)   (multi z @exnw)              20 first-release (nav sym)                       ;; mp -> z
-  (2 3)   (multi q @exnw)              20 first-release (nav sym)                       ;; jf -> q
-  (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 20 first-release (nav sym)                       ;; fm -> "qu", ь in Cyrillic
-  (p [)   ret            20 first-release (nav num numw)                                ;; ei -> enter, () -> enter
-  (w e)   esc            20 first-release (nav sym num numw)                            ;; sn -> esc
-  (w r)   C-spc          20 first-release (nav sym num numw)                            ;; sd -> lang switch (ctrl+space)
-  (e r)   tab            20 first-release (nav sym num numw)                            ;; nd -> tab
-  (o p)   A-bspc         20 first-release (nav sym num numw)                            ;; ae -> word-bspc
-  (a s)   (switch ((layer numw)) (multi M-c @exnw) break
-                  () M-c break)           20 first-release (nav sym)                       ;; gl -> direct copy; also leave numword
-  (s d)   M-v            20 first-release (nav sym num numw)                            ;; lc -> paste (num: c is 8)
-  (a s d) M-a            20 first-release (nav sym num numw)                            ;; glc -> select all (num: c is 8)
-  (o p [) ;              20 first-release (nav sym num numw)                            ;; aei -> ;
-  (, c)   (caps-word-toggle 5000) 20 first-release (nav sym num numw)                   ;; caps word, sym/spc + nav/t
-  (v spc) @numword       20 first-release (nav sym)                                     ;; sym/spc + shift -> numword toggle
-  (0 -)   pgup           20 first-release (nav sym num numw)                            ;; / ? -> pgup
-  (- =)   (multi pgdn @exnw)           20 first-release (nav sym)                       ;; ? ' -> pgdn
-  (0 p)   (macro = S-.)  20 first-release (nav sym num numw)                            ;; /e -> "=>"
+  (4 5)   (multi z @exnw)              20 first-release (nav sym game win neru)                  ;; mp -> z, ы in Cyrillic
+  (2 3)   (multi q @exnw)              35 first-release (nav sym game win neru)                  ;; jf -> q
+  (3 4)   (switch ((input virtual cyr)) ] break () (multi (macro q u) @exnw) break) 35 first-release (nav sym game win neru) ;; fm -> "qu", ь in Cyrillic
+  (p [)   ret            20 first-release (nav num numw game win neru)                           ;; ei -> enter, () -> enter
+  (w e)   esc            20 first-release (nav sym num numw game win neru)                       ;; sn -> esc
+  (w r)   (macro C-(20 spc 20)) 20 first-release (nav sym num numw game win neru)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
+  (e r)   tab            20 first-release (nav sym num numw game win neru)                       ;; nd -> tab
+  (o p)   A-bspc         20 first-release (nav sym num numw game win neru)                       ;; ae -> word-bspc
+  (a s)   (switch ((layer numw)) (multi @exnw M-c) break
+                  () M-c break)           20 first-release (nav sym game win neru)               ;; gl -> direct copy; also leave numword
+  (s d)   M-v            20 first-release (nav sym num numw game win neru)                       ;; lc -> paste (num: c is 8)
+  (a s d) M-a            35 first-release (nav sym num numw game win neru)                       ;; glc -> select all (num: c is 8)
+  (o p [) ;              35 first-release (nav sym num numw game win neru)                       ;; aei -> ;
+  (, c)   @cw            20 first-release (nav sym num numw game win neru)              ;; caps word, sym/spc + nav/t
+  (v spc) @numword       20 first-release (nav sym game win neru)                                ;; sym/spc + shift -> numword toggle
+  (0 -)   pgup           35 first-release (nav sym num numw game win neru)                       ;; / ? -> pgup
+  (- =)   (multi pgdn @exnw)           35 first-release (nav sym game win neru)                  ;; ? ' -> pgdn
+  (0 p)   (macro = S-.)  20 first-release (nav sym num numw game win neru)                       ;; /e -> "=>"
 )
 
 (deflayer base
@@ -168,21 +259,23 @@
   grv  grv
   @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
   bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
-  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      k      XX
-  XX @rep  @ltnav @symspc tab @smous @lock @ctlleft @symspc @altrght XX
+  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @game
+  XX @rep  @ltnav @symspc tab @smous @winn @ctlleft @symspc @altrght XX
   @cmdl
-  XX   XX   XX   XX
+  XX   XX   XX   XX   @win
 )
 
+;; NAV left hand: 2 undo, 3/4 previous/next tab, 5 clipboard, 6 redo;
+;;   caps right click, a back, s Opt+Right, d forward.  Right top row 9 0 - = scroll.
 (deflayer nav
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   j    C-A-S-M-f m  @clip C-A-S-M-t XX @scrn A-1  A-2    A-3    A-4     @funds
+  @osl   M-z  C-S-tab C-tab @clip M-S-z XX @scrn @mwl @mwd @mwu   @mwr    @funds
   del    @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
-  x      C-A-S-M-g A-rght c b XX  XX   XX   @fmins C-A-S-M-w M-spc C-A-S-M-k @montog @monmov
-  XX rpt  @ltnav C-A-S-M-spc tab @smous @lock C-A-S-M-s C-A-S-M-spc C-A-S-M-c XX
+  mrtp   M-[  A-rght M-] b XX  XX   XX   @fmins C-A-S-M-w M-spc XX XX XX
+  XX rpt  @ltnav XX tab @smous @winn XX XX XX XX
   @cmdl
-  XX   XX   XX   XX
+  XX   XX   XX   XX   @win
 )
 
 (deflayer num
@@ -191,9 +284,9 @@
   @osl   j    f    m    p    v    XX   @scrn  @fdot  S-=    @fques '       @funds
   bspc   6    4    0    2    w    XX   XX    @fcomm 3   1      5      7      @fcoln
   x      g    l    8    b    XX   XX   XX   @fmins 9   o    y      k      XX
-  XX rpt  bspc spc tab @smous @lock .    spc - XX
+  XX rpt  bspc spc tab @smous @winn .    spc - XX
   @cmdl
-  XX   XX   XX   XX
+  XX   XX   XX   XX   @win
 )
 
 ;; NUMWORD layer, same keys as num; anything outside QMK's allowlist (digits
@@ -203,19 +296,74 @@
   grv  grv
   (t! ex @osl) (t! ex j) (t! ex f) (t! ex m) (t! ex p) (t! ex v) XX (t! ex @scrn) @fdot S-= (t! ex @fques) (t! ex ') (t! ex @funds)
   bspc         6    4    0    2    (t! ex w) XX XX (t! ex @fcomm) 3   1      5      7      (t! ex @fcoln)
-  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) XX
-  XX rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @lock) . (t! ex spc) - XX
+  (t! ex x) (t! ex g) (t! ex l) 8 (t! ex b) XX XX XX @fmins 9 (t! ex o) (t! ex y) (t! ex k) @game
+  XX rpt bspc (t! ex spc) (t! ex tab) (t! ex @smous) (t! ex @winn) . (t! ex spc) - XX
   @cmdl
-  XX   XX   XX   XX
+  XX   XX   XX   XX   (t! ex @win)
 )
 
 (deflayer sym
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  grv
-  @osl   '    S-,  S-.  S-'  v    XX   @fdot S-7    ]      [      S-5     @funds
-  bspc   S-1  @fmins S-= =   S-3  XX   XX   0    ;     S-0    S-9    S-4    @fcoln
-  S-6    @fslsh S-2 \   b    XX   XX   XX   S-grv S-8 S-]   S-[    S-2    XX
-  XX bspc spc  @symspc tab  ret @lock @ctlleft @symspc @altrght XX
+  @osl   @sq  S-,  S-.  S-=  v    XX   @fdot S-7    @srb   [      S-5     @funds
+  bspc   S-1  @fmins @sdq =   S-3  XX   XX   0    ;     S-0    S-9    S-4    @fcoln
+  S-6    @symslsh S-2 \   b    XX   XX   XX   S-grv S-8 @srcb  S-[    grv    XX
+  XX bspc spc  @symspc tab  S-ret @winn @ctlleft @symspc @altrght XX
   @cmdl
-  XX   XX   XX   XX
+  XX   XX   XX   XX   @win
+)
+
+;; WIN layer: hold Right Cmd or thumb n (right thumb), left thumb helps. Same fingers as NAV, but for windows.
+;;   esc      = lock screen (deliberate two-hand chord; thumb n is no longer Lock)
+;;   2 3 4 5  = Cmd+1..4 (jump to thread/tab 1..4)      6 = move workspace to next monitor
+;;   q w e r = workspace 1 2 3 4 (+ Shift = move)   t = next monitor (Hyper+n; + Shift -> Hyper+p)
+;;   o p [ ]  (arrows)         = move window left down up right (swap order)
+;;   i / ret  (home/end)       = resize smaller / bigger
+;;   a s d f  = float/tile, fullscreen, tiles<->accordion, Ctrl+Tab (recent thread/tab)
+;;   Neru (mouse-free clicking), right hand lower row:  j grid  k scroll  l recursive-grid
+;;   ; bisect  ' vim (select text)  \ pick monitor.   Tap Right Cmd alone = hints.
+;;   left thumb: x / c / v = previous window / next window / back to previous workspace
+;;   spacebar = one-shot Shift with tap-again cancel (send window/workspace)
+;; No directional focus: 3 windows max on the laptop, x/c cycle them. On a big
+;; monitor add C-A-left/down/up/rght (aerospace 'focus ...') back on a spare row.
+;; AeroSpace binds the emitted chords, see aerospace.toml.
+(deflayer win
+  @lock XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  XX   XX
+  XX   M-1  M-2  M-3  M-4  @monmov XX   XX   XX   XX   XX   XX   XX
+  XX   A-1  A-2  A-3  A-4  @montog XX   XX   C-A--  C-A-S-left C-A-S-down C-A-S-up C-A-S-rght C-A-=
+  XX   C-A-S-M-t C-A-S-M-f C-A-S-M-a C-tab XX XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
+  XX   C-A-S-M-k C-A-S-M-j A-tab XX @ossft XX XX XX XX XX
+  XX
+  XX   XX   XX   XX   XX
+)
+
+;; NERU layer: driven by Neru [hooks] over Kanata TCP 127.0.0.1:5829:
+;;   on_mode_enter -> {"ChangeLayer":{"new":"neru"}}
+;;   on_mode_exit  -> {"ChangeLayer":{"new":"base"}} (skipped when NERU_REASON=switched)
+;; Same Hands-Down positions as base, with all adaptive keys and chords disabled so
+;; fast labels, grid keys, and scroll commands (a/e/i/h, r/s/n/d, gg, dd, ah, eh, oh) pass cleanly.
+;; Physical esc exits modes directly and also drops Kanata back to base (escape hatch if Neru dies); c keeps @ltnav (NAV arrows/scroll); Return via sym+(p [) or sym+spc (S-ret).
+(deflayer neru
+  (multi esc (layer-switch base))  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  grv  grv
+  @osl   j    f    m    p    v    XX   @scrn  @fdot  @fslsh @fques '       @funds
+  bspc   r    s    n    d    w    XX   XX    @fcomm a   e      i      h       @fcoln
+  x      g    l    c    b    XX   XX   XX   @fmins u   o    y      k      @game
+  XX rpt  @ltnav @symspc tab @smous A-tab @ctlleft @symspc @altrght XX
+  @cmdl
+  XX   XX   XX   XX   @win
+)
+
+;; Plain QWERTY with the Mac's F-row legends (F3-F6 have no kanata 1.12 names).
+;; No chords, tap-holds or one-shots, so held keys behave in games.
+(deflayer game
+  esc  brdn brup f3   f4   f5   f6   prev pp   next mute vold volu
+  grv  nubs
+  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    ret
+  caps a    s    d    f    g    h    j    k    l    ;    '    \    @ungame
+  z    x    c    v    b    spc  n    m    ,    .    /
+  lmet
+  left down up rght rmet
 )

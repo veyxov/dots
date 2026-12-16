@@ -6,16 +6,90 @@ persistent-workspaces = ["1", "2", "3", "4"]
 
 automatically-unhide-macos-hidden-apps = true
 
+# Workspace-switch log for later analysis: epoch,prev,focused (the command creates the directory).
+exec-on-workspace-change = ['/bin/sh', '-c', 'mkdir -p "$HOME/.local/state" && echo "$(date +%s),$AEROSPACE_PREV_WORKSPACE,$AEROSPACE_FOCUSED_WORKSPACE" >> "$HOME/.local/state/ws.csv"']
+
+# Mouse follows focus: after a workspace or window switch the cursor jumps into the
+# focused window (only if it is not already inside). Otherwise scroll and hover go to
+# whatever window is still under the old cursor position.
+on-focus-changed = ['move-mouse window-lazy-center']
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# Workspaces have a fixed meaning; new windows of these apps jump there.
+# 1 browser, 2 code, 3 terminals/media, 4 chat. Games stay floating.
+# Chat is an accordion, so Telegram gets the full width and WhatsApp waits behind it. Only
+# tiled windows count: the media viewer and other floating popups stay where they open.
+# YouTube picture-in-picture stays a floating overlay on whatever workspace you are on.
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+if.window-title-regex-substring = 'Picture-in-Picture'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.t3tools.t3code'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'net.kovidgoyal.kitty'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.blackmagic-design.DaVinciResolve'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.tdesktop.Telegram && test-not %{window-layout} = floating'
+run = ['move-node-to-workspace 4', 'layout --workspace 4 --root accordion']
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = net.whatsapp.WhatsApp && test-not %{window-layout} = floating'
+run = ['move-node-to-workspace 4', 'layout --workspace 4 --root accordion']
+
+[[on-window-detected]]
+if.app-id = 'com.cdprojektred.cyberpunk.steam'
+run = 'layout floating'
+
+# Short visits: these float so they don't shrink the main window.
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.keepassxc.keepassxc'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.domosekai.vpnclient'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'ch.protonvpn.mac'
+run = 'layout floating'
+
 [mode.main.binding]
-    #alt-right = 'focus --wrap-around dfs-next'
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#move
-    alt-shift-left = 'move left'
-    alt-shift-down = 'move down'
-    alt-shift-up = 'move up'
-    alt-shift-right = 'move right'
-
-    alt-minus = 'resize smart -50'
+    # Kanata WIN layer (hold Right Cmd) emits these. Focus is x/c = dfs-prev/next below. They avoid
+    # opt+arrow / opt+shift+arrow so word-jump and word-select keep working.
+    ctrl-alt-shift-left = 'move left'
+    ctrl-alt-shift-down = 'move down'
+    ctrl-alt-shift-up = 'move up'
+    ctrl-alt-shift-right = 'move right'
+    ctrl-alt-minus = 'resize smart -80'
+    ctrl-alt-equal = 'resize smart +80'
+    cmd-alt-ctrl-shift-a = 'layout tiles accordion'
+    # Toggle between tiled and accordion layouts
+    alt-backslash = 'layout tiles accordion'
 
     # Ported from archive/hypr/.config/hypr/hyprland.conf
     #alt-r = 'exec-and-forget osascript -e "tell application \"System Events\" to key code 49 using command down"' # launcher (Spotlight), hypr: albert
@@ -24,23 +98,28 @@ automatically-unhide-macos-hidden-apps = true
     cmd-alt-ctrl-shift-t = 'layout floating tiling'
 
     # Workspaces stay on alt: Hyper already includes shift, so it can't do the shift=move variant.
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
-    alt-3 = 'workspace 3'
-    alt-4 = 'workspace 4'
+    alt-1 = 'workspace --auto-back-and-forth 1'
+    alt-2 = 'workspace --auto-back-and-forth 2'
+    alt-3 = 'workspace --auto-back-and-forth 3'
+    alt-4 = 'workspace --auto-back-and-forth 4'
     alt-shift-1 = 'move-node-to-workspace 1'
     alt-shift-2 = 'move-node-to-workspace 2'
     alt-shift-3 = 'move-node-to-workspace 3'
     alt-shift-4 = 'move-node-to-workspace 4'
-
-    # Toggle between tiled and accordion layouts
-    alt-backslash = 'layout tiles accordion'
 
     # Cycle through windows in the current workspace
     cmd-alt-ctrl-shift-j = 'focus --wrap-around dfs-next'
     cmd-alt-ctrl-shift-k = 'focus --wrap-around dfs-prev'
 
     alt-tab = 'workspace-back-and-forth'
+
+    # Second monitor. Hyper already holds shift, so "move" needs its own letter.
+    cmd-alt-ctrl-shift-n = 'focus-monitor --wrap-around next'
+    cmd-alt-ctrl-shift-p = 'move-workspace-to-monitor --wrap-around next'
+    # Same two actions on the chords the QMK board sends (MON_TOG, MON_MOV), so it needs no
+    # reflash. Costs Ghostty its default Cmd+Ctrl+Right (resize split right).
+    cmd-ctrl-right = 'focus-monitor --wrap-around next'
+    cmd-ctrl-shift-right = 'move-workspace-to-monitor --wrap-around next'
 
     alt-shift-semicolon = 'mode service'
 

@@ -38,6 +38,9 @@
         <string>/opt/homebrew/bin/kanata</string>
         <string>-c</string>
         <string>/Users/shekhovismoil/.config/kanata/kanata.kbd</string>
+        <!-- kanata-lang-sync connects here -->
+        <string>--port</string>
+        <string>127.0.0.1:5829</string>
     </array>
 
     <key>UserName</key>

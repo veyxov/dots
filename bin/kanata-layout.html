@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanata layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,MONO@-15..0,300..800,0..1,0..1&display=swap" rel="stylesheet">
+<style>
+  /* Kanagawa Wave, the palette Neru and tridactyl use on this Mac. */
+  :root {
+    --ink: #1F1F28; --deck: #16161D; --cap: #2A2A37; --cap-hi: #363646; --line: #54546D;
+    --text: #DCD7BA; --dim: #727169; --faint: #3a3a4c;
+    --letter: #DCD7BA; --symbol: #E6C384; --edit: #7FB4CA; --mod: #957FB8;
+    --layer: #D27E99; --window: #98BB6C; --pointer: #7AA89F; --system: #FFA066;
+    --u: min(64px, calc((100vw - 48px) / 14.5));
+    font-family: "Recursive", ui-sans-serif, system-ui, sans-serif;
+    font-variation-settings: "CASL" 0.3;
+    color: var(--text); background: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 64px; }
+  main { width: calc(var(--u) * 14.5); margin: 0 auto; }
+
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  h1 { margin: 0; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+       font-variation-settings: "CASL" 1; }
+  .source { margin: 0; color: var(--dim); font-size: 0.9rem; }
+  .source code { font-family: inherit; font-variation-settings: "MONO" 1; color: var(--text); }
+
+  /* Layer switcher */
+  .bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 32px 0 20px; }
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* Latin | Tajik switch */
+  .script { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--faint); border-radius: 10px; }
+  .script[hidden] { display: none; }
+  .script button { font: inherit; font-weight: 650; color: var(--dim); background: transparent; border: 0;
+                   border-radius: 7px; padding: 6px 12px; cursor: pointer; transition: color .15s, background .15s; }
+  .script button:hover { color: var(--text); }
+  .script [aria-pressed=true] { background: var(--cap); color: var(--layer); }
+  [role=tab] {
+    font: inherit; color: var(--dim); background: transparent; border: 1px solid var(--faint);
+    border-radius: 10px; padding: 8px 14px 9px; cursor: pointer; text-align: left;
+    display: grid; gap: 1px; transition: color .15s, border-color .15s, background .15s;
+  }
+  [role=tab] b { font-size: 1.05rem; font-weight: 650; color: var(--text); }
+  [role=tab] span { font-size: 0.78rem; }
+  [role=tab]:hover { border-color: var(--line); }
+  [role=tab][aria-selected=true] { background: var(--cap); border-color: var(--layer); color: var(--text); }
+  [role=tab][aria-selected=true] b { color: var(--layer); }
+  :focus-visible { outline: 2px solid var(--symbol); outline-offset: 2px; }
+
+  /* Keyboard */
+  .deck {
+    position: relative; padding: calc(var(--u) * .25); border-radius: calc(var(--u) * .4);
+    background: linear-gradient(180deg, #1b1b23, var(--deck));
+    box-shadow: inset 0 1px 0 #2c2c3a, 0 30px 60px -30px #000;
+  }
+  .board { position: relative; }
+  .key {
+    position: absolute; padding: 0; border: 0; font: inherit; color: var(--c, var(--text));
+    background: linear-gradient(180deg, var(--cap-hi), var(--cap) 18%);
+    border-radius: calc(var(--u) * .14);
+    box-shadow: inset 0 -2px 0 #1a1a22, 0 1px 0 #0e0e13;
+    display: grid; place-items: center; cursor: pointer; overflow: hidden;
+    transition: transform .08s, box-shadow .15s;
+  }
+  .key:hover, .key.on { transform: translateY(-1px); box-shadow: inset 0 -2px 0 #1a1a22, 0 0 0 2px var(--c, var(--line)); }
+  .key.pick { box-shadow: inset 0 -2px 0 #1a1a22, 0 0 0 2px var(--layer), 0 0 18px -2px var(--layer); }
+  .key.dead { background: var(--deck); box-shadow: inset 0 2px 6px #0b0b10, inset 0 0 0 1px #22222c; cursor: default; }
+  .key.native { --c: var(--dim); background: linear-gradient(180deg, #24242f, #20202a 18%); }
+  .key.iso { clip-path: polygon(0 0, 100% 0, 100% 100%, 25% 100%, 25% 50%, 0 50%); }
+  .iso .legend { padding: 0 0 50% 25%; }
+  .legend { display: grid; place-items: center; width: 100%; height: 100%; position: relative; }
+  .tap { font-weight: 560; font-size: calc(var(--u) * .32); line-height: 1.05; text-align: center; padding: 0 4px; }
+  .tap.long { font-size: calc(var(--u) * .17); font-weight: 600; }
+  .tap.xlong { font-size: calc(var(--u) * .14); font-weight: 650; }
+  .tap.mid { font-size: calc(var(--u) * .22); }
+  .key.letter .tap { font-size: calc(var(--u) * .38); font-variation-settings: "CASL" 0.6; }
+  .shift { position: absolute; top: 5%; right: 9%; font-size: calc(var(--u) * .16); color: var(--dim); }
+  .hold {
+    position: absolute; bottom: 6%; left: 0; right: 0; text-align: center;
+    font-size: calc(var(--u) * .15); font-weight: 650; color: var(--h, var(--dim));
+  }
+  .fnrow .tap { font-size: calc(var(--u) * .16); }
+  .adaptive::after {
+    content: ""; position: absolute; top: 9%; left: 10%; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--symbol); opacity: .7;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .legend.wave { animation: rise .32s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d); }
+  @media (prefers-reduced-motion: reduce) { .legend.wave { animation: none; } .key { transition: none; } }
+
+  /* Kinds */
+  .letter { --c: var(--letter); } .symbol { --c: var(--symbol); } .edit { --c: var(--edit); }
+  .mod { --c: var(--mod); } .layer { --c: var(--layer); } .window { --c: var(--window); }
+  .pointer { --c: var(--pointer); } .system { --c: var(--system); } .pass { --c: var(--dim); }
+  .h-layer { --h: var(--layer); } .h-mod { --h: var(--mod); }
+
+  .kinds { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: .85rem; color: var(--dim); }
+  .kinds li::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--c); margin-right: 7px; }
+  .kinds .adapt::before { border-radius: 50%; width: 6px; height: 6px; background: var(--symbol); margin: 0 8px 1px 2px; }
+
+  /* Lower panels */
+  .panels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; margin-top: 40px; }
+  h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 14px; color: var(--text); }
+  .inspect dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+  .inspect dt { color: var(--dim); font-size: .85rem; padding-top: 2px; }
+  .inspect dd { margin: 0; overflow-wrap: anywhere; }
+  .inspect .big { font-size: 1.6rem; font-weight: 700; color: var(--c); line-height: 1; }
+  .inspect code {
+    font-family: inherit; font-variation-settings: "MONO" 1; font-size: .78rem; color: var(--dim);
+    display: block; max-height: 9em; overflow: auto; white-space: pre-wrap;
+  }
+  .empty { color: var(--dim); margin: 0; }
+  .chords { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 28px; }
+  .chords li { break-inside: avoid; display: flex; align-items: baseline; gap: 10px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; cursor: default; }
+  .chords li:hover, .chords li:focus-visible { background: var(--cap); }
+  .chords .in { display: flex; gap: 3px; flex: none; }
+  .chords kbd {
+    font: inherit; font-size: .8rem; min-width: 1.6em; text-align: center; padding: 1px 6px 2px; border-radius: 5px;
+    background: var(--cap-hi); color: var(--text); box-shadow: inset 0 -1px 0 #1a1a22;
+  }
+  .chords .out { color: var(--c); font-weight: 650; }
+  .chords small { color: var(--dim); margin-left: auto; font-size: .75rem; text-align: right; }
+  @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Kanata layout</h1>
+    <p class="source">Drawn from <code id="src"></code> on <span id="gen"></span></p>
+  </header>
+
+  <div class="bar">
+    <div role="tablist" aria-label="Layers" id="tabs"></div>
+    <div class="script" id="script" role="group" aria-label="Input source" hidden>
+      <button type="button" data-cyr="0">Latin</button><button type="button" data-cyr="1" lang="tg">Тоҷикӣ</button>
+    </div>
+  </div>
+
+  <div class="deck" id="deck" role="tabpanel">
+    <div class="board" id="board"></div>
+  </div>
+
+  <ul class="kinds" aria-label="Key colours">
+    <li class="letter">Letter</li><li class="symbol">Symbol or number</li><li class="edit">Editing</li>
+    <li class="mod">Modifier</li><li class="layer">Layer</li><li class="window">AeroSpace</li>
+    <li class="pointer">Neru</li><li class="system">System</li><li class="adapt">Changes after some letters</li>
+  </ul>
+
+  <div class="panels">
+    <section class="inspect" aria-live="polite">
+      <h2 id="inspect-title">Key details</h2>
+      <div id="inspect"><p class="empty">Point at a key to see what it does.</p></div>
+    </section>
+    <section>
+      <h2 id="chords-title">Chords</h2>
+      <ul class="chords" id="chords"></ul>
+      <div id="repeat" hidden>
+        <h2 style="margin-top:28px">Repeat turns</h2>
+        <ul class="chords" id="reps"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+
+// MacBook ISO keyboard: [kanata key name, width in key units]. Rows are 14.5 units wide.
+const ROWS = [
+  [["esc",1.5],...["f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12"].map(k=>[k,1]),["touchid",1]],
+  [["grv",1],...[..."1234567890"].map(k=>[k,1]),["-",1],["=",1],["bspc",1.5]],
+  [["tab",1.5],...[..."qwertyuiop[]"].map(k=>[k,1]),["ret",1,"iso"]],
+  [["caps",1.75],...[..."asdfghjkl;'\\"].map(k=>[k,1])],
+  [["lsft",1.25],["nubs",1],...[..."zxcvbnm,./"].map(k=>[k,1]),["rsft",2.25]],
+  [["fn",1],["lctl",1],["lalt",1],["lmet",1.25],["spc",5],["rmet",1.25],["ralt",1],["left",1],["updown",1],["rght",1]],
+];
+// Keys kanata does not touch: macOS handles them.
+const NATIVE = {
+  touchid: {tap: "Touch ID"}, fn: {tap: "fn"}, lctl: {tap: "⌃"}, lalt: {tap: "⌥"}, lsft: {tap: "⇧"},
+  ralt: {tap: "⌥", hold: "dictate", note: "FluidVoice dictation hotkey"},
+};
+const PHYS = {grv: "§", nubs: "`", bspc: "delete", ret: "return", caps: "caps lock", lsft: "left ⇧", rsft: "right ⇧",
+  lmet: "left ⌘", rmet: "right ⌘", lalt: "left ⌥", ralt: "right ⌥", lctl: "left ⌃", spc: "space", tab: "tab",
+  esc: "esc", left: "←", rght: "→", up: "↑", down: "↓", touchid: "Touch ID"};
+const phys = k => PHYS[k] || k.toUpperCase();
+
+const board = document.getElementById("board");
+const U = () => parseFloat(getComputedStyle(board).getPropertyValue("--u")) || 64;
+const caps = {};
+let current = 0, pinned = null;
+// Cyrillic view: what keys type with the Russian-Tajik Phonetic 2 input source (DATA.repeat is null without it).
+let cyr = !!DATA.repeat && localStorage.getItem("kanata-layout-view") === "cyr";
+
+function place() {
+  const u = board.getBoundingClientRect().width / 14.5 || 64, gap = u * .08;
+  let y = 0;
+  ROWS.forEach((row, r) => {
+    const h = r === 0 ? u * .62 : u;
+    let x = 0;
+    row.forEach(([name, w, shape]) => {
+      const parts = name === "updown" ? [["up", 0], ["down", .5]] : [[name, 0]];
+      parts.forEach(([k, dy]) => {
+        const el = caps[k];
+        const hh = name === "updown" ? h / 2 : shape === "iso" ? u * 2 : h;
+        Object.assign(el.style, {
+          left: x + gap / 2 + "px", top: y + dy * h + gap / 2 + "px",
+          width: w * u - gap + "px", height: hh - gap + "px",
+        });
+      });
+      x += w * u;
+    });
+    y += h;
+  });
+  board.style.height = y + "px";
+}
+
+function build() {
+  ROWS.forEach((row, r) => row.forEach(([name, , shape]) => {
+    (name === "updown" ? ["up", "down"] : [name]).forEach(k => {
+      const el = document.createElement("button");
+      el.className = "key" + (shape === "iso" ? " iso" : "") + (r === 0 ? " fnrow" : "");
+      el.dataset.key = k;
+      el.innerHTML = '<span class="legend"></span>';
+      el.addEventListener("mouseenter", () => !pinned && inspect(k));
+      el.addEventListener("focus", () => inspect(k));
+      el.addEventListener("click", () => { pinned = pinned === k ? null : k; markPinned(); inspect(k); });
+      board.appendChild(el);
+      caps[k] = el;
+    });
+  }));
+  board.addEventListener("mouseleave", () => { if (!pinned) clearInspect(); });
+  new ResizeObserver(place).observe(board);
+}
+
+function action(k, layer = DATA.layers[current]) {
+  if (k in layer.keys) return view(layer.keys[k]);
+  if (NATIVE[k]) return {kind: "native", ...NATIVE[k]};
+  return {kind: "dead", tap: ""};
+}
+
+const view = a => cyr && a.cyr ? a.cyr : a;
+
+function size(t) {
+  const word = Math.max(...t.split(" ").map(w => w.length));
+  return word > 7 ? " xlong" : t.length > 6 ? " long" : t.length > 2 ? " mid" : "";
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(animate) {
+  const layer = DATA.layers[current], u = U();
+  for (const [k, el] of Object.entries(caps)) {
+    const a = action(k, layer);
+    const dead = a.kind === "dead" || (a.kind === "pass" && !a.tap);
+    el.className = el.className.replace(/ (letter|symbol|edit|mod|layer|window|pointer|system|pass|native|dead|adaptive)\b/g, "")
+      + " " + (dead ? "dead" : a.kind) + (a.adaptive ? " adaptive" : "");
+    el.tabIndex = dead ? -1 : 0;
+    el.setAttribute("aria-label", dead ? phys(k) + ": nothing" :
+      `${phys(k)}: ${a.tap}${a.hold ? ", hold " + a.hold : ""}`);
+    const lg = el.querySelector(".legend");
+    lg.innerHTML = dead ? "" :
+      `<span class="tap${size(a.tap)}">${esc(a.tap)}</span>` +
+      (a.shift && a.shift !== a.tap && a.kind !== "letter" ? `<span class="shift">${esc(a.shift)}</span>` : "") +
+      (a.hold ? `<span class="hold h-${a.holdKind || "mod"}">${esc(a.hold)}</span>` : "");
+    if (animate) {
+      lg.classList.remove("wave"); void lg.offsetWidth;
+      lg.style.setProperty("--d", (parseFloat(el.style.left) / u) * 18 + "ms");
+      lg.classList.add("wave");
+    }
+  }
+  renderChords();
+  document.getElementById("repeat").hidden = !cyr;
+  if (pinned) inspect(pinned); else clearInspect();
+}
+
+function tabs() {
+  const wrap = document.getElementById("tabs");
+  const base = DATA.layers[0];
+  DATA.layers.forEach((l, i) => {
+    const how = l.reach.length ? l.reach.map(r => r.how + " " + r.keys.map(k => {
+      const t = base.keys[k]?.tap;
+      return /met|sft|alt|ctl/.test(k) || !t ? phys(k) : t === "␣" ? "space" : t;
+    }).join(" + ")).join(" or ") : i === 0 ? "always on" : "";
+    const b = document.createElement("button");
+    b.role = "tab"; b.id = "tab-" + l.name;
+    b.innerHTML = `<b>${esc(l.name)}</b><span>${esc(how)}</span>`;
+    b.addEventListener("click", () => select(i));
+    b.addEventListener("keydown", e => {
+      const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (d) { select((i + d + DATA.layers.length) % DATA.layers.length); wrap.children[current].focus(); }
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function select(i) {
+  current = i;
+  [...document.getElementById("tabs").children].forEach((b, j) => {
+    b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1;
+  });
+  document.getElementById("deck").setAttribute("aria-labelledby", "tab-" + DATA.layers[i].name);
+  render(true);
+}
+
+function inspect(k) {
+  const a = action(k);
+  const rows = [];
+  if (a.kind === "dead") rows.push(["Does", "Nothing on this layer"]);
+  if (a.hold) rows.push(["Hold", esc(a.hold)]);
+  if (a.shift && a.kind !== "letter" && a.shift !== a.tap) rows.push(["With ⇧", esc(a.shift)]);
+  if (a.adaptive) rows.push(["Adaptive", "Types something else right after certain letters"]);
+  if (a.app) rows.push(["Bound in", esc(a.app)]);
+  if (a.note) rows.push(["Note", esc(a.note)]);
+  if (a.raw) rows.push(["Kanata", `<code>${esc(a.raw)}</code>`]);
+  const chordCount = DATA.chords.filter(c => c.keys.includes(k) && active(c)).length;
+  if (chordCount) rows.push(["Chords", chordCount + (chordCount > 1 ? " use this key" : " uses this key")]);
+  document.getElementById("inspect-title").textContent = "Key " + phys(k);
+  document.getElementById("inspect").innerHTML =
+    (a.tap ? `<p class="big ${a.kind}" style="margin:0 0 16px">${esc(a.tap)}</p>` : "") +
+    `<dl>${rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`;
+}
+function clearInspect() {
+  document.getElementById("inspect-title").textContent = "Key details";
+  document.getElementById("inspect").innerHTML = '<p class="empty">Point at a key to see what it does. Click to keep it here.</p>';
+}
+function markPinned() { for (const [k, el] of Object.entries(caps)) el.classList.toggle("pick", k === pinned); }
+
+const active = c => !c.off.includes(DATA.layers[current].name);
+function renderChords() {
+  const list = document.getElementById("chords"), layer = DATA.layers[current];
+  const on = DATA.chords.filter(active);
+  document.getElementById("chords-title").textContent = on.length ? `Chords on ${layer.name}` : `No chords on ${layer.name}`;
+  list.innerHTML = "";
+  on.forEach(c => {
+    const li = document.createElement("li");
+    li.tabIndex = 0;
+    const ins = c.keys.map(k => `<kbd>${esc(action(k).tap || phys(k))}</kbd>`).join("");
+    const o = view(c);
+    li.innerHTML = `<span class="in">${ins}</span><span class="out ${o.kind}">${esc(o.tap)}</span>`;
+    const hi = v => c.keys.forEach(k => caps[k]?.classList.toggle("on", v));
+    li.addEventListener("mouseenter", () => hi(true)); li.addEventListener("mouseleave", () => hi(false));
+    li.addEventListener("focus", () => hi(true)); li.addEventListener("blur", () => hi(false));
+    list.appendChild(li);
+  });
+}
+
+document.getElementById("src").textContent = DATA.source;
+document.getElementById("gen").textContent = DATA.generated;
+function script() {
+  const group = document.getElementById("script");
+  if (!DATA.repeat) return;
+  group.hidden = false;
+  const mark = () => group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.cyr === "1") === cyr));
+  group.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || (b.dataset.cyr === "1") === cyr) return;
+    cyr = !cyr; localStorage.setItem("kanata-layout-view", cyr ? "cyr" : "lat");
+    mark(); render(true);
+  });
+  mark();
+  document.getElementById("reps").innerHTML = DATA.repeat.map(([a, b]) =>
+    `<li><span class="in"><kbd>${esc(a)}</kbd><kbd>repeat</kbd></span><span class="out letter">${esc(b)}</span></li>`).join("");
+}
+
+build(); tabs(); script(); place(); select(0);
+</script>
+</body>
+</html>

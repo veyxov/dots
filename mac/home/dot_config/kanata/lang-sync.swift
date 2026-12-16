@@ -2,6 +2,7 @@
 // Cyrillic-only behaviour follows the real input source (fn key, menu, S+D).
 import Carbon
 import Foundation
+import IOKit.hid
 import Network
 
 var conn: NWConnection?
@@ -41,9 +42,27 @@ func connect() {
     c.start(queue: .main)
 }
 
+// The split board keeps its own language flag; push the real one over its Raw HID
+// interface (VID/PID, usage page/usage as in bootloader_rawhid.py) on change and on connect.
+var boards: [IOHIDDevice] = []
+
+func sendBoard() {
+    var report = [UInt8](repeating: 0, count: 32) // RAW_HID_REPORT_SIZE
+    report.replaceSubrange(0..<8, with: Array((cyrillic() ? "SETLANG1" : "SETLANG0").utf8))
+    for d in boards { IOHIDDeviceSetReport(d, kIOHIDReportTypeOutput, 0, report, report.count) }
+}
+
+let hid = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
+IOHIDManagerSetDeviceMatching(hid, [kIOHIDVendorIDKey: 0xE126, kIOHIDProductIDKey: 0x0080,
+    kIOHIDPrimaryUsagePageKey: 0xFF60, kIOHIDPrimaryUsageKey: 0x61] as CFDictionary)
+IOHIDManagerRegisterDeviceMatchingCallback(hid, { _, _, _, d in boards.append(d); sendBoard() }, nil)
+IOHIDManagerRegisterDeviceRemovalCallback(hid, { _, _, _, d in boards.removeAll { $0 == d } }, nil)
+IOHIDManagerScheduleWithRunLoop(hid, CFRunLoopGetMain(), CFRunLoopMode.defaultMode.rawValue)
+IOHIDManagerOpen(hid, IOOptionBits(kIOHIDOptionsTypeNone))
+
 DistributedNotificationCenter.default().addObserver(
     forName: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
-    object: nil, queue: .main) { _ in send() }
+    object: nil, queue: .main) { _ in send(); sendBoard() }
 // A kanata reload resets virtual keys; resend periodically.
 Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { _ in send() }
 connect()

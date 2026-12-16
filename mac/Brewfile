@@ -54,7 +54,6 @@ cask "helium-browser"
 cask "keepassxc"
 cask "debugtheworldbot/keystats/keystats", trusted: true
 cask "kitty"
-cask "not-in-stock/tap/kanata-bar", trusted: true
 cask "monitorcontrol"
 cask "y3owk1n/tap/neru", trusted: true
 cask "openmtp"
