@@ -4,8 +4,9 @@
 
 ## Repo map
 
-- `mac/home` and `linux/home` are the chezmoi source states for macOS and Arch. Edit the one for the target OS.
+- `mac/home` is the chezmoi source state for macOS, the only machine in use.
+- `archive/linux` is the old Arch setup, kept for reference. Do not maintain it unless asked.
 - Never `chezmoi apply` without reviewing `chezmoi diff` first; live config may hold changes not yet in the repo.
-- `mac/macos` and `linux/pacman` are installed by hand, not by chezmoi.
+- `mac/macos` is installed by hand, not by chezmoi.
 - `qmk/` is an overlay symlinked into a `qmk_firmware` checkout by `reflash.sh`, not a full firmware tree.
 - Repo path `~/dots` is fixed; see README.md for the full layout.

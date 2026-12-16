@@ -45,7 +45,7 @@ zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff --colo
 zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview 'ps -o command= -p $word'
 export FZF_DEFAULT_COMMAND='fd --type f --hidden' # fd: faster than find, honors ~/.config/fd/ignore
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-# ANSI palette numbers, so fzf follows the terminal theme (dark/light, Ghostty/kitty)
+# ANSI palette numbers, so fzf follows the terminal theme (dark/light, Ghostty)
 export FZF_DEFAULT_OPTS='--layout=reverse --height=50% --border=rounded --info=inline-right --prompt="❯ " --pointer="▌" --marker="┃"
   --color=fg:-1,bg:-1,hl:4:bold,fg+:-1:bold,bg+:0,hl+:12:bold,gutter:-1
   --color=info:8,prompt:5,pointer:1,marker:2,spinner:6,header:6,border:8,query:-1:regular'

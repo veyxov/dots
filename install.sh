@@ -10,7 +10,7 @@ DOTS_DIR="${HOME}/dots"
 
 case "$(uname -s)" in
   Darwin) SOURCE_SUBDIR="mac/home" ;;
-  Linux) SOURCE_SUBDIR="linux/home" ;;
+  Linux) SOURCE_SUBDIR="archive/linux/home" ;;
   *)
     echo "Unsupported operating system: $(uname -s)" >&2
     exit 1

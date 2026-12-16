@@ -83,8 +83,8 @@ binds {
     Mod+S { spawn-sh "grim -t ppm - | satty --initial-tool crop --filename -"; }
     Mod+X { spawn "wl-kbptr" "-o" "modes=tile,bisect,click"; }
     Mod+K { spawn "wl-kbptr" "-o" "modes=floating,click"; }
-    Mod+M       { spawn-sh "~/dots/sony/sony_focus_mode.sh"; }
-    Mod+Shift+M { spawn-sh "~/dots/sony/sony_focus_mode_off.sh"; }
+    Mod+M       { spawn-sh "~/dots/archive/linux/sony/sony_focus_mode.sh"; }
+    Mod+Shift+M { spawn-sh "~/dots/archive/linux/sony/sony_focus_mode_off.sh"; }
     Mod+Shift+E { quit; }
 
     XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }

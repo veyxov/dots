@@ -21,7 +21,6 @@ exfat-utils
 fd
 firefox
 firefox-tridactyl-native
-fish
 freerdp
 fuzzel
 fzf

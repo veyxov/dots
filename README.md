@@ -1,15 +1,15 @@
 # dots
 
-Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
+Dotfiles for macOS, managed with [chezmoi](https://chezmoi.io).
 
 ## Layout
 
-The repo lives at `~/dots`. That path is fixed: `hyprland.lua` calls the
-`sony/` scripts through it and the pacman hook writes into it.
+The repo lives at `~/dots`. That path is fixed: `.zshrc` puts `~/dots/bin`
+on `PATH` and the archived Linux configs call scripts through it.
 
 - `mac/` — macOS:
   - `home/` — macOS chezmoi source state, targets `~`. Includes `dot_config/`
-    (kitty, kanata, git, jj, zsh, ...), the agent configs `dot_claude*`,
+    (kanata, aerospace, git, jj, zsh, ...), the agent configs `dot_claude*`,
     `dot_codex` and `dot_agents`, Firefox, `Library/`, and the
     `run_onchange_*` scripts.
   - `Brewfile` — Homebrew packages and casks (`brew bundle`).
@@ -17,29 +17,20 @@ The repo lives at `~/dots`. That path is fixed: `hyprland.lua` calls the
     - `launchdaemons/` — LaunchDaemon plists for kanata and the Karabiner
       VirtualHIDDevice daemon.
     - `install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-      what kanata 1.12 needs) and bootstraps the driver daemon. Kanata Bar
-      manages Kanata itself. Open it with `kr`, then use its menu bar
-      Start/Stop controls. Grant Accessibility when prompted. Remapping and
-      crash restarts are off by default; Launch at Login can be enabled in
-      the app menu. The installer disables the legacy Kanata LaunchDaemon.
+      what kanata 1.12 needs) and bootstraps the driver, kanata and watchdog
+      daemons. Restart kanata with `kr`.
     - `defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults; run
       manually with `./mac/macos/defaults.sh`.
-- `linux/` — Arch Linux:
-  - `home/` — Linux chezmoi source state. Hyprland (`hypr/hyprland.lua`) is the
-    daily compositor; `niri/config.kdl` is a trial port with the same keys
-    (`sudo pacman -S niri xwayland-satellite`, `niri validate`, then pick niri
-    at login).
-  - `pkglist.txt` — explicit package list, rewritten by the pacman hook.
-    Restore with `yay -S --needed - < linux/pkglist.txt`.
-  - `pacman/etc/pacman.d/hooks/pkglist.hook` — manual install into `/etc`
-    (replace the installed copy by hand after changes).
+- `archive/linux/` — the old Arch setup, kept for reference and no longer
+  maintained: chezmoi source in `home/` (Hyprland Lua config, a niri trial
+  port), `pkglist.txt`, the pacman hook and the `sony/` headphone scripts.
+  Apply it with `chezmoi -S ~/dots/archive/linux/home`.
 - `qmk/` — overlay for a `qmk_firmware` checkout. `reflash.sh` symlinks the
   keyboard into it. Keymap docs are in `keymaps/veyxov`.
 - `docs/` — `keyboard/` (keymap-drawer layout; regenerate with
   `uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg`)
   and [`macbook-power-research.md`](docs/macbook-power-research.md).
 - `bin/` — macOS updater (`update.sh`, see Maintenance).
-- `sony/` — Linux headphone scripts, bound in Hyprland.
 - `install.sh` — bootstrap: clone the repo, write chezmoi's `sourceDir` for
   the current OS, run `chezmoi apply`.
 - `CLAUDE.md` — instructions for coding agents.
@@ -63,8 +54,7 @@ chezmoi apply
 
 `install.sh` writes `sourceDir` for the current OS into chezmoi's config on a
 fresh machine. The root `.chezmoiroot` points at `mac/home`, so a config with
-`sourceDir = "~/dots"` also resolves to the macOS tree; on Linux use
-`chezmoi -S ~/dots/linux/home`.
+`sourceDir = "~/dots"` also resolves to the macOS tree.
 
 Edit the source tree for the target OS, review `chezmoi diff`, then apply.
 

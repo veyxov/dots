@@ -1,6 +1,5 @@
 #!/bin/sh
-# Installs the pinned Karabiner DriverKit driver and its LaunchDaemon.
-# Kanata Bar manages the Kanata process; do not also bootstrap its old daemon.
+# Installs the pinned Karabiner DriverKit driver and the kanata LaunchDaemons.
 # Idempotent; run manually: ./mac/macos/install-kanata.sh (asks for sudo).
 # Pinned to 6.2.0: kanata 1.12 can't talk to the 8.x daemon (different socket
 # layout). Bump only together with kanata >= 1.13 (VirtualHIDDevice v8 support).
@@ -30,10 +29,8 @@ fi
 # Outside the version check so a failed or unapproved activation is retried on rerun.
 /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager activate
 
-sudo launchctl bootout system/dev.kanata.kanata 2>/dev/null || true
-sudo launchctl disable system/dev.kanata.kanata
-
-for label in "$VHID"; do
+sudo launchctl enable system/dev.kanata.kanata
+for label in "$VHID" dev.kanata.kanata dev.kanata.watchdog; do
   sudo install -m 644 -o root -g wheel "$SCRIPT_DIR/launchdaemons/$label.plist" "$DAEMONS/$label.plist"
   sudo launchctl bootout "system/$label" 2>/dev/null || true
   sudo launchctl bootstrap system "$DAEMONS/$label.plist"

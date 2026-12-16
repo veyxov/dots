@@ -1,3 +1,0 @@
-[kanata]
-path = "/opt/homebrew/bin/kanata"
-port = 5829 # lang-sync.swift connects here

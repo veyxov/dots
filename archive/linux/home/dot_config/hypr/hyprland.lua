@@ -61,8 +61,8 @@ run(mod .. " + P", "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy")
 run(mod .. " + S", "grim -t ppm - | satty --initial-tool crop --filename -")
 run(mod .. " + X", "wl-kbptr -o modes=tile,bisect,click")
 run(mod .. " + K", "wl-kbptr -o modes=floating,click")
-run(mod .. " + M",         "~/dots/sony/sony_focus_mode.sh")
-run(mod .. " + SHIFT + M", "~/dots/sony/sony_focus_mode_off.sh")
+run(mod .. " + M",         "~/dots/archive/linux/sony/sony_focus_mode.sh")
+run(mod .. " + SHIFT + M", "~/dots/archive/linux/sony/sony_focus_mode_off.sh")
 
 -- Media keys work on the lock screen; only volume and brightness repeat when held
 local held, locked = { locked = true, repeating = true }, { locked = true }
