@@ -6,6 +6,11 @@
 - Coordinate checks across concurrent work: avoid running the same expensive suite against the same changes at the same time. Run required checks after the final relevant change, and rerun when changes or failures justify it.
 - Keep long tasks focused; use the client's compaction or a fresh thread with a concise handoff when context becomes unwieldy. Retain decisions, constraints, and unfinished work.
 - Delegate only when the expected benefit warrants the extra context and usage; respect explicit delegation requests and project rules.
+- Brief long delegated work with its own worktree and branch, and have it push WIP commits early, so a stopped agent (rate limit, compaction) can be relaunched from that state.
+
+## Documents
+
+- Final specs, plans and handoff docs state the current decision and why. Leave out Q&A, review rounds, scores, rejected-option tables and "was X / changed on" history unless asked.
 
 ## Tools
 
@@ -22,3 +27,11 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+## Cua Driver (macOS GUI control)
+
+The `cua-driver` MCP server can see and operate Mac apps (if its tools are deferred, load them by name; shell: `cua-driver`).
+
+- Use it only when no CLI, API, file or built-in browser tool can do the job, or to verify something on screen.
+- Ask before sending or posting messages, deleting data, buying, or changing system or security settings.
+- Never type passwords or secrets. Stay in the background; don't steal focus.
