@@ -45,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     // Hold the WIN thumb. Mirrors the laptop's WIN layer: Cmd+1..4, workspaces (+ one-shot Shift = move),
-    // monitor focus/move, move window (arrows) and resize, AeroSpace and Neru Hyper keys, Lock on the outer key.
+    // monitor focus/move, move window (arrows) and resize, Rift and Neru Hyper keys, Lock on the outer key.
     [_WIN] = LAYOUT(
         OS_LOCK, G(KC_1),    G(KC_2),    G(KC_3),    G(KC_4),    MON_MOV,     XXXXXXX,       XXXXXXX,          XXXXXXX,          XXXXXXX,        XXXXXXX,          XXXXXXX,
         XXXXXXX, A(KC_1),    A(KC_2),    A(KC_3),    A(KC_4),    MON_TOG,     C(A(KC_MINS)), C(A(S(KC_LEFT))), C(A(S(KC_DOWN))), C(A(S(KC_UP))), C(A(S(KC_RGHT))), C(A(KC_EQL)),

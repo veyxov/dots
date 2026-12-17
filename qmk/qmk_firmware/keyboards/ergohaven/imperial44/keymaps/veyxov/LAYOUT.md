@@ -17,7 +17,7 @@ Base alpha layout is [Hands Down Gold](https://sites.google.com/alanreiser.com/h
                    └─────┴─────┴─────┘ └─────┴─────┴─────┴─────┘
 ```
 - Shifted punctuation: `.`→`~`, `/`→`&` (on CYR the key is я and Shift gives Я), `?`→`!`, `,`→`|`, `_`→`` ` ``, `-`→`+`, `:`↔`;` (QMK Key Overrides, `keymap.c`).
-- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = plain Hyper modifier (`KC_HYPR`, `Ctrl+Alt+Shift+Cmd` while held); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `⌥⇥/W` = `WIN_TAB`: tap `Alt+Tab` (AeroSpace: last workspace), hold → WIN (a key tapped inside the hold counts as held, like the laptop's tap-hold-release). `Scrn` = `Ctrl+Alt+Cmd+4` (Vorssaint screenshot).
+- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = plain Hyper modifier (`KC_HYPR`, `Ctrl+Alt+Shift+Cmd` while held); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `⌥⇥/W` = `WIN_TAB`: tap `Alt+Tab` (Rift: last workspace), hold → WIN (a key tapped inside the hold counts as held, like the laptop's tap-hold-release). `Scrn` = `Ctrl+Alt+Cmd+4` (Vorssaint screenshot).
 
 ### Differences from stock Hands Down Gold
 
@@ -51,7 +51,7 @@ On CYR:
 - Caps Word also capitalises з (`'`), я (`/`) and ь (`F`+`M`), and leaves `-` unshifted.
 - `J`+`F` gives `э`, `M`+`P` gives `ы`, `F`+`M` gives `ь`. Firmware sends Left Option only: Right Option is the dictation hotkey.
 
-**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; `Del` and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→` and forward (`⌘]`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, `Home ← ↓ ↑ → End` on the home row. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); AeroSpace (`✦W` close) and Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
+**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; `Del` and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→` and forward (`⌘]`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, `Home ← ↓ ↑ → End` on the home row. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); Rift (`✦W` close) and Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
 
 ```
 left:  ·   Undo  Tab←  Tab→  Clip  Redo  |  right:  ·  Wh←  Wh↓  Wh↑  Wh→   ·
@@ -70,7 +70,7 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 ```
 - `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus / move window to the other monitor (`Cmd+Ctrl+→`, plus Shift to move).
 - `Mv` = move window (`Ctrl+Alt+Shift+arrow`); `Shrink`/`Grow` = `Ctrl+Alt+-` / `Ctrl+Alt+=`.
-- AeroSpace: `✦T` float/tile, `✦F` fullscreen, `✦A` tiles/accordion, `✦K`/`✦J` previous/next window, `⌃⇥` recent tab. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
+- Rift: `✦T` float/tile, `✦F` fullscreen, `✦A` center column, `✦K`/`✦J` previous/next window, `⌃⇥` recent tab. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
 - `Lock` = `Cmd+Ctrl+Q` on the outer top key (the laptop uses WIN+Esc; the board has no Esc key).
 - Board deviations: `✦G` sits on the outer corner (its laptop key falls in the split gap), and `⌥⇥` sits on the left Tab thumb (the laptop's key has no board twin).
 
@@ -127,4 +127,4 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 
 ## File map
 
-The laptop's Kanata config (`mac/home/dot_config/kanata/kanata.kbd`) is the reference behaviour; this keymap matches it, and the differences are noted above (board-only: NUM lock, media keys, Neru thumbs on NAV, Ctrl+REP, OLED/RGB; laptop-only: the `neru` and `game` layers, Cmd tap launcher, Right Cmd hints). See `AGENTS.md` in this keyboard's root for the full file map, build/flash workflow (`reflash.sh`), and Neovim/Aerospace cross-references. This file (`LAYOUT.md`) is the layout reference; `keymap.yaml` is the machine-readable source for the [keymap-drawer](https://keymap-drawer.streamlit.app) visualization.
+The laptop's Kanata config (`mac/home/dot_config/kanata/kanata.kbd`) is the reference behaviour; this keymap matches it, and the differences are noted above (board-only: NUM lock, media keys, Neru thumbs on NAV, Ctrl+REP, OLED/RGB; laptop-only: the `neru` and `game` layers, Cmd tap launcher, Right Cmd hints). See `AGENTS.md` in this keyboard's root for the full file map, build/flash workflow (`reflash.sh`), and Neovim/Rift cross-references. This file (`LAYOUT.md`) is the layout reference; `keymap.yaml` is the machine-readable source for the [keymap-drawer](https://keymap-drawer.streamlit.app) visualization.

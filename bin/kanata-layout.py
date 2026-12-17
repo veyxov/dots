@@ -2,19 +2,20 @@
 """Render the live Kanata layout as an interactive HTML page.
 
 Reads ~/.config/kanata/kanata.kbd and names Hyper/Option chords from the
-AeroSpace and Neru bindings. Usage: bin/kanata-layout.py > layout.html
+Rift and Neru bindings. Usage: bin/kanata-layout.py > layout.html
 """
 
 import html
 import json
 import re
 import sys
+import tomllib
 from datetime import datetime
 from pathlib import Path
 
 HOME = Path.home()
 KBD = HOME / ".config/kanata/kanata.kbd"
-AEROSPACE = HOME / ".config/aerospace/aerospace.toml"
+RIFT = HOME / ".config/rift/config.toml"
 NERU = HOME / ".config/neru/config.toml"
 TEMPLATE = Path(__file__).with_name("kanata-layout.html")
 KEYLAYOUT = HOME / "Library/Keyboard Layouts/RussianTajikPhonetic2.keylayout"
@@ -70,20 +71,18 @@ def chord_id(mods, key):
 
 
 def app_bindings():
-    """Map normalized chord -> (short name, source command) from AeroSpace and Neru."""
+    """Map normalized chord -> (short name, source command) from Rift and Neru."""
     out = {}
-    mod_of = {"cmd": "M", "alt": "A", "ctrl": "C", "shift": "S", "primary": "M", "option": "A"}
-    if AEROSPACE.exists():
-        mode = None
-        for line in AEROSPACE.read_text().splitlines():
-            if m := re.match(r"\s*\[mode\.(\w+)\.binding\]", line):
-                mode = m[1]
-            elif m := re.match(r"\s*([\w-]+)\s*=\s*['\"\[](.*?)['\"\]]\s*(#.*)?$", line):
-                if mode != "main":
-                    continue
-                *mods, key = m[1].split("-") if not m[1].endswith("--") else [*m[1][:-2].split("-"), "-"]
-                if all(x in mod_of for x in mods):
-                    out[chord_id({mod_of[x] for x in mods}, key)] = (aero_name(m[2]), "AeroSpace: " + m[2])
+    mod_of = {"cmd": "M", "meta": "M", "alt": "A", "ctrl": "C", "shift": "S", "primary": "M", "option": "A"}
+    key_map = {"minus": "-", "equal": "=", "backslash": "\\"}
+    if RIFT.exists():
+        keys = tomllib.loads(RIFT.read_text()).get("keys", {})
+        for combo, val in keys.items():
+            parts = [p.strip().lower() for p in combo.split("+")]
+            *mods, key = parts
+            if all(x in mod_of for x in mods):
+                key = key_map.get(key, key)
+                out[chord_id({mod_of[x] for x in mods}, key)] = (rift_name(val), "Rift: " + str(val))
     if NERU.exists():
         for m in re.finditer(r'"((?:\w+\+)+\w+)"\s*=\s*"([^"]+)"', NERU.read_text()):
             *mods, key = m[1].split("+")
@@ -92,21 +91,35 @@ def app_bindings():
     return out
 
 
-def aero_name(cmd):
-    cmd = cmd.strip("'\" ")
-    rules = [
-        (r"workspace-back-and-forth", "Last workspace"), (r"^workspace (?:--\S+ )*(\S+)", r"Workspace \1"),
-        (r"^focus-monitor", "Next monitor"), (r"^move-workspace-to-monitor", "Workspace to monitor"),
-        (r"move-node-to-workspace (\S+)", r"Send to \1"), (r"^move (\w+)", r"Move \1"),
-        (r"resize smart -", "Narrower"), (r"resize smart \+", "Wider"),
-        (r"layout floating tiling", "Float"), (r"accordion", "Accordion"),
-        (r"fullscreen", "Fullscreen"), (r"^close", "Close window"),
-        (r"dfs-next", "Next window"), (r"dfs-prev", "Previous window"), (r"^mode (\w+)", r"\1 mode"),
-    ]
-    for pat, name in rules:
-        if m := re.search(pat, cmd):
-            return m.expand(name).replace("left", "←").replace("right", "→").replace("down", "↓").replace("up", "↑")
-    return cmd.split()[0]
+def rift_name(val):
+    if isinstance(val, str):
+        return {
+            "switch_to_last_workspace": "Last workspace",
+            "prev_window": "Previous window",
+            "next_window": "Next window",
+            "resize_window_shrink": "Narrower",
+            "resize_window_grow": "Wider",
+            "center_selection": "Center",
+            "switch_preset_column_width": "Column width",
+            "toggle_fullscreen": "Fullscreen",
+            "close_window": "Close window",
+            "show_mission_control_all": "Overview",
+        }.get(val, val.replace("_", " "))
+    if isinstance(val, dict):
+        if "switch_to_workspace" in val:
+            return f"Workspace {val['switch_to_workspace'] + 1}"
+        if "move_window_to_workspace" in val:
+            return f"Send to {val['move_window_to_workspace'] + 1}"
+        if "move_node" in val:
+            d = val["move_node"].replace("left", "←").replace("right", "→").replace("down", "↓").replace("up", "↑")
+            return f"Move {d}"
+        if "toggle_window_floating" in val:
+            return "Float"
+        if "focus_display" in val:
+            return "Next monitor"
+        if "move_workspace_to_display" in val:
+            return "Workspace to monitor"
+    return str(val)
 
 
 def neru_name(cmd):

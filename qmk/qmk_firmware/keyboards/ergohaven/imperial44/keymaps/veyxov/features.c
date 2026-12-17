@@ -195,7 +195,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case QK_MOD_TAP ... QK_MOD_TAP_MAX:
         case QK_LAYER_TAP ... QK_LAYER_TAP_MAX:
             if (record->tap.count == 0) return true; // let QMK resolve tap/hold first
-            if (keycode == WIN_TAB) { // tap: Alt+Tab, AeroSpace's last workspace
+            if (keycode == WIN_TAB) { // tap: Alt+Tab, Rift's last workspace
                 if (record->event.pressed) tap_code16(A(KC_TAB));
                 return false;
             }

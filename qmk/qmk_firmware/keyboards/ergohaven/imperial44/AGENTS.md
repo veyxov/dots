@@ -10,11 +10,11 @@
 - Primary alpha layout is Hands Down Gold, not QWERTY.
 - User switches between English and Tajik (about 95% of their Cyrillic), through the RussianTajikPhonetic2 macOS keylayout.
 - The `S`+`D` combo changes the English/Cyrillic default layer and emits `Ctrl+Space`, the macOS input-source-switch shortcut.
-- macOS, Aerospace window manager, zsh. Keyboard config is related to local Neovim and Aerospace configs, so check those when changing navigation, symbols, or language toggles.
+- macOS, Rift window manager, zsh. Keyboard config is related to local Neovim and Rift configs, so check those when changing navigation, symbols, or language toggles.
 
 ## Relevant External Configs
 - Neovim: `~/.config/nvim`
-- Aerospace: `~/.config/aerospace/aerospace.toml`
+- Rift: `~/.config/rift/config.toml`
 - Dotfiles repo root: `~/dots`
 
 ## Important Keyboard Files
@@ -50,14 +50,14 @@
 - The laptop's Kanata config (`~/dots/mac/home/dot_config/kanata/kanata.kbd`) is the reference behaviour; keep the two in step.
 - Prefer preserving the existing ergonomic model over introducing standard-QWERTY assumptions.
 - Neovim has its own mapping layer.
-- When changing symbols, navigation, thumbs, or language keys, also inspect the Neovim and Aerospace bindings for conflicts.
+- When changing symbols, navigation, thumbs, or language keys, also inspect the Neovim and Rift bindings for conflicts.
 - When changing the keymap, also update the visualization files so they stay truthful.
 - Prefer direct layer key definitions over adding `process_record_user()` custom handlers when standard QMK mod-tap, mod-combo, or one-shot-mod keycodes are sufficient (e.g. Shift is stock `OSM(MOD_LSFT)`, not a custom handler).
 - User has two monitors only, so monitor focus and move-window actions (`NAV` layer) should use single toggle actions rather than separate previous/next buttons.
 
 ## User Preferences
 - Uses Neovim
-- Uses Aerospace (macOS tiling WM)
+- Uses Rift (macOS tiling WM)
 - Uses zsh
 - Primary language: C#
 - Switches frequently between English and Tajik (Telegram, etc.)

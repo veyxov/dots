@@ -17,7 +17,7 @@ Dotfiles for macOS and Linux, managed with [chezmoi](https://chezmoi.io).
     (right-hand lower row there = Neru grid/scroll/recursive/bisect/vim/monitor):
     `q w e r` = workspace 1-4, `o p [ ]` = move window left/down/up/right, Space or
     Left Shift sends it to a workspace, left thumb `x c v` = previous window / next window /
-    previous workspace (see `aerospace.toml`). `kr` restarts kanata.
+    previous workspace (see `rift/config.toml`). `kr` restarts kanata.
     After `brew upgrade kanata`, re-grant Input Monitoring and Accessibility to the new binary.
   - `macos/defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults,
     not applied automatically; run manually with `./mac/macos/defaults.sh`.

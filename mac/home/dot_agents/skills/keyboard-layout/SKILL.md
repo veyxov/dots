@@ -1,6 +1,6 @@
 ---
 name: keyboard-layout
-description: Use when editing, debugging, reviewing, or extending the user's Hands Down TSX keyboard setup across Kanata (macOS laptop), QMK (Ergohaven Imperial44), RussianTajikPhonetic2.keylayout, AeroSpace, and Neru.
+description: Use when editing, debugging, reviewing, or extending the user's Hands Down TSX keyboard setup across Kanata (macOS laptop), QMK (Ergohaven Imperial44), RussianTajikPhonetic2.keylayout, Rift, and Neru.
 ---
 
 # Keyboard Layout & Input Architecture (Hands Down TSX)
@@ -12,13 +12,13 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 - **Tajik 95% / Russian 5%**: Prioritize Tajik ergonomics (`з` on `'` base key, `ж` on `Repeat` after `з`).
 - **Voice-first English, hand-typed Tajik**: FluidVoice (`Right Option`) handles most English prose (~441k chars / 72 days); Tajik is typed by hand, so Cyrillic ergonomics matter most.
 - **Low hand-coded symbol volume**: KeyStats showed `(` 405× and `}` 2× in 34 days; digits `0, 2, 3, 1` account for 70.6% of digit presses and sit on index/middle home keys.
-- **Workspace switching**: KeyStats showed ~35.7k switches in 34 days (mostly workspaces 1, 2, 4; `Opt+Tab` used 23×). AeroSpace `--auto-back-and-forth` handles repeat-press workspace toggling.
+- **Workspace switching**: KeyStats showed ~35.7k switches in 34 days (mostly workspaces 1, 2, 4; `Opt+Tab` used 23×). Rift `workspace_auto_back_and_forth = true` handles repeat-press workspace toggling.
 
 ## Active Files & Components
 - **Kanata config (laptop)**: `mac/home/dot_config/kanata/kanata.kbd` (live: `~/.config/kanata/kanata.kbd`, reload with `kr`, validate with `kanata --check --cfg ...`).
 - **QMK firmware (split board)**: `qmk/qmk_firmware/keyboards/ergohaven/imperial44/keymaps/veyxov/` (`build.sh`, `tests/run.sh`, `FLASH-NOTE.md`). Kanata does **not** grab the Imperial44—QMK firmware alone drives it.
 - **macOS input source**: `mac/home/Library/Keyboard Layouts/RussianTajikPhonetic2.keylayout` (installed to `~/Library/Keyboard Layouts/`). `lang-sync.swift` watches `TISCopyCurrentKeyboardInputSource` for `"Tajik"` in the ID and toggles Kanata's virtual `cyr` key.
-- **Window & hint integration**: `mac/home/dot_config/aerospace/aerospace.toml`, `mac/home/dot_config/neru/config.toml` (`label_alternation = "halves"` prevents hints from hitting same-hand chords/adaptives).
+- **Window & hint integration**: `mac/home/dot_config/rift/config.toml`, `mac/home/dot_config/neru/config.toml` (`label_alternation = "halves"` prevents hints from hitting same-hand chords/adaptives).
 - **Layout visualizer**: `bin/kanata-layout.py` + `bin/kanata-layout.html` → outputs interactive HTML (`~/.cache/kanata-layout.html`). Wrap `localStorage` in `try/catch` for sandboxed viewers.
 
 ## Kanata Layer Architecture (6 Layers)
@@ -28,7 +28,7 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 | `nav` | Hold `T` (`@ltnav`) | Editing, one-shot mods (`@osalt/ossft/osctl/osmet/oshyp`), arrows, scroll (`@mwl/d/u/r`), `mrtp` |
 | `num` | One-shot `1` (`@osl`) or toggle `v + spc` (`@numtog`) | Digits `0–9`, `+` (`S-=`), `.`, `-`, `bspc`, `rpt`, `spc`, `tab`, `esc` (exit) |
 | `sym` | Hold `Space` (`@symspc`) | Programming/punctuation symbols, `S-ret` on thumb |
-| `win` | Hold `Right ⌘` (`@win`) or `n` thumb (`@winn`) | AeroSpace workspaces (`1–4`), window move/resize, Neru modes, `Lock` (`win + esc`) |
+| `win` | Hold `.` (`@win`) | Rift workspaces (`1–4`), scrolling/window move/resize, Neru modes, `Lock` (`win + esc`) |
 | `standard` | `LShift + RShift` (`@std` / `@unstd`) | Plain QWERTY with Mac F-row legends for games/video |
 
 ## Cyrillic / Tajik (`RussianTajikPhonetic2.keylayout`) & Repeat Rules
