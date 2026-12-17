@@ -129,8 +129,8 @@ app_rules = [
 "Alt + Shift + K" = { move_node = "up" }
 "Alt + Shift + L" = { move_node = "right" }
 
-"Ctrl + Alt + Shift + Cmd + J" = "prev_window"
-"Ctrl + Alt + Shift + Cmd + K" = "next_window"
+"Ctrl + Alt + Shift + Cmd + K" = "prev_window"
+"Ctrl + Alt + Shift + Cmd + J" = "next_window"
 "Ctrl + Alt + Shift + Left" = { move_node = "left" }
 "Ctrl + Alt + Shift + Down" = { move_node = "down" }
 "Ctrl + Alt + Shift + Up" = { move_node = "up" }
@@ -149,7 +149,8 @@ app_rules = [
 "Ctrl + Alt + Shift + Cmd + F" = "toggle_fullscreen"
 "Ctrl + Alt + Shift + Cmd + T" = { toggle_window_floating = { center = true, size = "smart" } }
 "Ctrl + Alt + Shift + Cmd + W" = "close_window"
-"Ctrl + Alt + Shift + Cmd + S" = "toggle_stack"
+"Ctrl + Alt + Shift + Cmd + R" = "switch_preset_column_width"
+"Ctrl + Alt + Shift + Cmd + D" = "show_mission_control_all"
 
 "Alt + Ctrl + M" = "show_mission_control_all"
 "Ctrl + Alt + Shift + Cmd + N" = { focus_display = "right" }
