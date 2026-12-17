@@ -129,8 +129,8 @@ app_rules = [
 "Alt + Shift + K" = { move_node = "up" }
 "Alt + Shift + L" = { move_node = "right" }
 
-"Ctrl + Alt + Shift + Meta + K" = "prev_window"
-"Ctrl + Alt + Shift + Meta + J" = "next_window"
+"Ctrl + Alt + K" = "prev_window"
+"Ctrl + Alt + J" = "next_window"
 "Ctrl + Alt + Shift + Left" = { move_node = "left" }
 "Ctrl + Alt + Shift + Down" = { move_node = "down" }
 "Ctrl + Alt + Shift + Up" = { move_node = "up" }
@@ -140,17 +140,17 @@ app_rules = [
 "Ctrl + Alt + Equal" = "resize_window_grow"
 "Alt + Shift + Minus" = "resize_window_shrink"
 "Alt + Shift + Equal" = "resize_window_grow"
-"Ctrl + Alt + Shift + Meta + A" = "center_selection"
+"Ctrl + Alt + A" = "center_selection"
 "Alt + Backslash" = "switch_preset_column_width"
 
 "Alt + F" = "toggle_fullscreen"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 "Alt + Shift + Space" = { toggle_window_floating = { center = true, size = "smart" } }
-"Ctrl + Alt + Shift + Meta + F" = "toggle_fullscreen"
-"Ctrl + Alt + Shift + Meta + T" = { toggle_window_floating = { center = true, size = "smart" } }
-"Ctrl + Alt + Shift + Meta + W" = "close_window"
-"Ctrl + Alt + Shift + Meta + R" = "switch_preset_column_width"
-"Ctrl + Alt + Shift + Meta + D" = "show_mission_control_all"
+"Ctrl + Alt + F" = "toggle_fullscreen"
+"Ctrl + Alt + T" = { toggle_window_floating = { center = true, size = "smart" } }
+"Ctrl + Alt + W" = "close_window"
+"Ctrl + Alt + R" = "switch_preset_column_width"
+"Ctrl + Alt + D" = "show_mission_control_all"
 
 "Alt + Ctrl + M" = "show_mission_control_all"
 "Ctrl + Alt + Shift + Meta + N" = { focus_display = "right" }

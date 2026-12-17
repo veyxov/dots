@@ -264,7 +264,7 @@
 ;;   q w e r = workspace 1 2 3 4 (+ Shift = move)   t = next monitor (Hyper+n; + Shift -> Hyper+p)
 ;;   o p [ ]  (arrows)         = move window left down up right (swap order)
 ;;   i / ret  (home/end)       = resize smaller / bigger
-;;   caps     = cycle column width (Hyper+r)    a s d f = float, full, center, Ctrl+Tab
+;;   caps     = cycle column width (C-A-r)      a s d f = float, full, center, Ctrl+Tab
 ;;   Neru (mouse-free clicking), right hand lower row:  j grid  k scroll  l recursive-grid
 ;;   ; bisect  ' vim (select text)  \ pick monitor.   Tap . alone = hints.
 ;;   left thumb: z / x / c / v = Mission Control / prev window / next window / last workspace
@@ -275,8 +275,8 @@
   XX   XX
   XX   M-1  M-2  M-3  M-4  @monmov XX   XX   XX   XX   XX   XX   XX
   XX   A-1  A-2  A-3  A-4  @montog XX   XX   C-A--  C-A-S-left C-A-S-down C-A-S-up C-A-S-rght C-A-=
-  C-A-S-M-r C-A-S-M-t C-A-S-M-f C-A-S-M-a C-tab XX XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
-  C-A-S-M-d C-A-S-M-k C-A-S-M-j A-tab XX @ossft XX XX XX XX XX
+  C-A-r C-A-t C-A-f C-A-a C-tab XX XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
+  C-A-d C-A-k C-A-j A-tab XX @ossft XX XX XX XX XX
   XX
   XX   XX   XX   XX   XX
 )
