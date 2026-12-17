@@ -32,7 +32,7 @@
     "Apple Internal Keyboard / Trackpad"
   )
   concurrent-tap-hold yes
-  chords-v2-min-idle 25
+  chords-v2-min-idle 50
   log-layer-changes no ;; each change dumps the whole layer into the root-owned log (36 MB by Oct 28)
   process-unmapped-keys yes ;; keeps modifiers and F-row passing through; smous needs physical Opt/Cmd/Ctrl
 )
@@ -199,7 +199,7 @@
   (p [)   ret            20 first-release (nav num standard win)                           ;; ei -> enter, () -> enter
   (w e)   esc            20 first-release (nav sym num standard win)                       ;; sn -> esc
   (w r)   (macro C-(20 spc 20)) 20 first-release (nav sym num standard win)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
-  (e r)   tab            20 first-release (nav sym num standard win)                       ;; nd -> tab
+  (e r)   tab            14 first-release (nav sym num standard win)                       ;; nd -> tab
   (o p)   A-bspc         20 first-release (nav sym num standard win)                       ;; ae -> word-bspc
   (a s)   M-c            20 first-release (nav sym standard win)               ;; gl -> direct copy
   (s d)   M-v            20 first-release (nav sym num standard win)                       ;; lc -> paste (num: c is 8)
