@@ -43,7 +43,7 @@ brew "whisper.cpp"
 brew "yazi"
 brew "zoxide"
 brew "openclaw/tap/peekaboo", trusted: true
-cask "nikitabobko/tap/aerospace", trusted: true
+brew "acsandmann/tap/rift", trusted: true
 cask "android-platform-tools"
 cask "codex"
 cask "dotnet-sdk"
