@@ -1,109 +1,65 @@
-# Rift configuration (Niri-style scrolling + 3 workspaces)
-# Hot-reloads automatically; manual reload: `rift-cli execute config reload`
-
 [settings]
 animate = true
-animation_duration = 0.18
-animation_fps = 0.0
-animation_easing = "ease_out_cubic"
-
-# Manage Spaces automatically on startup (no manual Alt+Z needed)
+animation_duration = 0.25
+animation_easing = "ease_in_out"
 default_disable = false
-
-focus_follows_mouse = false
-mouse_follows_focus = false
-mouse_hides_on_focus = false
-
+mouse_follows_focus = true
 auto_switch_workspace_on_activation = true
-auto_focus_blacklist = [
-  "com.apple.Spotlight",
-  "com.apple.SecurityAgent",
-]
-
-run_on_start = []
 hot_reload = true
 
 [settings.layout]
-mode = "scrolling"
-window_insertion_point = "next_to_selection"
-exit_fullscreen_on_move_focus = false
-
-[settings.layout.scrolling]
-column_width_ratio = 0.65
-preserve_window_sizes = true
-expand_single_column = true
-min_column_width_ratio = 0.35
-max_column_width_ratio = 0.95
-alignment = "center"
-focus_navigation_style = "niri"
-
-[settings.layout.stack]
-stack_offset = 36.0
+mode = "traditional"
 
 [virtual_workspaces]
-mode = "per_display"
 enabled = true
-default_workspace_count = 3
-workspace_names = ["work", "chat", "media"]
+default_workspace_count = 4
 auto_assign_windows = true
 preserve_focus_per_workspace = true
-restore_windows_to_active_workspace = false
-workspace_auto_back_and_forth = true
-switch_back_when_empty = true
-prevent_wrapping = false
-reapply_app_rules_on_title_change = false
+workspace_names = ["first", "second"]
 
-# Workspace 1 (chat) uses stacked layout; work & media use scrolling
-workspace_rules = [
-  { workspace = 1, layout = "stack" },
-]
-
-app_rules = [
-  # Floating utilities & PiP
-  { app_id = "org.mozilla.firefox", title_substring = "Picture-in-Picture", floating = true },
-  { app_id = "com.apple.finder", floating = true },
-  { app_id = "com.apple.systempreferences", floating = true },
-  { app_id = "org.keepassxc.keepassxc", floating = true },
-  { app_id = "ch.protonvpn.mac", floating = true },
-  { app_id = "com.domosekai.vpnclient", floating = true },
-
-  # Chat workspace (index 1)
-  { app_id = "com.tdesktop.Telegram", workspace = 1 },
-  { app_id = "net.whatsapp.WhatsApp", workspace = 1 },
-
-  # Media workspace (index 2)
-  { app_id = "com.blackmagic-design.DaVinciResolve", workspace = 2 },
-]
+[modifier_combinations]
+comb1 = "Alt + Shift"
 
 [keys]
-# Workspaces (1 = work, 2 = chat, 3 = media)
-"Alt + 1" = { switch_to_workspace = 0 }
-"Alt + 2" = { switch_to_workspace = 1 }
-"Alt + 3" = { switch_to_workspace = 2 }
-"Alt + Shift + 1" = { move_window_to_workspace = 0 }
-"Alt + Shift + 2" = { move_window_to_workspace = 1 }
-"Alt + Shift + 3" = { move_window_to_workspace = 2 }
+"Alt + Z" = "toggle_space_activated"
+
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+
+"comb1 + H" = { move_node = "left" }
+"comb1 + J" = { move_node = "down" }
+"comb1 + K" = { move_node = "up" }
+"comb1 + L" = { move_node = "right" }
+
+"Alt + 0" = { switch_to_workspace = 0 }
+"Alt + 1" = { switch_to_workspace = 1 }
+"Alt + 2" = { switch_to_workspace = 2 }
+"Alt + 3" = { switch_to_workspace = 3 }
+
+"comb1 + 0" = { move_window_to_workspace = 0 }
+"comb1 + 1" = { move_window_to_workspace = 1 }
+"comb1 + 2" = { move_window_to_workspace = 2 }
+"comb1 + 3" = { move_window_to_workspace = 3 }
+
 "Alt + Tab" = "switch_to_last_workspace"
 
-# Scrolling / window focus & movement (matches Kanata WIN layer)
-"Ctrl + Alt + Shift + Cmd + J" = "prev_window"
-"Ctrl + Alt + Shift + Cmd + K" = "next_window"
-"Ctrl + Alt + Shift + Left" = { move_node = "left" }
-"Ctrl + Alt + Shift + Right" = { move_node = "right" }
-"Ctrl + Alt + Shift + Up" = { move_node = "up" }
-"Ctrl + Alt + Shift + Down" = { move_node = "down" }
+"Alt + Shift + Left" = { join_window = "left" }
+"Alt + Shift + Right" = { join_window = "right" }
+"Alt + Shift + Up" = { join_window = "up" }
+"Alt + Shift + Down" = { join_window = "down" }
+"Alt + Comma" = "toggle_stack"
+"Alt + Slash" = "toggle_orientation"
+"Alt + Ctrl + E" = "unjoin_windows"
 
-# Column sizing & centering
-"Ctrl + Alt + Minus" = "resize_window_shrink"
-"Ctrl + Alt + Equal" = "resize_window_grow"
-"Ctrl + Alt + Shift + Cmd + A" = "center_selection"
-"Alt + Backslash" = "switch_preset_column_width"
+"Alt + Shift + Space" = "toggle_window_floating"
+"Alt + F" = "toggle_fullscreen"
+"Alt + Shift + F" = "toggle_fullscreen_within_gaps"
+"comb1 + Ctrl + Space" = "toggle_focus_floating"
 
-# Window state
-"Ctrl + Alt + Shift + Cmd + F" = "toggle_fullscreen"
-"Ctrl + Alt + Shift + Cmd + T" = "toggle_window_floating"
-"Ctrl + Alt + Shift + Cmd + W" = "close_window"
+"Alt + Shift + Equal" = "resize_window_grow"
+"Alt + Shift + Minus" = "resize_window_shrink"
 
-# Second display
-"Ctrl + Alt + Shift + Cmd + N" = { focus_display = "right" }
-"Ctrl + Alt + Shift + Cmd + P" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
+"Alt + Ctrl + S" = "serialize"
+"Alt + Ctrl + Q" = "save_and_exit"
