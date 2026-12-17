@@ -85,9 +85,7 @@ switch_back_when_empty = true
 prevent_wrapping = false
 reapply_app_rules_on_title_change = false
 
-workspace_rules = [
-  { workspace = 2, layout = "stack" },
-]
+workspace_rules = []
 
 app_rules = [
   { app_id = "org.mozilla.firefox", title_substring = "Picture-in-Picture", floating = true },
