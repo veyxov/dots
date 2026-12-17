@@ -1,65 +1,156 @@
 [settings]
 animate = true
-animation_duration = 0.25
-animation_easing = "ease_in_out"
+animation_duration = 0.2
+animation_fps = 0.0
+animation_easing = "ease_out_cubic"
 default_disable = false
+focus_follows_mouse = false
 mouse_follows_focus = true
+mouse_hides_on_focus = false
 auto_switch_workspace_on_activation = true
+auto_focus_blacklist = [
+  "com.apple.Spotlight",
+  "com.apple.SecurityAgent",
+  "com.vorssaint.utils",
+]
 hot_reload = true
 
 [settings.layout]
-mode = "traditional"
+mode = "scrolling"
+window_insertion_point = "next_to_selection"
+exit_fullscreen_on_move_focus = false
+
+[settings.layout.scrolling]
+column_width_ratio = 0.65
+preserve_window_sizes = true
+expand_single_column = true
+min_column_width_ratio = 0.35
+max_column_width_ratio = 0.95
+alignment = "center"
+focus_navigation_style = "niri"
+
+[settings.layout.scrolling.gestures]
+enabled = true
+invert_horizontal = false
+fingers = 3
+propagate_to_workspace_swipe = true
+
+[settings.layout.stack]
+stack_offset = 36.0
+default_orientation = "perpendicular"
+
+[settings.ui.mission_control]
+enabled = true
+activate_on_hotkey_release = true
+prevent_wrapping = false
+show_empty_workspaces = true
+
+[settings.ui.menu_bar]
+enabled = true
+show_empty = false
+show_binding_mode = true
+mode = "all"
+active_label = "index"
+display_style = "layout"
+show_fullscreen_indicator = true
+
+[settings.ui.stack_line]
+enabled = true
+hover = "hover"
+horiz_placement = "top"
+vert_placement = "left"
+thickness = 28.0
+spacing = 0.0
+
+[settings.gestures]
+enabled = true
+consume_dock_swipe = true
+invert_horizontal_swipe = false
+swipe_vertical_tolerance = 0.4
+skip_empty = true
+fingers = 3
+distance_pct = 0.08
+haptics_enabled = true
 
 [virtual_workspaces]
+mode = "per_display"
 enabled = true
 default_workspace_count = 4
+workspace_names = ["web", "code", "chat", "other"]
 auto_assign_windows = true
 preserve_focus_per_workspace = true
-workspace_names = ["first", "second"]
+restore_windows_to_active_workspace = false
+workspace_auto_back_and_forth = true
+switch_back_when_empty = true
+prevent_wrapping = false
+reapply_app_rules_on_title_change = false
 
-[modifier_combinations]
-comb1 = "Alt + Shift"
+workspace_rules = [
+  { workspace = 2, layout = "stack" },
+]
+
+app_rules = [
+  { app_id = "org.mozilla.firefox", title_substring = "Picture-in-Picture", floating = true },
+  { app_id = "com.apple.finder", floating = true },
+  { app_id = "com.apple.systempreferences", floating = true },
+  { app_id = "org.keepassxc.keepassxc", floating = true },
+  { app_id = "ch.protonvpn.mac", floating = true },
+  { app_id = "com.domosekai.vpnclient", floating = true },
+  { app_id = "com.cdprojektred.cyberpunk.steam", floating = true },
+  { app_id = "com.vorssaint.utils", manage = false },
+  { ax_subrole = "AXDialog", floating = true },
+
+  { app_id = "org.mozilla.firefox", workspace = 0 },
+  { app_id = "com.t3tools.t3code", workspace = 1 },
+  { app_id = "com.tdesktop.Telegram", workspace = 2 },
+  { app_id = "net.whatsapp.WhatsApp", workspace = 2 },
+  { app_id = "com.mitchellh.ghostty", workspace = 3 },
+  { app_id = "net.kovidgoyal.kitty", workspace = 3 },
+  { app_id = "com.blackmagic-design.DaVinciResolve", workspace = 3 },
+]
 
 [keys]
-"Alt + Z" = "toggle_space_activated"
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+"Alt + Shift + 1" = { move_window_to_workspace = 0 }
+"Alt + Shift + 2" = { move_window_to_workspace = 1 }
+"Alt + Shift + 3" = { move_window_to_workspace = 2 }
+"Alt + Shift + 4" = { move_window_to_workspace = 3 }
+"Alt + Tab" = "switch_to_last_workspace"
 
 "Alt + H" = { move_focus = "left" }
 "Alt + J" = { move_focus = "down" }
 "Alt + K" = { move_focus = "up" }
 "Alt + L" = { move_focus = "right" }
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
 
-"comb1 + H" = { move_node = "left" }
-"comb1 + J" = { move_node = "down" }
-"comb1 + K" = { move_node = "up" }
-"comb1 + L" = { move_node = "right" }
+"Ctrl + Alt + Shift + Cmd + J" = "prev_window"
+"Ctrl + Alt + Shift + Cmd + K" = "next_window"
+"Ctrl + Alt + Shift + Left" = { move_node = "left" }
+"Ctrl + Alt + Shift + Down" = { move_node = "down" }
+"Ctrl + Alt + Shift + Up" = { move_node = "up" }
+"Ctrl + Alt + Shift + Right" = { move_node = "right" }
 
-"Alt + 0" = { switch_to_workspace = 0 }
-"Alt + 1" = { switch_to_workspace = 1 }
-"Alt + 2" = { switch_to_workspace = 2 }
-"Alt + 3" = { switch_to_workspace = 3 }
+"Ctrl + Alt + Minus" = "resize_window_shrink"
+"Ctrl + Alt + Equal" = "resize_window_grow"
+"Alt + Shift + Minus" = "resize_window_shrink"
+"Alt + Shift + Equal" = "resize_window_grow"
+"Ctrl + Alt + Shift + Cmd + A" = "center_selection"
+"Alt + Backslash" = "switch_preset_column_width"
 
-"comb1 + 0" = { move_window_to_workspace = 0 }
-"comb1 + 1" = { move_window_to_workspace = 1 }
-"comb1 + 2" = { move_window_to_workspace = 2 }
-"comb1 + 3" = { move_window_to_workspace = 3 }
-
-"Alt + Tab" = "switch_to_last_workspace"
-
-"Alt + Shift + Left" = { join_window = "left" }
-"Alt + Shift + Right" = { join_window = "right" }
-"Alt + Shift + Up" = { join_window = "up" }
-"Alt + Shift + Down" = { join_window = "down" }
-"Alt + Comma" = "toggle_stack"
-"Alt + Slash" = "toggle_orientation"
-"Alt + Ctrl + E" = "unjoin_windows"
-
-"Alt + Shift + Space" = "toggle_window_floating"
 "Alt + F" = "toggle_fullscreen"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
-"comb1 + Ctrl + Space" = "toggle_focus_floating"
+"Alt + Shift + Space" = { toggle_window_floating = { center = true, size = "smart" } }
+"Ctrl + Alt + Shift + Cmd + F" = "toggle_fullscreen"
+"Ctrl + Alt + Shift + Cmd + T" = { toggle_window_floating = { center = true, size = "smart" } }
+"Ctrl + Alt + Shift + Cmd + W" = "close_window"
+"Ctrl + Alt + Shift + Cmd + S" = "toggle_stack"
 
-"Alt + Shift + Equal" = "resize_window_grow"
-"Alt + Shift + Minus" = "resize_window_shrink"
-
-"Alt + Ctrl + S" = "serialize"
-"Alt + Ctrl + Q" = "save_and_exit"
+"Alt + Ctrl + M" = "show_mission_control_all"
+"Ctrl + Alt + Shift + Cmd + N" = { focus_display = "right" }
+"Ctrl + Alt + Shift + Cmd + P" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
