@@ -2,63 +2,71 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 typeset -U path PATH
 path=(
+    "$HOME/.dotnet" "$HOME/.dotnet/tools"
     "$HOME/.local/bin"
     "$HOME/dots/bin"
     $path
-    "$HOME/.dotnet/tools"
 )
 
-export KEYTIMEOUT=1                    # kill the lag switching in/out of vi mode
-export ZSH_AUTOSUGGEST_USE_ASYNC=1
+KEYTIMEOUT=1 # kill the lag switching in/out of vi mode
 
 export LS_COLORS="di=1;34:ln=1;36:so=1;35:pi=33:ex=1;32:bd=1;33:cd=1;33:su=37;41:sg=30;43:tw=30;42:ow=34;42"
 
 bindkey -v                             # vi mode
-autoload edit-command-line; zle -N edit-command-line
+autoload -Uz edit-command-line; zle -N edit-command-line
 bindkey -M vicmd v edit-command-line
 
 HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
 HISTSIZE=10000
 SAVEHIST=10000
-setopt SHARE_HISTORY INC_APPEND_HISTORY EXTENDED_HISTORY
+setopt SHARE_HISTORY EXTENDED_HISTORY
 setopt HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 
 autoload -Uz compinit
-setopt extendedglob # needed for the (#q...) glob qualifier below to actually evaluate
 # compaudit (compinit's insecure-directory scan) is the slow part of every
 # startup; only pay for it once a day, load from cache the rest of the time.
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-    compinit && touch "${ZDOTDIR:-$HOME}/.zcompdump" # touch: compinit may not rewrite an unchanged dump, so refresh the 24h clock ourselves
-else
-    compinit -C
-fi
+() {
+    setopt local_options extended_glob # (#q) needs it; kept local so HEAD^ etc. still work at the prompt
+    if [[ -n $1(#qN.mh+24) ]]; then
+        compinit && touch $1 # touch: compinit may not rewrite an unchanged dump, so refresh the 24h clock ourselves
+    else
+        compinit -C
+    fi
+} "${ZDOTDIR:-$HOME}/.zcompdump"
 
 zstyle ':completion:*' completer _extensions _complete _approximate
 zstyle ':completion:*' menu no
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compcache"
-zstyle ':fzf-tab:*' fzf-command fzf
 zstyle ':fzf-tab:complete:*:*' fzf-preview 'if [[ -d $realpath ]]; then ls -A $realpath; elif [[ -f $realpath ]]; then head -200 $realpath; fi'
 zstyle ':fzf-tab:complete:git-(checkout|switch|rebase|merge|log):*' fzf-preview 'git log --oneline --graph --color=always $word 2>/dev/null | head -50'
-zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff $word | git-delta-theme'
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff --color=always $word'
 zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview 'ps -o command= -p $word'
-source <(fzf --zsh) # Ctrl-T: fuzzy insert file, Alt-C: fuzzy cd, Ctrl-R: fuzzy history (shadowed by atuin below)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden' # fd: faster than find, honors ~/.config/fd/ignore
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+# ANSI palette numbers, so fzf follows the terminal theme (dark/light, Ghostty)
+export FZF_DEFAULT_OPTS='--layout=reverse --height=50% --border=rounded --info=inline-right --prompt="❯ " --pointer="▌" --marker="┃"
+  --color=fg:-1,bg:-1,hl:4:bold,fg+:-1:bold,bg+:0,hl+:12:bold,gutter:-1
+  --color=info:8,prompt:5,pointer:1,marker:2,spinner:6,header:6,border:8,query:-1:regular'
+export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then ls -A {}; else head -200 {}; fi' --preview-window=right,55%,border-left"
+export FZF_ALT_C_COMMAND='fd --type d --hidden'
+FZF_CTRL_R_COMMAND= source <(fzf --zsh) # Ctrl-T: fuzzy insert file, Alt-C: fuzzy cd; Ctrl-R is atuin's
 
 # Antidote also rebuilds the static bundle when its plugin cache is cleared.
 source "$HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh"
 antidote load
 
-# Pure prompt; no background git fetch, matching the old p10k behaviour
+# Pure prompt; PURE_GIT_PULL=0 skips its background git fetch
 PURE_GIT_PULL=0
 autoload -Uz promptinit && promptinit && prompt pure
 
-# init output is static per binary version — cache it instead of forking 3 tools every shell
+# init output only changes with the binary or its config; cache it instead of forking on every shell
 _cached_init() {
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}/$1-init.zsh"
     local command_path="${commands[$1]:-}"
     [[ -z $command_path ]] && return 0
-    if [[ $command_path -nt $cache || ! -s $cache ]]; then
+    if [[ $command_path -nt $cache || ${XDG_CONFIG_HOME:-$HOME/.config}/$1/config.toml -nt $cache || ! -s $cache ]]; then
         mkdir -p "${cache:h}"
         "$1" init zsh >| "$cache"
     fi
@@ -66,7 +74,9 @@ _cached_init() {
 }
 _cached_init zoxide
 _cached_init atuin
+(( $+commands[mise] )) && eval "$(mise activate zsh)" # per-directory tool versions and tasks
 
+alias claudepersonal="CLAUDE_CONFIG_DIR=~/.claude-personal claude"
 alias nd="zi"
 alias d="z"
 alias n="nvim"
@@ -91,10 +101,10 @@ bindkey -s '^e' 'cd "./$(fd -t d -d 7 | fzf)"^M'
 copyfile() {
     if [ -f "$1" ]; then
         # argv, not string interpolation: a " in the filename would break the AppleScript
-        osascript -e 'on run argv' -e 'set the clipboard to (POSIX file (item 1 of argv))' -e 'end run' "$(realpath "$1")"
+        osascript -e 'on run argv' -e 'set the clipboard to (POSIX file (item 1 of argv))' -e 'end run' "${1:A}"
         echo "Copied '$1' to clipboard."
     else
-        echo "Error: File '$1' not found."
+        print -u2 -- "Error: File '$1' not found."; return 1
     fi
 }
 

@@ -3,8 +3,7 @@
 <!--
   Ported from xkb/.xkb/symbols/rus ("Russian (Rulemak, phonetic Hands Down)").
   Same phonetic mapping (a->а, s->с, d->д, ...), same Tajik-only letters on
-  Right-Option (ғ қ ӯ ҳ ҷ ӣ), same odd/duplicate slots as the source file —
-  faithful port, not a redesign. Untouched keys (digits, punctuation not
+  Right-Option (ғ қ ӯ ҳ ҷ ӣ). Untouched keys (digits, punctuation not
   listed in the source) keep standard US output.
 
   Caveat: Caps Lock and Left Arrow overrides (from the source file's CAPS/LEFT
@@ -47,7 +46,6 @@
             <key code="8" output="ч" /> <!-- C -->
             <key code="9" output="в" /> <!-- V -->
             <key code="11" output="б" /> <!-- B -->
-            <!-- code 12 (Q) intentionally undefined, matches source's disabled AD01 -->
             <key code="12" output="э" /> <!-- Q -->
             <key code="13" output="ш" /> <!-- W -->
             <key code="14" output="е" /> <!-- E -->

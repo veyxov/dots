@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Works around a karabiner-driverkit race: CFRunLoopStop before the listener's CFRunLoopRun makes
+     release_input_only() hang with the keyboard still seized. Remove once upstream fixes it. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.kanata.watchdog</string>
+  <key>StartInterval</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>/var/log/kanata-watchdog.log</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>
+last() { tail -n 2000 /var/log/kanata.log | grep -aE 'kanata v.* starting|releasing input devices|Input devices released' | tail -n 1; }
+a=$(last)
+case "$a" in *"releasing input devices"*) ;; *) exit 0 ;; esac
+sleep 3
+[ "$a" = "$(last)" ] || exit 0
+pgrep -x kanata >/dev/null || exit 0
+echo "$(date '+%F %T') kanata hung while releasing the keyboard, restarting it" >&amp;2
+launchctl kickstart -k system/dev.kanata.kanata
+    </string>
+  </array>
+</dict>
+</plist>

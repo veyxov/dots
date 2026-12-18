@@ -11,33 +11,29 @@
 
 [commit]
 	gpgsign = true
+	verbose = true
 
 [core]
-	pager = git-delta-theme
-	excludesfile = ~/.config/git/ignore
+	fsmonitor = true
+	untrackedCache = true
 
 [init]
 	defaultBranch = main
 
 [alias]
-	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
 
 [diff]
 	colorMoved = zebra
 	algorithm = histogram
-
-[delta]
-	navigate = true
-	line-numbers = true
-
-[interactive]
-	diffFilter = git-delta-theme --color-only
+	mnemonicPrefix = true
 
 [merge]
 	conflictstyle = zdiff3
 
 [rerere]
 	enabled = true
+	autoUpdate = true
 
 [rebase]
 	autosquash = true

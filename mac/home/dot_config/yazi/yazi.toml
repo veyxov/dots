@@ -10,27 +10,11 @@ prepend_fetchers = [
 ]
 prepend_previewers = [
 	{ mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
-	{ url = "*.csv",     run = "duckdb" },
-	{ url = "*.tsv",     run = "duckdb" },
-	{ url = "*.json",    run = "duckdb" },
-	{ url = "*.parquet", run = "duckdb" },
-	{ url = "*.txt",     run = "duckdb" },
-	{ url = "*.xlsx",    run = "duckdb" },
-	{ url = "*.db",      run = "duckdb" },
-	{ url = "*.duckdb",  run = "duckdb" },
-]
-prepend_preloaders = [
-	{ url = "*.csv",     run = "duckdb", multi = false },
-	{ url = "*.tsv",     run = "duckdb", multi = false },
-	{ url = "*.json",    run = "duckdb", multi = false },
-	{ url = "*.parquet", run = "duckdb", multi = false },
-	{ url = "*.txt",     run = "duckdb", multi = false },
-	{ url = "*.xlsx",    run = "duckdb", multi = false },
 ]
 
 [opener]
 video = [
-	{ run = "mpv -- %s", orphan = true, desc = "Play with mpv", for = "unix" },
+	{ run = "mpv -- %s", orphan = true, desc = "Play with mpv" },
 ]
 extract = [
 	{ run = "ouch d -y %s", desc = "Extract here with ouch" },

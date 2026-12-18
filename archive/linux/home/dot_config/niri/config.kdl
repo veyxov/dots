@@ -1,0 +1,101 @@
+// niri trial config: the hyprland.lua setup with the same keys where niri has an equivalent.
+// Check with `niri validate`. Not ported (no niri equivalent): special workspace (Mod+D,
+// Mod+Shift+T), fake-fullscreen (Mod+Shift+F), dim-inactive, per-app startup workspaces.
+
+input {
+    keyboard {
+        xkb {
+            layout "us,rus"
+            options "grp:shifts_toggle"
+        }
+    }
+}
+
+output "eDP-1" { off; }
+output "DP-2" {
+    mode "3840x2160" // no refresh given: niri picks the highest
+    scale 2
+    position x=0 y=0
+}
+
+layout {
+    gaps 0
+    focus-ring { off; }
+    border { off; }
+}
+
+animations { off; }
+prefer-no-csd
+hotkey-overlay { skip-at-startup; }
+
+spawn-at-startup "playerctld" "daemon"
+spawn-at-startup "hypridle"
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "stretchly"
+spawn-sh-at-startup "wl-paste --watch cliphist store"
+spawn-sh-at-startup "~/.local/bin/setwall"
+spawn-at-startup "aw-qt"
+spawn-at-startup "aw-awatcher"
+spawn-at-startup "albert"
+spawn-at-startup "firefox"
+spawn-at-startup "kitty"
+spawn-at-startup "AyuGram"
+
+binds {
+    // Windows and workspaces
+    Mod+F24     { focus-workspace-previous; }
+    Mod+T       { focus-window-previous; }
+    Mod+F       { fullscreen-window; }
+    Mod+N       { focus-column-right-or-first; }
+    Mod+C repeat=false { close-window; }
+    Mod+V       { toggle-window-floating; }
+    Mod+F5      { set-column-width "-50"; }
+    Mod+O repeat=false { toggle-overview; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Down  { move-window-down; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+
+    // Apps
+    Mod+Ctrl+Right { spawn "kitty"; }
+    Mod+L { spawn "hyprlock"; }
+    Mod+R { spawn "albert" "toggle"; }
+    Mod+P { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
+    Mod+S { spawn-sh "grim -t ppm - | satty --initial-tool crop --filename -"; }
+    Mod+X { spawn "wl-kbptr" "-o" "modes=tile,bisect,click"; }
+    Mod+K { spawn "wl-kbptr" "-o" "modes=floating,click"; }
+    Mod+M       { spawn-sh "~/dots/archive/linux/sony/sony_focus_mode.sh"; }
+    Mod+Shift+M { spawn-sh "~/dots/archive/linux/sony/sony_focus_mode_off.sh"; }
+    Mod+Shift+E { quit; }
+
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "s" "10%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "s" "10%-"; }
+    XF86AudioMute    allow-when-locked=true repeat=false { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioPlay  allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "playerctl" "pause"; }
+    XF86AudioStop  allow-when-locked=true repeat=false { spawn "playerctl" "stop"; }
+    XF86AudioNext  allow-when-locked=true repeat=false { spawn "playerctl" "next"; }
+    XF86AudioPrev  allow-when-locked=true repeat=false { spawn "playerctl" "previous"; }
+}

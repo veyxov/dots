@@ -1,0 +1,8 @@
+[general]
+home_row_keys=aeihrsndxyz
+
+[mode_tile]
+label_symbols=jqfmpzv?rsndwaeihxglcbuoykt
+
+[mode_floating]
+source=detect

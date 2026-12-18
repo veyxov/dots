@@ -1,0 +1,28 @@
+(defcfg
+    process-unmapped-keys yes
+)
+
+(defsrc m v c h)
+
+(deflayer main @mOrL @vOrL @cOrP @hOrA)
+
+(defalias
+  mOrL (switch
+    ((key-history p 1)) l break ;;PM -> PL
+    ((key-history f 1)) l break ;;FM -> FL
+    ((key-history v 1)) (macro bspc b l) break ;; MV -> BL (stumble)
+    () m break ;; m
+  )
+  vOrL (switch
+    ((key-history p 1)) (macro bspc l v) break ;;PV -> LV.
+    () v break ;; v
+  )
+  cOrP (switch
+    ((key-history l 1)) p break ;; LC -> LP
+    () c break ;; c
+  )
+  hOrA (switch
+    ((key-history u 1)) a break ;; UH -> UA
+    () h break ;; h
+  )
+)

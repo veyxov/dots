@@ -4,7 +4,7 @@
 set -e
 
 # Finder
-defaults write com.apple.finder AppleShowAllExtensions -bool true
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write com.apple.finder ShowPathbar -bool true
 defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf" # search current folder
@@ -21,7 +21,7 @@ defaults write com.apple.dock wvous-br-modifier -int 0
 # Trackpad
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-defaults write NSGlobalDomain com.apple.trackpad.threeFingerDragGesture -bool true
+defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true
 
 # Keyboard: fast repeat
 defaults write NSGlobalDomain KeyRepeat -int 2
@@ -34,7 +34,7 @@ defaults write com.apple.dock launchanim -bool false
 
 # Menu bar
 defaults write com.apple.controlcenter BatteryShowPercentage -bool true
-defaults write com.apple.Spotlight MenuItemHidden -bool true # Vorssaint command bar owns launcher duties now
+defaults write com.apple.Spotlight MenuItemHidden -bool true # Vorssaint command bar is the launcher
 
 killall Finder Dock SystemUIServer 2>/dev/null || true
 

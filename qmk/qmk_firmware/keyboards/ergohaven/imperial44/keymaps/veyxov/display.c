@@ -5,7 +5,6 @@
 #ifdef OLED_ENABLE
 #define DISPLAY_IDLE_TIMEOUT_MS 600000UL
 
-#include "caps_word.h"
 #include "keycat.h"
 #include "transactions.h"
 

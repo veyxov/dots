@@ -1,0 +1,15 @@
+#!/bin/bash
+file="/tmp/repos_app_list"
+if [ ! -f "$file" ]; then
+    # Create a cache for apps list
+    echo "Creating cache..."
+    yay -Slq --sortby popularity > "$file"
+fi
+
+if [ $# -eq 0 ]; then
+	# Show a full screen menu for choosing a package to install
+	fzf --multi --no-height --preview 'yay -Si {1}' < "$file" | xargs -ro yay -S
+else
+	# Install all given arguments
+	yay -S "$@"
+fi

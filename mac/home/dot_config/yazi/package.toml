@@ -23,11 +23,6 @@ use = "ndtoan96/ouch"
 rev = "596b666"
 hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 
-[[plugin.deps]]
-use = "wylie102/duckdb"
-rev = "3f8c863"
-hash = "87b9233a74325e95011670ed20bbd0d4"
-
 [[flavor.deps]]
 use = "dangooddd/kanagawa"
 rev = "04985d1"

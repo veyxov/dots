@@ -14,8 +14,7 @@ case "${1:-}" in
 esac
 if (( $# > 1 )); then echo 'Too many arguments' >&2; exit 2; fi
 
-command -v brew >/dev/null
-command -v python3 >/dev/null
+for cmd in brew python3 nvim uv zsh; do command -v "$cmd" >/dev/null || { echo "Missing required command: $cmd" >&2; exit 1; }; done
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 work_dir=$(mktemp -d)
 sudo_pid=
@@ -69,7 +68,6 @@ brew upgrade --greedy --force
 stage='cleaning Homebrew caches and unused dependencies'
 printf '\n==> Cleaning Homebrew\n'
 brew cleanup -s
-brew autoremove
 stage='updating Neovim plugins'
 printf '\n==> Updating Neovim plugins (changes are listed below)\n'
 nvim --headless -c 'lua vim.pack.update(nil, {force=true})' -c 'q'

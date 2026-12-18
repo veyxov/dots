@@ -1,0 +1,13 @@
+font=Apple Color Emoji 11
+width=350
+padding=10
+default-timeout=5000
+
+background-color=#231f20
+border-color=#009ddc
+text-color=#d9d8d8
+
+[urgency=high]
+default-timeout=0
+border-color=#ee2e24
+ignore-timeout=1

@@ -1,3 +1,6 @@
+" Make this file the only source of settings (Tridactyl 1.25+)
+sanitise tridactylconfig
+
 " General Settings
 colourscheme kanagawa
 set hintchars nerisadt
@@ -11,11 +14,7 @@ unbind k
 
 bind s hint
 
-" Autocmds
-autocmd TriStart .* source_quiet
-
-set searchurls.lucky https://duckduckgo.com/?q=%s
-set searchengine lucky
+set searchengine duckduckgo
 
 " google search select which one to open by number: <space><number>
 command google_result js -d@ const a = Array.from(document.querySelectorAll('#search h3')).map(h => h.closest('a[href]')).filter(Boolean)[Number(JS_ARGS[1]) - 1]; if (a) location.assign(a.href) @
