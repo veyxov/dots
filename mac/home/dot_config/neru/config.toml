@@ -24,8 +24,9 @@ text = "#DCD7BA"
 # Same keys in every pointer mode: Space click, Shift+Space right click, Tab snap to the
 # nearest element and click, y grab for a drag (Escape drops), Backspace undo.
 [hotkeys]
-# An app with no accessibility labels gets hints from its pixels instead of nothing
-"Primary+Ctrl+Option+Shift+Space" = "exec /opt/homebrew/bin/neru hints --action left_click || /opt/homebrew/bin/neru hints --strategy segment --action left_click"
+# Pressed again while open: hints from pixels, for a control the app does not report.
+# An app that reports nothing gets those right away.
+"Primary+Ctrl+Option+Shift+Space" = "exec /opt/homebrew/bin/neru hints --strategy axtree,segment --action left_click || /opt/homebrew/bin/neru hints --strategy segment --action left_click"
 "Primary+Ctrl+Option+Shift+G" = "grid --action left_click"
 "Primary+Ctrl+Option+Shift+C" = "recursive_grid --action left_click"
 "Primary+Ctrl+Option+Shift+S" = "scroll"
@@ -44,6 +45,7 @@ label_alternation = "halves"                # alternating hands can't hit kanata
 [hints.hotkeys]
 "Space" = ["action left_click", "idle"]
 "Shift+Space" = ["action right_click", "idle"]
+"/" = "action search_hints --confirm-on-label" # type part of the text, Space, then the label
 # Shift + a hint letter is label input for select_with
 "Shift+L" = "__disabled__"
 "Shift+R" = "__disabled__"
@@ -56,6 +58,10 @@ label_alternation = "halves"                # alternating hands can't hit kanata
 shift = "action right_click"
 cmd = "action left_click --modifier cmd"    # link in a new tab
 ctrl = "action left_click,left_click"       # double click
+alt = ["action session_action", "idle", "action sleep 0.2", "hints --action left_click"] # click, then hints again
+
+[hints.auto_refresh]                        # labels follow a page that is still loading; a scan takes 50 ms
+enabled = true
 
 [grid]
 # Home row first. No d g l h p v f y b: kanata's adaptive keys rewrite some pairs with them (dd -> dc, ah -> au).
@@ -114,10 +120,12 @@ label_background = true
 
 [scroll.hotkeys]
 "Escape" = "idle"
-"Up" = "action scroll_up"
-"Down" = "action scroll_down"
-"Left" = "action scroll_left"
-"Right" = "action scroll_right"
+# Arrows (NAV) walk from button to button; aeih alone scroll
+"Up" = "action snap --direction up"
+"Down" = "action snap --direction down"
+"Left" = "action snap --direction left"
+"Right" = "action snap --direction right"
+"," = "action move_mouse --window"          # pointer to the middle of the focused window, to scroll it
 "gg" = "action go_top"
 "gf" = "action go_top"                      # fast gg: kanata's adaptive key turns the second g into f
 "Shift+G" = "action go_bottom"
@@ -151,6 +159,15 @@ label_background = true
 "x" = "action move_mouse_relative --dx=-2 --dy=2"
 "b" = "action move_mouse_relative --dx=2 --dy=2"
 "c" = "action move_mouse_relative --dx=2 --dy=0" # kanata sends dc for a fast dd
+
+# Undo kanata's adaptive keys: a fast dd arrives as dc, gg as gf, ll as lm
+[vim.keymaps.normal]
+"dc" = "dd"
+"gf" = "gg"
+"m" = "l"
+[vim.keymaps.visual]
+"gf" = "gg"
+"m" = "l"
 
 [mode_indicator.scroll]
 text = "scroll"
