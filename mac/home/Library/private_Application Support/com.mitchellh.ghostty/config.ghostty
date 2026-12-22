@@ -1,0 +1,4 @@
+theme = light:Kanagawa Lotus,dark:Kanagawa Wave
+
+# Remote hosts don't know xterm-ghostty: send TERM=xterm-256color over ssh.
+shell-integration-features = ssh-env
