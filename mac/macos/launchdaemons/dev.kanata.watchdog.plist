@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Works around a karabiner-driverkit race: CFRunLoopStop before the listener's CFRunLoopRun makes
-     release_input_only() hang with the keyboard still seized. Remove once upstream fixes it. -->
+     release_input_only() hang with the keyboard still seized. Remove once upstream fixes it.
+     Also restarts after a reconnect: kanata 1.12 can come back dropping Shift ($ types 4) and never
+     finishing a live reload. A restart logs "starting", so this cannot loop. -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>dev.kanata.watchdog</string>
@@ -12,13 +14,17 @@
     <string>/bin/sh</string>
     <string>-c</string>
     <string>
-last() { tail -n 2000 /var/log/kanata.log | grep -aE 'kanata v.* starting|releasing input devices|Input devices released' | tail -n 1; }
+last() { tail -n 2000 /var/log/kanata.log | grep -aE 'kanata v.* starting|releasing input devices|Input devices released|re-grabbing input devices' | tail -n 1; }
 a=$(last)
-case "$a" in *"releasing input devices"*) ;; *) exit 0 ;; esac
+case "$a" in
+  *"releasing input devices"*) why="hung while releasing the keyboard" ;;
+  *"re-grabbing input devices"*) why="reconnected to the virtual keyboard" ;;
+  *) exit 0 ;;
+esac
 sleep 3
 [ "$a" = "$(last)" ] || exit 0
 pgrep -x kanata >/dev/null || exit 0
-echo "$(date '+%F %T') kanata hung while releasing the keyboard, restarting it" >&amp;2
+echo "$(date '+%F %T') kanata $why, restarting it" >&amp;2
 launchctl kickstart -k system/dev.kanata.kanata
     </string>
   </array>
