@@ -81,6 +81,7 @@ alias nd="zi"
 alias d="z"
 alias n="nvim"
 alias g="lazygit"
+alias exi="exit" # frequent typo
 alias nvil="nvim" # "Hands down" did this to me :)
 
 # file-system manipulation
@@ -108,6 +109,21 @@ copyfile() {
     fi
 }
 
+# Live jq filter over one response, so trying filters doesn't re-send the request:
+#   curl ... | jqi      or      jqi file.json      (Enter prints the result, Esc quits)
+jqi() {
+    local f q
+    f=$(mktemp) || return
+    {
+        cat -- "${1:--}" > "$f" || return
+        q=$(: | fzf --disabled --print-query --query=. --height=100% \
+            --preview "jq -C {q} ${(q)f}" --preview-window=up,90%)
+        (( $? == 130 )) && return 130
+        print -u2 -r -- "jq ${(qq)q}"
+        jq -- "$q" "$f"
+    } always { command rm -f -- "$f" }
+}
+
 # cd to yazi's last directory on exit
 y() {
     local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
@@ -121,7 +137,7 @@ y() {
 alias claude-sec='CLAUDE_CONFIG_DIR=~/.claude-sec claude'
 # Abbreviations: "bi<space>" becomes "brew install ", "bu<space>" "brew uninstall ".
 # Only the first word of the line expands, and only when typed (history keeps the full command).
-typeset -A _abbr=(bi 'brew install' bu 'brew uninstall')
+typeset -A _abbr=(bi 'brew install' bu 'brew uninstall' cxr 'codex --yolo resume')
 _abbr_space() {
   [[ -n ${_abbr[$LBUFFER]} && -z $RBUFFER ]] && LBUFFER=${_abbr[$LBUFFER]}
   zle self-insert
