@@ -2,6 +2,10 @@
 
 @RTK.md
 
+## Subagents
+
+Run subagents on Sonnet (latest) at medium effort, or low for simple lookups; never the default Opus. Tokens are limited: prefer fewer agents and do small checks inline.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 

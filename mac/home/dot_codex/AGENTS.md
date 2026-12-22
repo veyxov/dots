@@ -12,11 +12,6 @@
 
 - Final specs, plans and handoff docs state the current decision and why. Leave out Q&A, review rounds, scores, rejected-option tables and "was X / changed on" history unless asked.
 
-## Tools
-
-- `ast-grep` (`sg`) is installed: use it for syntax-aware search and rewrites, for example `sg -p '$A.Result' -l csharp`, when a text grep would match comments or strings.
-- `mise` is installed: when a project has a `mise.toml`, run its tools and tasks through it (`mise exec -- <cmd>`, `mise run <task>`) so versions match the project.
-
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
@@ -27,6 +22,15 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+## Code tools (use the cheapest one that answers)
+
+- **Find or understand code:** CodeGraph first (above). In a repo without an index use `rg` and `fd`, not `grep -r` or `find`.
+- **Definitions, references, callers, type errors (C#, TypeScript):** the `LSP` tool when you have it (load it by name if deferred), not text search.
+- **Structural search, or the same change in many places:** `ast-grep` (see the ast-grep skill), not sed or regex. Preview `ast-grep run -p '<pattern>' -r '<rewrite>' -l <lang>`, then apply with `-U`.
+- **A single edit:** your edit tool, not sed, echo or heredocs.
+- **Reading:** read line ranges, not whole files; batch independent commands into one call.
+
 
 ## Cua Driver (macOS GUI control)
 

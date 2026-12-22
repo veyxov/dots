@@ -1,5 +1,8 @@
 {
   "cleanupPeriodDays": 90,
+  "env": {
+    "DOTNET_ROOT": "/Users/shekhovismoil/.dotnet"
+  },
   "attribution": {
     "commit": "",
     "pr": "",
@@ -36,6 +39,71 @@
     ]
   },
   "model": "opus",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/projects/taom/bin/taom-format-hook",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook claude-code",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook claude-code",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook claude-code",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook claude-code",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude-personal/statusline.sh"
@@ -56,13 +124,20 @@
     "review-all@ncoevoet-review-all": false,
     "csharp-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true
+    "i-have-adhd@i-have-adhd": true,
+    "ast-grep@ast-grep-marketplace": true
   },
   "extraKnownMarketplaces": {
     "i-have-adhd": {
       "source": {
         "source": "github",
         "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "ast-grep-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "ast-grep/agent-skill"
       }
     }
   },
@@ -89,22 +164,5 @@
   "theme": "auto",
   "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/shekhovismoil/projects/taom/bin/taom-format-hook",
-            "timeout": 60
-          }
-        ]
-      }
-    ]
-  },
-  "env": {
-    "DOTNET_ROOT": "/Users/shekhovismoil/.dotnet"
-  }
+  "voiceEnabled": true
 }

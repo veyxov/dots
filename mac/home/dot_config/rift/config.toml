@@ -51,8 +51,9 @@ show_empty = false
 show_binding_mode = true
 mode = "all"
 active_label = "index"
-display_style = "layout"
+display_style = "label"
 show_fullscreen_indicator = true
+current_display_only = false
 
 [settings.ui.stack_line]
 enabled = true
@@ -68,9 +69,10 @@ consume_dock_swipe = true
 invert_horizontal_swipe = false
 swipe_vertical_tolerance = 0.4
 skip_empty = true
-fingers = 3
+fingers = 4
 distance_pct = 0.08
 haptics_enabled = true
+haptic_pattern = "level_change"
 
 [virtual_workspaces]
 mode = "per_display"

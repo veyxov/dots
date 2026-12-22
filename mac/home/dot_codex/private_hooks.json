@@ -1,0 +1,46 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook codex"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook codex",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook codex",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/shekhovismoil/.local/share/heard/.venv/bin/python3 -m heard.hook codex",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
