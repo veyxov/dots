@@ -79,3 +79,7 @@ printf '\n==> Updating zsh plugins\n'
 antidote_zsh="$(brew --prefix antidote)/share/antidote/antidote.zsh"
 zsh -c 'source "$1" && antidote update --bundles' zsh "$antidote_zsh"
 printf '\nAll update steps completed.\n'
+if command -v chezmoi >/dev/null; then
+  printf '\n==> Dotfiles drift (column 1: edited live, column 2: apply would change)\n'
+  chezmoi status || true
+fi

@@ -71,5 +71,7 @@ before applying: live configuration can contain changes not yet in this repo.
 Use `./bin/update.sh --check` to refresh Homebrew metadata and preview available
 versions without installing anything. Run `./bin/update.sh` to upgrade Homebrew
 packages and Neovim plugins, then see actual installed version changes and release
-news. GitHub release excerpts are best effort; other packages show upstream links.
+news. GitHub release excerpts are best effort; other packages show upstream links. It ends with
+`chezmoi status`, so edits made directly to live files get noticed: a file marked
+in the first column changed live and needs folding back before `chezmoi apply`.
 The updater requires `brew`, `python3`, `sudo`, `nvim`, `uv`, and `zsh` on `PATH`; it also upgrades uv tools and antidote bundles.
