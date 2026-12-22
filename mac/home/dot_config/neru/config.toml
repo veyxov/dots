@@ -1,4 +1,5 @@
 [general]
+kb_layout_to_use = { darwin = "com.apple.keylayout.US" } # mode keys stay Latin while macOS is in Tajik
 passthrough_unbounded_keys = true
 should_exit_after_passthrough = true
 hide_overlay_in_screen_share = true
@@ -20,8 +21,11 @@ accent_alt = "#7E9CD8"
 on_accent_alt = "#1F1F28"
 text = "#DCD7BA"
 
+# Same keys in every pointer mode: Space click, Shift+Space right click, Tab snap to the
+# nearest element and click, y grab for a drag (Escape drops), Backspace undo.
 [hotkeys]
-"Primary+Ctrl+Option+Shift+Space" = "hints --action left_click"
+# An app with no accessibility labels gets hints from its pixels instead of nothing
+"Primary+Ctrl+Option+Shift+Space" = "exec /opt/homebrew/bin/neru hints --action left_click || /opt/homebrew/bin/neru hints --strategy segment --action left_click"
 "Primary+Ctrl+Option+Shift+G" = "grid --action left_click"
 "Primary+Ctrl+Option+Shift+C" = "recursive_grid --action left_click"
 "Primary+Ctrl+Option+Shift+S" = "scroll"
@@ -37,16 +41,43 @@ hotkeys = { "Primary+Shift+R" = "action feed cmd+up" } # Telegram's native reply
 hint_characters = "rsndlcaeiuok"            # left hand | right hand, for label_alternation; no T (tap-hold thumb), no H (nh -> nl)
 label_alternation = "halves"                # alternating hands can't hit kanata's chords or adaptive keys
 
+[hints.hotkeys]
+"Space" = ["action left_click", "idle"]
+"Shift+Space" = ["action right_click", "idle"]
+# Shift + a hint letter is label input for select_with
+"Shift+L" = "__disabled__"
+"Shift+R" = "__disabled__"
+"Shift+M" = "__disabled__"
+"Shift+I" = "__disabled__"
+"Shift+U" = "__disabled__"
+
+# Modifier held on the last letter of a label
+[hints.select_with]
+shift = "action right_click"
+cmd = "action left_click --modifier cmd"    # link in a new tab
+ctrl = "action left_click,left_click"       # double click
+
 [grid]
 # Home row first. No d g l h p v f y b: kanata's adaptive keys rewrite some pairs with them (dd -> dc, ah -> au).
 characters = "nesiarcuoxwmjk"
 sublayer_keys = "aeisncruo"
 
+[grid.hotkeys]
+"Space" = ["action left_click", "idle"]
+"Shift+Space" = ["action right_click", "idle"]
+"Tab" = ["action snap", "action left_click", "idle"]
+"y" = ["action left_click --toggle", "action reset"]
+"Shift+Backspace" = "action reset"
+
 [recursive_grid]
 keys = "aeisncruo"                          # 3x3; repeats and pairs here are never rewritten by kanata
 
 [recursive_grid.hotkeys]
+"Space" = ["action left_click", "idle"]
+"Shift+Space" = ["action right_click", "idle"]
 "Tab" = ["action snap", "action left_click", "idle"]
+"y" = ["action left_click --toggle", "action reset"]
+"Shift+Backspace" = "action reset"
 
 [macros]
 bisect_down_right = ["action bisect --direction=down_right"]
@@ -68,11 +99,14 @@ bisect_down_right = ["action bisect --direction=down_right"]
 "o" = "action bisect --direction=right"
 "l" = "action bisect --direction=right"
 "c" = "macro bisect_down_right"            # a macro, so the cell is labeled D and not C
-"y" = "__disabled__"
 "b" = "__disabled__"
 "j" = "__disabled__"
 "k" = "__disabled__"
-"Tab" = ["action snap", "action left_click", "idle"] # click the nearest element; Shift+L clicks the exact spot
+"Space" = ["action left_click", "idle"]
+"Shift+Space" = ["action right_click", "idle"]
+"Tab" = ["action snap", "action left_click", "idle"]
+"y" = ["action left_click --toggle", "action reset"]
+"Shift+Backspace" = "action reset"
 
 [bisect.ui]
 font_size = 28
@@ -94,11 +128,18 @@ label_background = true
 "e" = "action scroll_down"
 "i" = "action scroll_up"
 "h" = "action scroll_right"
-"k" = "action left_click"
-"y" = "action left_mouse_toggle"            # drag: press once to grab, again to drop
-"Shift+R" = "action right_click"
-"Shift+M" = "action middle_click"
-# Leave o and u unbound: kanata turns fast eh into eo and fast ah into au.
+# What kanata's adaptive keys send for a fast ah, eh and nh
+"u" = "action scroll_right"
+"o" = "action scroll_right"
+"l" = "action scroll_right"
+"j" = "__disabled__"
+"k" = "__disabled__"
+# Clicks stay in the mode; Enter clicks and leaves, to type into a field
+"Space" = "action left_click"
+"Shift+Space" = "action right_click"
+"Tab" = ["action snap", "action left_click"]
+"Enter" = ["action left_click", "idle"]
+"y" = "action left_mouse_toggle"
 # Left-hand home row = mouse move (right hand carries the NAV layer)
 "s" = "action move_mouse_relative --dx=0 --dy=-2"
 "n" = "action move_mouse_relative --dx=0 --dy=2"
@@ -108,7 +149,8 @@ label_background = true
 "f" = "action move_mouse_relative --dx=-2 --dy=-2"
 "v" = "action move_mouse_relative --dx=2 --dy=-2"
 "x" = "action move_mouse_relative --dx=-2 --dy=2"
-"c" = "action move_mouse_relative --dx=2 --dy=2"
+"b" = "action move_mouse_relative --dx=2 --dy=2"
+"c" = "action move_mouse_relative --dx=2 --dy=0" # kanata sends dc for a fast dd
 
 [mode_indicator.scroll]
 text = "scroll"
@@ -133,3 +175,4 @@ disable_file_logging = false
 
 [monitor_select]
 enabled = true
+characters = "neisra"                       # letters; digits need the NUM layer
