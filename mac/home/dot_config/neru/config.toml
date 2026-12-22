@@ -33,17 +33,50 @@ text = "#DCD7BA"
 bundle_id = "com.tdesktop.Telegram"
 hotkeys = { "Primary+Shift+R" = "action feed cmd+up" } # Telegram's native reply-to-last-message shortcut
 
-
 [hints]
-hint_characters = "rsndlcaeihuo"            # left hand | right hand, for label_alternation; no T (tap-hold thumb)
+hint_characters = "rsndlcaeiuok"            # left hand | right hand, for label_alternation; no T (tap-hold thumb), no H (nh -> nl)
 label_alternation = "halves"                # alternating hands can't hit kanata's chords or adaptive keys
 
 [grid]
-characters = "nesidarhtm/f?gyloxkcu"        # veyxov layout, home row first then outward reach
-sublayer_keys = "nesidarhtm/f?gyloxkcu"
+# Home row first. No d g l h p v f y b: kanata's adaptive keys rewrite some pairs with them (dd -> dc, ah -> au).
+characters = "nesiarcuoxwmjk"
+sublayer_keys = "aeisncruo"
 
 [recursive_grid]
-keys = "aeisndrth"                          # 3x3 = veyxov home row
+keys = "aeisncruo"                          # 3x3; repeats and pairs here are never rewritten by kanata
+
+[recursive_grid.hotkeys]
+"Tab" = ["action snap", "action left_click", "idle"]
+
+[macros]
+bisect_down_right = ["action bisect --direction=down_right"]
+
+# Right hand = halves on the NAV arrow keys (a e i h), left home row = quadrants:
+#   s n   middle and index: top
+#   r d   pinky and far index: bottom
+[bisect.hotkeys]
+"a" = "action bisect --direction=left"
+"e" = "action bisect --direction=down"
+"i" = "action bisect --direction=up"
+"h" = "action bisect --direction=right"
+"s" = "action bisect --direction=up_left"
+"n" = "action bisect --direction=up_right"
+"r" = "action bisect --direction=down_left"
+"d" = "action bisect --direction=down_right"
+# What kanata's adaptive keys send for a fast ah, eh, nh and dd
+"u" = "action bisect --direction=right"
+"o" = "action bisect --direction=right"
+"l" = "action bisect --direction=right"
+"c" = "macro bisect_down_right"            # a macro, so the cell is labeled D and not C
+"y" = "__disabled__"
+"b" = "__disabled__"
+"j" = "__disabled__"
+"k" = "__disabled__"
+"Tab" = ["action snap", "action left_click", "idle"] # click the nearest element; Shift+L clicks the exact spot
+
+[bisect.ui]
+font_size = 28
+label_background = true
 
 [scroll.hotkeys]
 "Escape" = "idle"
