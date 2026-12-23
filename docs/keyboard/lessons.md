@@ -12,7 +12,7 @@ Sources: Jonas Hietala's full T-34 series and firmware, about 35 other first-per
 | Letter combos (Hietala, Ben Vallack) | Small board, rare letters close | Common pairs misfire above about 35 ms | Only rare letters and commands, 14 to 35 ms |
 | Word combos, tap dance, leader keys | Fun | Mostly removed by their authors | Not used |
 | Repeat key | Doubles without same-finger taps | Plain repeat loses modifiers | Kept, with modifier cases |
-| Adaptive or "magic" keys | Remove awkward pairs | Break real words that contain the pair | Only rules that help more than they break, and none after letters where the typed pair is likelier (`yeah`, `rahmat`) |
+| Adaptive or "magic" keys | Remove awkward pairs | Break real words that contain the pair | Only rules that help more than they break |
 | Letter on a layer thumb (T/NAV) | Frees a finger | A slow press opens the layer and loses the letter | Kept, guarded by `require-prior-idle` |
 | Backspace on a thumb | Relief for the pinky | Several people moved it back | Pinky stays. Word delete is a chord, repeats on REP, and is on NAV |
 | Enter as an easy combo | Fast | Sends half-written messages | Enter never sits on a key that follows T in a word |
@@ -39,7 +39,7 @@ Sources: Jonas Hietala's full T-34 series and firmware, about 35 other first-per
 | Enter, Shift+Enter, Esc, word delete, copy, paste, Z | 30 ms chord window | Better than 20 to 25 ms if two fingers land 8 ms or more apart. 35 ms is better still from about 12 ms, so measure before going wider |
 | Language | 35 ms | The chord skips a finger, so rolls rarely hit it |
 | Tab chord | 14 ms | "nd" is common, and Tab has its own thumb key |
-| Letter swaps | 300 ms, 200 ms for PM and the H rules | Real words contain AH, EH, UH, NH and PM |
+| Letter swaps | 300 ms, 200 ms for PM, none for AH, EH, UH and NH | The H swaps saved about 10 awkward pairs a day, worth well under a second, and broke up to 4 words a day in Latin Tajik |
 
 Expected slips per day in simulation (typing mistakes, missed chords and missed holds, weighted by KeyStats counts):
 
@@ -66,5 +66,4 @@ Count drops per hour with `rg -I 'client closed' /var/log/karabiner/virtual_hid_
 
 - Kanata 1.13 needs the v8 virtual keyboard driver, and the installed one is 6.2. Upgrade both together. Kanata is pinned in Homebrew until then.
 - The Imperial44 needs flashing to get these changes.
-- The H swaps save about 10 awkward pairs a day, worth well under a second. In Latin Tajik they still break words such as `onho` and `mehmon`, up to 4 a day.
 - Mouse clicks. Direct keys for the few controls clicked all day would help more than better hints.

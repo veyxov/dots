@@ -77,11 +77,7 @@ CASES = [
     ("lang chord", "C-Space", ch("w r")),
     ("num one-shot 3", "Kb3", tap("1") + tap("o")),
     ("num expires in 4s", "A", tap("1") + "t:4000 " + tap("o")),
-    ("ah->au fm->fl pm->pl gx->gs", "A U F L P L G S", "".join(tap(k, 50, 60) for k in "o ] 3 4 5 4 a caps".split())),
-    ("yeah, rahmat, behind keep the h", "Y E A H R A H M A T B E H I N D",
-     "".join(tap(k, 50, 60) for k in "' p o ] q o ] 4 o c f p ] [ e r".split())),
-    ("because, author, only still rewrite", "B E C A U S E Space A U T H O R Space O N L Y",
-     "".join(tap(k, 50, 60) for k in "f p d o ] w p v o ] c ] ; q v ; e ] '".split())),
+    ("ah stays, fm->fl pm->pl gx->gs", "A H F L P L G S", "".join(tap(k, 50, 60) for k in "o ] 3 4 5 4 a caps".split())),
     ("Shift, type T slow after pause", "T", "t:600 d:c t:120 u:c t:200"),
     ("T double", "T T", tap("c") * 2),
     ("held T + O no Enter", "M-Space", hold("c", tap(";"))),
@@ -115,7 +111,6 @@ LIMITS = [
     # the first letter is held back by its chord, or the output is a few ms late, so the real limit differs from the setting
     ("fm->fl", 295, "F L", "F M", lambda g: tap("3", 40, g - 40) + tap("4")),
     ("pm->pl", 195, "P L", "P M", lambda g: tap("5", 40, g - 40) + tap("4")),
-    ("cah->cau", 235, "C A U", "C A H", lambda g: tap("d", 40, 160) + tap("o", 40, g - 40) + tap("]")),
     ("T tap", 188, "T", "", lambda g: tap("c", g)),
     ("Space tap", 208, "Space", "", lambda g: tap("v", g)),
     ("T guard", 113, "A T E", "A Down", lambda g: tap("o", 40, g - 40) + hold("c", tap("p", 40, 20), 260)),
@@ -132,7 +127,7 @@ for thumb, name, early in (("c", "T", "l:U ':Y ;:O k:Minus f:B"), ("v", "Space",
 
 # Letter swaps by context; "<" is Backspace.
 KEYS = dict(zip("jfmpvrsndwgBlcbaeihuoykt <", "2 3 4 5 6 q w e r t a - s d f o p [ ] l ; ' \\ c v tab".split()))
-for typed, want in [w.split(">") for w in "npm>npm wpm>wpm vm>vm muhammad>muhammad shuhrat>shuhrat duh>dua ruh>ruh peh>peo beh>beh teh>teh inh>inh onh>onl yes<ah>yes<ah x<pm>x<pl x<uh>x<uh x<eh>x<eh x<nh>x<nh cah>cau bah>bah tah>tah gx>gs yk>yi mv>mb".split()]:
+for typed, want in [w.split(">") for w in "npm>npm wpm>wpm vm>vm yeah>yeah onho>onho mehmon>mehmon suhbat>suhbat inhale>inhale because>because x<pm>x<pl gx>gs yk>yi mv>mb".split()]:
     keys = {**KEYS, "x": "caps"}
     script, last = "", ""
     for c in typed:

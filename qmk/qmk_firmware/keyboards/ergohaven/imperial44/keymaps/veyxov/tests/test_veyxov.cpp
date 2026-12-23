@@ -58,19 +58,12 @@ class Veyxov : public TestFixture {
     EXPECT_REPORT(driver, (k2));     \
     EXPECT_EMPTY_REPORT(driver)
 
-TEST_F(Veyxov, adaptive_ah_gives_au) {
+TEST_F(Veyxov, h_is_never_rewritten) {
     TestDriver driver;
     InSequence seq;
-    EXPECT_TAPS(driver, KC_A, KC_U);
-    tap_keys(a, h);
-    VERIFY_AND_CLEAR(driver);
-}
-
-TEST_F(Veyxov, adaptive_nh_gives_nl) {
-    TestDriver driver;
-    InSequence seq;
-    EXPECT_TAPS(driver, KC_N, KC_L);
-    tap_keys(n, h);
+    EXPECT_TAPS(driver, KC_A, KC_H);
+    EXPECT_TAPS(driver, KC_N, KC_H);
+    tap_keys(a, h, n, h);
     VERIFY_AND_CLEAR(driver);
 }
 
@@ -126,33 +119,13 @@ TEST_F(Veyxov, adaptive_p_types_at_once) {
     VERIFY_AND_CLEAR(driver);
 }
 
-TEST_F(Veyxov, adaptive_keeps_h_after_likely_letters) {
-    TestDriver driver;
-    InSequence seq;
-    EXPECT_REPORT(driver, (KC_E)); // yeah
-    EXPECT_EMPTY_REPORT(driver);
-    EXPECT_TAPS(driver, KC_A, KC_H);
-    tap_keys(e, a, h);
-    VERIFY_AND_CLEAR(driver);
-    EXPECT_REPORT(driver, (KC_C)); // because
-    EXPECT_EMPTY_REPORT(driver);
-    EXPECT_TAPS(driver, KC_A, KC_U);
-    tap_keys(c, a, h);
-    VERIFY_AND_CLEAR(driver);
-}
-
-TEST_F(Veyxov, adaptive_keeps_npm_and_pairs_after_backspace) {
+TEST_F(Veyxov, adaptive_keeps_npm) {
     TestDriver driver;
     InSequence seq;
     EXPECT_REPORT(driver, (KC_N));
     EXPECT_EMPTY_REPORT(driver);
     EXPECT_TAPS(driver, KC_P, KC_M);
     tap_keys(n, p, m);
-    VERIFY_AND_CLEAR(driver);
-    EXPECT_REPORT(driver, (KC_BSPC));
-    EXPECT_EMPTY_REPORT(driver);
-    EXPECT_TAPS(driver, KC_A, KC_H);
-    tap_keys(bspc, a, h);
     VERIFY_AND_CLEAR(driver);
     EXPECT_REPORT(driver, (KC_C));
     EXPECT_EMPTY_REPORT(driver);
@@ -169,10 +142,10 @@ TEST_F(Veyxov, adaptive_keeps_npm_and_pairs_after_backspace) {
 TEST_F(Veyxov, adaptive_does_not_fire_after_term) {
     TestDriver driver;
     InSequence seq;
-    EXPECT_TAPS(driver, KC_A, KC_H);
-    tap_key(a);
+    EXPECT_TAPS(driver, KC_F, KC_M);
+    tap_key(f);
     idle_for(ADAPTIVE_TERM);
-    tap_key(h);
+    tap_key(m);
     VERIFY_AND_CLEAR(driver);
 }
 
@@ -180,8 +153,8 @@ TEST_F(Veyxov, adaptive_is_off_in_cyrillic) {
     cyrillic();
     TestDriver driver;
     InSequence seq;
-    EXPECT_TAPS(driver, KC_A, KC_H);
-    tap_keys(a, h);
+    EXPECT_TAPS(driver, KC_F, KC_M);
+    tap_keys(f, m);
     VERIFY_AND_CLEAR(driver);
 }
 
