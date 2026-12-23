@@ -8,7 +8,7 @@ static uint32_t prior_keydown = 0;
 // instead of `key`. If `first` is set, the already typed `prior` is
 // backspaced and replaced by `first` (as on the laptop and in Hands Down).
 // No rewrite after a letter in `not_after`, where the typed pair is the likely
-// one: muhammad, yeah, rahmat, behind.
+// one: muhammad, yeah, rahmat, behind. H also gets the shorter ADAPTIVE_TERM_H.
 #define L(kc) (1UL << ((kc) - KC_A))
 typedef struct {
     uint16_t prior, key, first, second;
@@ -22,12 +22,15 @@ static const adaptive_pair_t adaptive_pairs[] = {
     {KC_P, KC_V, KC_L, KC_V},           // PV -> LV
     {KC_P, KC_M, KC_NO, KC_L},          // PM -> PL
     {KC_G, KC_X, KC_NO, KC_S},          // GX -> GS
-    {KC_U, KC_H, KC_NO, KC_A, L(KC_M) | L(KC_R) | L(KC_K) | L(KC_J)}, // UH -> UA
+    {KC_U, KC_H, KC_NO, KC_A,           // UH -> UA
+     L(KC_B) | L(KC_H) | L(KC_J) | L(KC_K) | L(KC_M) | L(KC_R) | L(KC_Z)},
     {KC_A, KC_H, KC_NO, KC_U,           // AH -> AU
-     L(KC_E) | L(KC_H) | L(KC_M) | L(KC_S) | L(KC_B) | L(KC_R) | L(KC_J) | L(KC_D) | L(KC_N) | L(KC_Y) | L(KC_Z)},
-    {KC_E, KC_H, KC_NO, KC_O, L(KC_B) | L(KC_T) | L(KC_W) | L(KC_L)}, // EH -> EO
+     L(KC_B) | L(KC_D) | L(KC_E) | L(KC_G) | L(KC_H) | L(KC_J) | L(KC_K) | L(KC_M) |
+         L(KC_N) | L(KC_P) | L(KC_Q) | L(KC_R) | L(KC_S) | L(KC_T) | L(KC_U) | L(KC_Y) | L(KC_Z)},
+    {KC_E, KC_H, KC_NO, KC_O,           // EH -> EO
+     L(KC_B) | L(KC_F) | L(KC_H) | L(KC_J) | L(KC_L) | L(KC_S) | L(KC_T) | L(KC_W) | L(KC_Z)},
     {KC_Y, KC_K, KC_NO, KC_I},          // YK -> YI
-    {KC_N, KC_H, KC_NO, KC_L, L(KC_A)}, // NH -> NL
+    {KC_N, KC_H, KC_NO, KC_L, L(KC_A) | L(KC_I)}, // NH -> NL
 };
 #undef L
 
@@ -43,7 +46,7 @@ bool process_adaptive_user(uint16_t keycode, const keyrecord_t *record) {
     const adaptive_pair_t *match = NULL;
     const uint32_t before = before_prior >= KC_A && before_prior <= KC_Z ? 1UL << (before_prior - KC_A) : 0;
     // No pairs across Ctrl/Alt/Cmd shortcuts; Shift is allowed.
-    if (!(mods & MOD_MASK_CAG) && timer_elapsed32(prior_keydown) < ADAPTIVE_TERM) {
+    if (!(mods & MOD_MASK_CAG) && timer_elapsed32(prior_keydown) < (keycode == KC_H ? ADAPTIVE_TERM_H : ADAPTIVE_TERM)) {
         for (uint8_t i = 0; i < ARRAY_SIZE(adaptive_pairs); i++) {
             if (adaptive_pairs[i].prior == prior_keycode && adaptive_pairs[i].key == keycode && !(adaptive_pairs[i].not_after & before)) {
                 match = &adaptive_pairs[i];

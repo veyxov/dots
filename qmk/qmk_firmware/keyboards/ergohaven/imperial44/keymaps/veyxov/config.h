@@ -1,9 +1,10 @@
 #pragma once
 
-#define COMBO_TERM 20
+#define COMBO_TERM 30
 #define COMBO_TERM_PER_COMBO // get_combo_term in keymap.c
 
-#define ADAPTIVE_TERM 200
+#define ADAPTIVE_TERM 300
+#define ADAPTIVE_TERM_H 200 // real words contain AH, EH, UH and NH
 
 #define ONESHOT_TAP_TOGGLE 2
 #define ONESHOT_TIMEOUT 3000 // a forgotten Shift must not hit a later click

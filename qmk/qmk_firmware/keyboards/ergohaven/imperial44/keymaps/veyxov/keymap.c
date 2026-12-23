@@ -71,7 +71,7 @@ const key_override_t *key_overrides[] = {
 // The RGB layer list and OLED layer names in display.c assume this order.
 _Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4 && _WIN == 5, "Update display.c");
 
-// Rare chords get 35 ms (fewer accidental fires); everything else keeps COMBO_TERM.
+// Same windows as the laptop: longer where rolls rarely hit the pair, shorter where they often do.
 // Names come from combos.def. Kanata equivalents: (2 3) (3 4) (a s d) (o p [).
 uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
     switch (combo_index) {
@@ -79,7 +79,13 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
         case fm_qu:
         case glc_all:
         case aei_scol:
+        case sd_lang:
             return 35;
+        case caps_combo:
+        case numword:
+            return 20;
+        case nd_tab:
+            return 14;
     }
     return COMBO_TERM;
 }

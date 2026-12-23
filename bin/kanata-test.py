@@ -82,6 +82,8 @@ CASES = [
      "".join(tap(k, 50, 60) for k in "' p o ] q o ] 4 o c f p ] [ e r".split())),
     ("because, author, only still rewrite", "B E C A U S E Space A U T H O R Space O N L Y",
      "".join(tap(k, 50, 60) for k in "f p d o ] w p v o ] c ] ; q v ; e ] '".split())),
+    ("Enter, word delete and language with fingers 28 ms apart", "Enter A-BSpace C-Space", ch("p [", 28) + ch("o p", 28) + ch("w r", 28)),
+    ("slow Space rolled into K stays text", "Space K", "t:600 d:v t:170 d:\\ t:60 u:v t:60 u:\\ t:200"),
     ("Shift, type T slow after pause", "T", "t:600 d:c t:120 u:c t:200"),
     ("T double", "T T", tap("c") * 2),
     ("held T + O no Enter", "M-Space", hold("c", tap(";"))),

@@ -86,7 +86,7 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 - **`WIN_TAB`** — tap `Alt+Tab`, hold WIN (permissive hold).
 - **OLED and RGB status** — see `README.md`.
 - **`NUMWORD`** — combo `SPC/S`+`Sh` (mirror thumbs), smart NUM layer: stays active over `0-9 . - + BSPC REP`, self-deactivates on any other key (T-34 style). `OSL/N` still works for one-shot/held access.
-- **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 200ms)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
+- **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 300ms, 200ms for the `H` pairs)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
   - `F`+`M`→`FL`, `V`+`M`→`VL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `G`+`X`→`GS`, `U`+`H`→`UA`, `A`+`H`→`AU`, `E`+`H`→`EO`, `Y`+`K`→`YI`, `N`+`H`→`NL`.
   - `P`+`V` types `p`, then Backspace, `l`, `v` (as on the laptop); every other pair only replaces the second key.
   - The `H` pairs do not fire after letters where the typed pair is the likely one, so `yeah`, `rahmat`, `muhammad` and `behind` come out right.
@@ -113,14 +113,14 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 | `/`+`?` | Shift+Enter | BASE, CYR |
 | `)`+`(` (shifted 0/9) | Enter | SYM |
 
-`COMBO_TERM` 20 ms; `J`+`F`, `F`+`M`, `G`+`L`+`C` and `A`+`E`+`I` get 35 ms (`get_combo_term`, `keymap.c`). On CYR, `M`+`P` types ы, `J`+`F` э and `F`+`M` ь.
+`COMBO_TERM` 30 ms; `J`+`F`, `F`+`M`, `S`+`D`, `G`+`L`+`C` and `A`+`E`+`I` get 35 ms, the two thumb chords 20 ms and `N`+`D` 14 ms (`get_combo_term`, `keymap.c`). On CYR, `M`+`P` types ы, `J`+`F` э and `F`+`M` ь.
 
 ## Timing
 
 | Constant | Value |
 |---|---|
-| `COMBO_TERM` | 20 ms (35 ms for four rare chords, see Combos) |
-| `ADAPTIVE_TERM` | 200 ms |
+| `COMBO_TERM` | 30 ms (14 to 35 ms for some chords, see Combos) |
+| `ADAPTIVE_TERM` | 300 ms (200 ms for the `H` pairs) |
 | `TAPPING_TERM` | 200 ms (QMK default) |
 | `FLOW_TAP_TERM` | 100 ms (`T` and Space) |
 | `ONESHOT_TIMEOUT` | 3 s |

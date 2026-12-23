@@ -51,14 +51,14 @@
 (defvirtualkeys cyr XX)
 
 ;; One adaptive-key case: fire $out when the previous emitted key was $prior
-;; within 200ms (ADAPTIVE_TERM) and no mods are held (QMK guard).
+;; within 300ms (ADAPTIVE_TERM) and no mods are held (QMK guard).
 (deftemplate adapt (prior out)
-  ((and (key-timing 1 less-than 200) (key-history $prior 1)
+  ((and (key-timing 1 less-than 300) (key-history $prior 1)
         (not lctl) (not rctl) (not lalt) (not ralt) (not lmet)
         (not (input virtual cyr))))
   $out break)
 
-;; The same, unless the letter before the pair makes the typed pair the likely one.
+;; The same within 200ms, unless the letter before makes the typed pair the likely one.
 (deftemplate adapt-not (prior out before)
   ((and (key-timing 1 less-than 200) (key-history $prior 1) (not $before)
         (not lctl) (not rctl) (not lalt) (not ralt) (not lmet)
@@ -116,8 +116,8 @@
   ;; limits are ~20ms lower, because keys used in chords are held back first.
   ;; The listed keys do nothing useful on that layer (f and k are the exception: B or -
   ;; rolled after a slow T must not press Enter), so pressing one early means a letter.
-  ltnav  (tap-hold-tap-keys 0 175 t (layer-while-held nav) (v , . l ' ; k f) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
-  symspc (tap-hold-tap-keys 0 200 spc (layer-while-held sym) (6 f ' c) (require-prior-idle 120)) ;; LT(_SYM, KC_SPC)
+  ltnav  (tap-hold-tap-keys 0 190 t (layer-while-held nav) (v , . l ' ; k f) (require-prior-idle 135))   ;; LT(_NAV, KC_T)
+  symspc (tap-hold-tap-keys 0 210 spc (layer-while-held sym) (1 6 f ' c \ k ret) (require-prior-idle 150)) ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
   ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   ;; Cmd tap opens the launcher (Vorssaint command bar = Opt+Space); hold stays Cmd
@@ -146,7 +146,7 @@
   ;; Tab thumb held = WIN too, so workspaces work while the right hand is on the mouse.
   ;; Plain Tab with Cmd or Shift, so Cmd+Tab and Shift+Tab never wait.
   tabw    (switch ((or lmet lsft)) tab break
-                  () (tap-hold-press 0 175 tab (layer-while-held win) (require-prior-idle 120)) break)
+                  () (tap-hold-press 0 175 tab (layer-while-held win) (require-prior-idle 90)) break)
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
@@ -199,36 +199,37 @@
   ax  (switch (t! adapt g s) () x break)                      ;; GX -> GS
   ;; UH -> UA, AH -> AU, EH -> EO, NH -> NL, but muhammad, yeah, rahmat, behind stay
   ah  (switch
-        (t! adapt-not u a (or (key-history m 2) (key-history r 2) (key-history k 2) (key-history j 2)))
-        (t! adapt-not a u (or (key-history e 2) (key-history h 2) (key-history m 2) (key-history s 2) (key-history b 2) (key-history r 2) (key-history j 2) (key-history d 2) (key-history n 2) (key-history y 2) (key-history z 2)))
-        (t! adapt-not e o (or (key-history b 2) (key-history t 2) (key-history w 2) (key-history l 2)))
-        (t! adapt-not n (macro l) (or (key-history a 2)))
+        (t! adapt-not u a (or (key-history b 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history r 2) (key-history z 2)))
+        (t! adapt-not a u (or (key-history b 2) (key-history d 2) (key-history e 2) (key-history g 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history n 2) (key-history p 2) (key-history q 2) (key-history r 2) (key-history s 2) (key-history t 2) (key-history u 2) (key-history y 2) (key-history z 2)))
+        (t! adapt-not e o (or (key-history b 2) (key-history f 2) (key-history h 2) (key-history j 2) (key-history l 2) (key-history s 2) (key-history t 2) (key-history w 2) (key-history z 2)))
+        (t! adapt-not n (macro l) (or (key-history a 2) (key-history i 2)))
         () h break)
   ak  (switch (t! adapt y (macro i)) () k break)              ;; YK -> YI
   ;; NL/YI are sent as taps: a held output l (or i) would swallow the next real l
   ;; typed while h (or k) is still down ("inhale" lost its l at fast typing).
 )
 
-;; combos (combos.def), 20ms COMBO_TERM; 35ms for the rarely used q, qu/ь
-;; and the two three-key chords (missed at 20). Keys are physical
+;; combos (combos.def), 30ms COMBO_TERM: ordinary rolls start to misfire above that.
+;; 35ms for q, qu/ь, language and the three-key chords, which rolls rarely hit;
+;; 14ms for Tab, because "nd" is common. Keys are physical
 ;; inputs; each chord is disabled on layers where QMK remaps its keys away from the
 ;; combo's keycodes. (p [) covers both ei_enter and fnc "()"->enter.
 (defchordsv2
-  (4 5)   z              20 first-release (nav sym standard win)
+  (4 5)   z              30 first-release (nav sym standard win)
   (2 3)   q              35 first-release (nav sym standard win)
   (3 4)   (switch ((input virtual cyr)) ] break () (macro q u) break) 35 first-release (nav sym standard win)
-  (p [)   ret            25 first-release (nav num standard win)                           ;; ei -> enter, () -> enter
-  (w e)   esc            25 first-release (nav sym num standard win)                       ;; sn -> esc
-  (w r)   (macro C-(20 spc 20)) 20 first-release (nav sym num standard win)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
+  (p [)   ret            30 first-release (nav num standard win)                           ;; ei -> enter, () -> enter
+  (w e)   esc            30 first-release (nav sym num standard win)                       ;; sn -> esc
+  (w r)   (macro C-(20 spc 20)) 35 first-release (nav sym num standard win)                ;; sd -> lang switch: Ctrl, Space 20ms later, Ctrl released 20ms after Space
   (e r)   tab            14 first-release (nav sym num standard win)                       ;; nd -> tab
-  (o p)   A-bspc         20 first-release (nav sym num standard win)                       ;; ae -> word-bspc
-  (a s)   M-c            20 first-release (nav sym standard win)               ;; gl -> direct copy
-  (s d)   M-v            20 first-release (nav sym num standard win)                       ;; lc -> paste (num: c is 8)
+  (o p)   A-bspc         30 first-release (nav sym num standard win)                       ;; ae -> word-bspc
+  (a s)   M-c            30 first-release (nav sym standard win)               ;; gl -> direct copy
+  (s d)   M-v            30 first-release (nav sym num standard win)                       ;; lc -> paste (num: c is 8)
   (a s d) M-a            35 first-release (nav sym num standard win)                       ;; glc -> select all (num: c is 8)
   (o p [) ;              35 first-release (nav sym num standard win)                       ;; aei -> ;
   (, c)   @cw            20 first-release (nav sym num standard win)              ;; caps word, sym/spc + nav/t
   (v spc) @numtog        20 first-release (nav sym standard win)                                ;; sym/spc + shift -> num toggle
-  (0 -)   (multi lsft ret) 25 first-release (nav sym num standard win)                       ;; / ? -> Shift+Enter, one row above Enter
+  (0 -)   (multi lsft ret) 30 first-release (nav sym num standard win)                       ;; / ? -> Shift+Enter, one row above Enter
 )
 
 (deflayer base
