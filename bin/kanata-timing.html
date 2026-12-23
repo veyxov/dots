@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kanata timing test</title>
+<!-- Measures real chord, tap and hold timing on the laptop keyboard. Nothing leaves the page; the result holds numbers only, no text. -->
+<style>
+  :root { color-scheme: light dark }
+  body { font: 20px/1.5 system-ui; max-width: 760px; margin: 12vh auto; padding: 0 24px }
+  #ask { font-size: 32px; min-height: 100px } #typed { font-family: ui-monospace, monospace; min-height: 64px; opacity: .7 }
+  progress { width: 100% } textarea { width: 100%; height: 160px; font: 13px ui-monospace, monospace } [hidden] { display: none }
+</style>
+<div id="ask" aria-live="polite"></div>
+<div id="typed"></div>
+<progress id="bar" value="0" aria-label="Progress"></progress>
+<div id="done" hidden>
+  <pre id="sum"></pre>
+  <button id="copy">Copy result</button>
+  <textarea id="json" readonly aria-label="Result"></textarea>
+</div>
+<script>
+const $ = id => document.getElementById(id)
+// physical key -> letter on the base layer
+const EN = { Digit2: 'j', Digit3: 'f', Digit4: 'm', Digit5: 'p', Digit6: 'v', KeyQ: 'r', KeyW: 's', KeyE: 'n', KeyR: 'd', KeyT: 'w', CapsLock: 'x', KeyA: 'g', KeyS: 'l', KeyD: 'c', KeyF: 'b', KeyO: 'a', KeyP: 'e', BracketLeft: 'i', BracketRight: 'h', KeyL: 'u', Semicolon: 'o', Quote: 'y', Backslash: 'k', KeyC: 't', KeyV: ' ', Comma: ' ', Digit9: '.', KeyI: ',', Digit0: '/', Equal: "'" }
+const CY = Object.fromEntries([...'абвгдеийклмнопрстуфхчшҳқз'].map((c, i) => ['a b v g d e i y k l m n o p r s t u f x c w h j \''.split(' ')[i], c]).concat([['/', 'я']]))
+const REP = { и: 'ӣ', у: 'ӯ', г: 'ғ', з: 'ж', е: 'ё', ш: 'щ', т: 'ц', ч: 'ҷ', я: 'ю' }
+const CHORDS = { Enter: ['KeyP', 'BracketLeft', 'E + I'], 'word delete': ['KeyO', 'KeyP', 'A + E'], Esc: ['KeyW', 'KeyE', 'S + N'], language: ['KeyW', 'KeyR', 'S + D'], paste: ['KeyS', 'KeyD', 'L + C'], copy: ['KeyA', 'KeyS', 'G + L'], 'Shift+Enter': ['Digit0', 'Minus', '/ + ?'] }
+const HOLDS = { down: ['KeyC', 'KeyP', 'Hold T (left thumb) and press Down'], paren: ['KeyV', 'KeyP', 'Hold Space (left thumb) and press )'] }
+const TEXT = [
+  ['en', 'the team wants to test the new thing today and that is the best time to talk about it'],
+  ['tj', 'ман имрӯз ба бозор рафтам ва нон харидам'],
+  ['en', 'it took a little time but what should we do with the rest of the list'],
+  ['tj', 'ту кай ба хона меоӣ, мо туро интизорем'],
+  ['tj', 'таътил дар тобистон сар мешавад ва дар ин ҷо ҳаво хеле хуб аст'],
+]
+const steps = [{ kind: 'start', ask: 'Hold Left Shift and press Right Shift to switch to the standard layer. Then tap T with your left thumb.' }]
+const names = Object.keys(CHORDS)
+for (let r = 0; r < 12; r++) for (let i = 0; i < names.length; i++) {
+  const name = names[(i * 3 + r) % names.length]
+  steps.push({ kind: 'chord', name, ask: `Chord: ${name} (${CHORDS[name][2]})` })
+}
+for (const [lang, text] of TEXT) steps.push({ kind: 'text', lang, text, ask: `Type at your normal speed, ignore mistakes: ${text}` })
+for (let r = 0; r < 12; r++) for (const name in HOLDS) steps.push({ kind: 'hold', name, ask: HOLDS[name][2] })
+
+const out = { chords: {}, holds: {}, keys: [] } // keys: [lang, thumb key or "letter", ms since previous press, ms held, ms until next press]
+let at = 0, down = {}, typed = '', prevDown = 0, last = null
+const push = (o, k, v) => (o[k] ??= []).push(Math.round(v * 10) / 10)
+function show() {
+  $('bar').max = steps.length; $('bar').value = at
+  down = {}; typed = ''; prevDown = 0; last = null; $('typed').textContent = ''
+  if (at < steps.length) $('ask').textContent = steps[at].ask; else finish()
+}
+const next = () => { at++; setTimeout(show, 250); busy = true; setTimeout(() => busy = false, 260) }
+let busy = false
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || at >= steps.length) return
+  e.preventDefault()
+  if (e.repeat || busy) return
+  const s = steps[at], t = e.timeStamp
+  if (s.kind === 'start') {
+    if (e.code === 'KeyC') next()
+    else if (e.code === 'KeyT') $('typed').textContent = 'Still on the base layer. Hold Left Shift and press Right Shift first.'
+    return
+  }
+  down[e.code] = t
+  if (s.kind === 'chord' || s.kind === 'hold') {
+    const [a, b] = (s.kind === 'chord' ? CHORDS : HOLDS)[s.name]
+    if (down[a] && down[b]) {
+      const d = down[b] - down[a]
+      if (s.kind === 'chord' ? Math.abs(d) < 150 : d > 0) { push(s.kind === 'chord' ? out.chords : out.holds, s.name, d); next() }
+    }
+    return
+  }
+  if (last) last[4] = Math.round(t - prevDown)
+  last = [s.lang, { KeyC: 't', KeyV: 'space', Comma: 'space' }[e.code] ?? 'letter', prevDown ? Math.round(t - prevDown) : null, null, null]
+  down[e.code] = { t, row: last }; out.keys.push(last); prevDown = t
+  let c = EN[e.code] ?? ''
+  if (s.lang === 'tj') c = CY[c] ?? c
+  if (e.code === 'KeyX' && typed) { const p = typed.at(-1); if (s.lang === 'tj' && REP[p]) { typed = typed.slice(0, -1); c = REP[p] } else c = p }
+  typed = e.code === 'Tab' ? typed.slice(0, -1) : typed + c
+  $('typed').textContent = typed
+  if (typed.length >= s.text.length) next()
+})
+addEventListener('keyup', e => {
+  const d = down[e.code]
+  if (d?.row) d.row[3] = Math.round(e.timeStamp - d.t)
+  delete down[e.code]
+})
+const q = (a, p) => [...a].sort((x, y) => x - y)[Math.floor(p * (a.length - 1))]
+function finish() {
+  $('ask').textContent = 'Done. Hold Left Shift and press Right Shift to go back to your layout.'
+  const lines = Object.entries(out.chords).map(([k, v]) => { const a = v.map(Math.abs); return `${k.padEnd(12)} gap: half within ${q(a, .5)} ms, 90% within ${q(a, .9)} ms` })
+  for (const k of ['t', 'space']) { const h = out.keys.filter(r => r[1] === k && r[3]).map(r => r[3]); if (h.length) lines.push(`${k.padEnd(12)} tap: half under ${q(h, .5)} ms, 95% under ${q(h, .95)} ms`) }
+  for (const [k, v] of Object.entries(out.holds)) lines.push(`${k.padEnd(12)} hold before the key: half under ${q(v, .5)} ms, 90% over ${q(v, .1)} ms`)
+  $('sum').textContent = lines.join('\n'); $('json').value = JSON.stringify(out); $('done').hidden = false
+}
+$('copy').onclick = () => { $('json').select(); document.execCommand('copy') }
+show()
+</script>

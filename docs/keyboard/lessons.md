@@ -48,7 +48,7 @@ Expected slips per day in simulation (typing mistakes, missed chords and missed 
 | 80 wpm | 107 | 34 |
 | 60 wpm | 159 | 66 |
 
-The text and random timing in this table were not used for tuning. Most of the gain comes from the chord windows and assumes two fingers land about 12 ms apart. At 8 ms the chords already worked and only the typing part improves. Nobody has logged this user's real hold and chord times.
+The text and random timing in this table were not used for tuning. Most of the gain comes from the chord windows and assumes two fingers land about 12 ms apart. At 8 ms the chords already worked and only the typing part improves. This user's real times are not measured yet: open `bin/kanata-timing.html` in a browser (3 minutes) and tune from its result.
 
 ## Keyboard drops
 
