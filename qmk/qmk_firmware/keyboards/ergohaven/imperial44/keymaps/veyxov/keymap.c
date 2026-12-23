@@ -10,7 +10,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSL(_NUM), KC_J,    KC_F,    KC_M,    KC_P,    KC_V,       SCRNSHT, KC_DOT,  KC_SLSH, S(KC_SLSH), KC_QUOT, S(KC_MINS),
         KC_BSPC,   KC_R,    KC_S,    KC_N,    KC_D,    KC_W,       KC_COMM, KC_A,    KC_E,    KC_I,       KC_H,    S(KC_SCLN),
         KC_HYPR,   KC_X,    KC_G,    KC_L,    KC_C,    KC_B,       KC_MINS, KC_U,    KC_O,    KC_Y,       KC_K,    KC_LGUI,
-                            REP,     LTNAV,   OS_SFT,  KC_TAB,     WIN_TAB, CTL_LFT, SYM_SPC, ALT_RGT
+                            REP,     LTNAV,   OS_SFT,  TAB_WIN,    WIN_TAB, CTL_LFT, SYM_SPC, ALT_RGT
     ),
 
     // Default layer while macOS is on RussianTajikPhonetic2: same keycodes as BASE,
@@ -25,8 +25,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_NAV] = LAYOUT(
         _______, G(KC_Z),    C(S(KC_TAB)), C(KC_TAB), CLIP,    G(S(KC_Z)),  _______, MS_WHLL,    MS_WHLD,      MS_WHLU,    MS_WHLR, _______,
-        KC_DEL,  OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_HYPR),  KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
-        _______, MS_BTN2,    G(KC_LBRC), A(KC_RGHT), G(KC_RBRC), _______,     _______, HYPR(KC_W), G(KC_SPC),    XXXXXXX,    XXXXXXX, XXXXXXX,
+        A(KC_BSPC), OSM(MOD_LALT), OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_HYPR),  KC_HOME, KC_LEFT,    KC_DOWN,      KC_UP,      KC_RGHT, KC_END,
+        _______, MS_BTN2,    G(KC_LBRC), A(KC_RGHT), G(KC_RBRC), KC_ENT,      KC_ENT,  XXXXXXX,    G(KC_SPC),    XXXXXXX,    XXXXXXX, XXXXXXX,
                              _______,    _______,    _______, _______,     _______, HYPR(KC_S), HYPR(KC_SPC), HYPR(KC_C)
     ),
 
@@ -45,11 +45,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     // Hold the WIN thumb. Mirrors the laptop's WIN layer: Cmd+1..4, workspaces (+ one-shot Shift = move),
-    // monitor focus/move, move window (arrows) and resize, Rift and Neru Hyper keys, Lock on the outer key.
+    // close tab, monitor focus/move, move window (arrows) and resize, Rift and Neru Hyper keys, Lock on the outer key.
     [_WIN] = LAYOUT(
         OS_LOCK, G(KC_1),    G(KC_2),    G(KC_3),    G(KC_4),    MON_MOV,     XXXXXXX,       XXXXXXX,          XXXXXXX,          XXXXXXX,        XXXXXXX,          XXXXXXX,
         XXXXXXX, A(KC_1),    A(KC_2),    A(KC_3),    A(KC_4),    MON_TOG,     C(A(KC_MINS)), C(A(S(KC_LEFT))), C(A(S(KC_DOWN))), C(A(S(KC_UP))), C(A(S(KC_RGHT))), C(A(KC_EQL)),
-        XXXXXXX, XXXXXXX,    HYPR(KC_T), HYPR(KC_F), HYPR(KC_A), C(KC_TAB),   HYPR(KC_S),    HYPR(KC_C),       HYPR(KC_B),       HYPR(KC_V),     HYPR(KC_M),       HYPR(KC_G),
+        G(KC_W), XXXXXXX,    HYPR(KC_T), HYPR(KC_F), HYPR(KC_A), C(KC_TAB),   HYPR(KC_S),    HYPR(KC_C),       HYPR(KC_B),       HYPR(KC_V),     HYPR(KC_M),       HYPR(KC_G),
                              HYPR(KC_K), HYPR(KC_J), _______,    A(KC_TAB),   _______,       XXXXXXX,          XXXXXXX,          XXXXXXX
     ),
 };
@@ -72,13 +72,11 @@ const key_override_t *key_overrides[] = {
 _Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4 && _WIN == 5, "Update display.c");
 
 // Rare chords get 35 ms (fewer accidental fires); everything else keeps COMBO_TERM.
-// Names come from combos.def. Kanata equivalents: (2 3) (3 4) (0 -) (- =) (a s d) (o p [).
+// Names come from combos.def. Kanata equivalents: (2 3) (3 4) (a s d) (o p [).
 uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
     switch (combo_index) {
         case jf_q:
         case fm_qu:
-        case pg_up:
-        case pg_dw:
         case glc_all:
         case aei_scol:
             return 35;

@@ -20,8 +20,7 @@ COMB(aei_scol, KC_SCLN, KC_A, KC_E, KC_I)
 COMB(caps_combo, CW_TOGG, SYM_SPC, LTNAV)
 COMB(numword, NUMWORD, SYM_SPC, OS_SFT)
 
-COMB(pg_up, KC_PGUP, KC_SLSH, S(KC_SLSH))
-COMB(pg_dw, KC_PGDN, S(KC_SLSH), KC_QUOT)
+// Newline without sending, one row above Enter.
+COMB(sq_enter, S(KC_ENT), KC_SLSH, S(KC_SLSH))
 
-SUBS(lambda, "=>", KC_SLSH, KC_E)
 COMB(sym_enter, KC_ENT, S(KC_0), S(KC_9))

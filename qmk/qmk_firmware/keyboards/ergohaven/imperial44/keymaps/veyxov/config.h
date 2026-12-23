@@ -6,6 +6,9 @@
 #define ADAPTIVE_TERM 200
 
 #define ONESHOT_TAP_TOGGLE 2
+#define ONESHOT_TIMEOUT 3000 // a forgotten Shift must not hit a later click
+
+#define FLOW_TAP_TERM 100 // T/Space right after another key is a tap, see get_flow_tap_term in features.c
 
 #define QUICK_TAP_TERM 0 // REP covers repeats, no need for quick-tap
 #define QUICK_TAP_TERM_PER_KEY

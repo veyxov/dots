@@ -33,6 +33,7 @@ class Veyxov : public TestFixture {
     KeymapKey f = key(KC_F), p = key(KC_P), c = key(KC_C), s = key(KC_S, KC_4), d = key(KC_D);
     KeymapKey e = key(KC_E), i = key(KC_I), rep = key(REP), t = key(LTNAV), qu = key(QU_SOFT);
     KeymapKey numword = key(NUMWORD), one = key(KC_X, KC_1);
+    KeymapKey slash = key(KC_SLSH), ques = key(S(KC_SLSH));
 
     void SetUp() override {
         set_single_default_layer(_BASE);
@@ -79,16 +80,34 @@ TEST_F(Veyxov, adaptive_yk_gives_yi) {
     VERIFY_AND_CLEAR(driver);
 }
 
-TEST_F(Veyxov, adaptive_fp_gives_left_brace) {
+TEST_F(Veyxov, double_letters_stay_doubled) {
     TestDriver driver;
     InSequence seq;
-    EXPECT_REPORT(driver, (KC_F));
+    EXPECT_TAPS(driver, KC_D, KC_D);
+    tap_keys(d, d);
+    VERIFY_AND_CLEAR(driver);
+}
+
+// T held past TAPPING_TERM: a letter right after another letter, NAV after a pause.
+TEST_F(Veyxov, slow_t_mid_word_is_a_letter) {
+    TestDriver driver;
+    InSequence seq;
+    EXPECT_REPORT(driver, (KC_A));
     EXPECT_EMPTY_REPORT(driver);
-    EXPECT_REPORT(driver, (KC_LEFT_SHIFT));
-    EXPECT_REPORT(driver, (KC_LEFT_SHIFT, KC_LEFT_BRACKET));
-    EXPECT_REPORT(driver, (KC_LEFT_SHIFT));
+    EXPECT_REPORT(driver, (KC_T));
+    tap_key(a);
+    idle_for(60);
+    t.press();
+    idle_for(TAPPING_TERM + 50);
+    EXPECT_FALSE(layer_state_is(_NAV));
     EXPECT_EMPTY_REPORT(driver);
-    tap_keys(f, p);
+    t.release();
+    idle_for(1000);
+    t.press();
+    idle_for(TAPPING_TERM + 50);
+    EXPECT_TRUE(layer_state_is(_NAV));
+    t.release();
+    run_one_scan_loop();
     VERIFY_AND_CLEAR(driver);
 }
 
@@ -178,6 +197,16 @@ TEST_F(Veyxov, combo_ei_sends_enter) {
     EXPECT_REPORT(driver, (KC_ENTER));
     EXPECT_EMPTY_REPORT(driver);
     tap_combo({e, i});
+    VERIFY_AND_CLEAR(driver);
+}
+
+TEST_F(Veyxov, combo_slash_question_sends_shift_enter) {
+    TestDriver driver;
+    InSequence seq;
+    EXPECT_REPORT(driver, (KC_LEFT_SHIFT));
+    EXPECT_REPORT(driver, (KC_LEFT_SHIFT, KC_ENTER));
+    EXPECT_EMPTY_REPORT(driver);
+    tap_combo({slash, ques});
     VERIFY_AND_CLEAR(driver);
 }
 

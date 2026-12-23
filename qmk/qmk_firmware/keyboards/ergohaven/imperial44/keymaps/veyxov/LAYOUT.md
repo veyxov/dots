@@ -13,11 +13,11 @@ Base alpha layout is [Hands Down Gold](https://sites.google.com/alanreiser.com/h
 ├─────┼─────┼─────┼─────┼─────┤         ├─────┼─────┼─────┼─────┼─────┤
 │ HYP │  X  │  G  │  L  │  C  │  B        -    │  U  │  O  │  Y  │  K  │ GUI │
 └─────┴─────┴─────┼─────┼─────┼─────┐ ┌─────┼─────┼─────┴─────┴─────┴─────┘
-                   │ REP │ T/N │  Sh │ TAB │ │⌥⇥/W │←/Ct │SPC/S│→/Alt│
+                   │ REP │ T/N │  Sh │TAB/W│ │⌥⇥/W │←/Ct │SPC/S│→/Alt│
                    └─────┴─────┴─────┘ └─────┴─────┴─────┴─────┘
 ```
 - Shifted punctuation: `.`→`~`, `/`→`&` (on CYR the key is я and Shift gives Я), `?`→`!`, `,`→`|`, `_`→`` ` ``, `-`→`+`, `:`↔`;` (QMK Key Overrides, `keymap.c`).
-- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = plain Hyper modifier (`KC_HYPR`, `Ctrl+Alt+Shift+Cmd` while held); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `⌥⇥/W` = `WIN_TAB`: tap `Alt+Tab` (Rift: last workspace), hold → WIN (a key tapped inside the hold counts as held, like the laptop's tap-hold-release). `Scrn` = `Ctrl+Alt+Cmd+4` (Vorssaint screenshot).
+- `OSL/N` = one-shot layer → NUM; double-tap locks NUM until the `S`+`N` Escape combo. `HYP` = plain Hyper modifier (`KC_HYPR`, `Ctrl+Alt+Shift+Cmd` while held); `GUI` = plain Cmd on the right corner. `Sh` = `OSM(MOD_LSFT)` (tap one-shot shift, hold for normal held Shift; double-tap locks Shift). `T/N` = LTNAV (tap T, hold → NAV). `←/Ct`, `→/Alt` = mod-tap arrows. `SPC/S` = tap space, hold → SYM. `TAB/W` = `TAB_WIN`: tap Tab, hold → WIN, so workspaces work while the right hand is on the mouse. `⌥⇥/W` = `WIN_TAB`: tap `Alt+Tab` (Rift: last workspace), hold → WIN (a key tapped inside the hold counts as held, like the laptop's tap-hold-release). `Scrn` = `Ctrl+Alt+Cmd+4` (Vorssaint screenshot).
 
 ### Differences from stock Hands Down Gold
 
@@ -51,24 +51,24 @@ On CYR:
 - Caps Word also capitalises з (`'`), я (`/`) and ь (`F`+`M`), and leaves `-` unshifted.
 - `J`+`F` gives `э`, `M`+`P` gives `ы`, `F`+`M` gives `ь`. Firmware sends Left Option only: Right Option is the dictation hotkey.
 
-**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; `Del` and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→` and forward (`⌘]`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, `Home ← ↓ ↑ → End` on the home row. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); Rift (`✦W` close) and Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
+**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; word delete and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→`, forward (`⌘]`) and Enter (`B`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, `Home ← ↓ ↑ → End` on the home row, Enter on `-` below. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
 
 ```
 left:  ·   Undo  Tab←  Tab→  Clip  Redo  |  right:  ·  Wh←  Wh↓  Wh↑  Wh→   ·
-     Del   Alt   Sft   Ctl   Gui   Hyp   |        Home   ←    ↓    ↑    →   End
-       ·   RClk  ⌘[    ⌥→    ⌘]     ·    |          ·   ✦W  ⌘Spc   ·    ·    ·
+     ⌥⌫    Alt   Sft   Ctl   Gui   Hyp   |        Home   ←    ↓    ↑    →   End
+       ·   RClk  ⌘[    ⌥→    ⌘]  Enter   |      Enter    ·  ⌘Spc   ·    ·    ·
 thumbs:     ·     ·     ·     ·          |     ·   ✦S  ✦Spc  ✦C
 ```
 
-**WIN** (hold the `⌥⇥/W` thumb): the laptop's WIN layer, letter for letter where the board has the key.
+**WIN** (hold the `⌥⇥/W` or `TAB/W` thumb): the laptop's WIN layer, letter for letter where the board has the key.
 
 ```
 left: Lock  ⌘1   ⌘2   ⌘3   ⌘4  MonMov |  right:  ·     ·     ·     ·     ·     ·
         ·   ⌥1   ⌥2   ⌥3   ⌥4  MonTog |        Shrink Mv←   Mv↓   Mv↑   Mv→  Grow
-        ·    ·   ✦T   ✦F   ✦A   ⌃⇥    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
+       ⌘W    ·   ✦T   ✦F   ✦A   ⌃⇥    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
 thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 ```
-- `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus / move window to the other monitor (`Cmd+Ctrl+→`, plus Shift to move).
+- `⌘W` closes the tab (WIN+g on the laptop); `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus / move window to the other monitor (`Cmd+Ctrl+→`, plus Shift to move).
 - `Mv` = move window (`Ctrl+Alt+Shift+arrow`); `Shrink`/`Grow` = `Ctrl+Alt+-` / `Ctrl+Alt+=`.
 - Rift: `✦T` float/tile, `✦F` fullscreen, `✦A` center column, `✦K`/`✦J` previous/next window, `⌃⇥` recent tab. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
 - `Lock` = `Cmd+Ctrl+Q` on the outer top key (the laptop uses WIN+Esc; the board has no Esc key).
@@ -81,13 +81,13 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 ## Behaviors (`features.c`, `adaptive.h`)
 
 - **`REP`** — repeat key, fired as a tap on press (so a letter rolled in after REP lands after it). Plain: repeats last key (`repeat_key_invoke`). With Ctrl held: alt-repeat (`alt_repeat_key_invoke`), Ctrl stripped and reapplied around the call. Cyrillic rules: see CYR. Rationale for no dedicated `//`/`??` keys — just repeat.
-- **`LTNAV`** — tap `T`, hold → NAV layer. If a repeat sequence is active (`get_repeat_key_count() > 0`), a tap always sends `T` instead of participating in hold-detection, so `T` after `REP` doesn't misfire as nav.
+- **`LTNAV`** — tap `T`, hold → NAV layer. Within `FLOW_TAP_TERM` of another letter it is always `T`, so a slow press inside a word cannot open NAV (`SYM_SPC` does the same). If a repeat sequence is active (`get_repeat_key_count() > 0`), a tap always sends `T` instead of participating in hold-detection, so `T` after `REP` doesn't misfire as nav.
 - **`LANG_SW`** — combo `S`+`D`, switches BASE/CYR and sends the macOS input-source shortcut (`Ctrl` down, 20 ms, `Space`, 20 ms, `Ctrl` up).
 - **`WIN_TAB`** — tap `Alt+Tab`, hold WIN (permissive hold).
 - **OLED and RGB status** — see `README.md`.
 - **`NUMWORD`** — combo `SPC/S`+`Sh` (mirror thumbs), smart NUM layer: stays active over `0-9 . - + BSPC REP`, self-deactivates on any other key (T-34 style). `OSL/N` still works for one-shot/held access.
 - **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 200ms)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
-  - `F`+`M`→`FL`, `F`+`P`→`F{`, `V`+`M`→`VL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `L`+`C`→`LP`, `L`+`L`→`LM`, `G`+`X`→`GS`, `G`+`G`→`GF`, `U`+`H`→`UA`, `A`+`H`→`AU`, `D`+`D`→`DC`, `E`+`H`→`EO`, `Y`+`K`→`YI`, `N`+`H`→`NL`.
+  - `F`+`M`→`FL`, `V`+`M`→`VL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `G`+`X`→`GS`, `U`+`H`→`UA`, `A`+`H`→`AU`, `E`+`H`→`EO`, `Y`+`K`→`YI`, `N`+`H`→`NL`.
   - `P`+`V` types `p`, then Backspace, `l`, `v` (as on the laptop); every other pair only replaces the second key.
 - **Raw HID (`raw_hid_receive`)** — `"BOOTLDR1"` enters the bootloader; `"SETLANG0"` and `"SETLANG1"` set the default layer to BASE and CYR.
 
@@ -109,20 +109,20 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 | `A`+`E`+`I` | `;` | BASE, CYR |
 | `SPC/S`+`T/N` | Caps-word toggle | BASE, CYR |
 | `SPC/S`+`Sh` | NUMWORD toggle | BASE, CYR |
-| `/`+`?` | Page Up | BASE, CYR |
-| `?`+`'` | Page Down | BASE, CYR |
-| `/`+`E` | `=>` (string) | BASE, CYR |
+| `/`+`?` | Shift+Enter | BASE, CYR |
 | `)`+`(` (shifted 0/9) | Enter | SYM |
 
-`COMBO_TERM` 20 ms; `J`+`F`, `F`+`M`, `/`+`?`, `?`+`'`, `G`+`L`+`C` and `A`+`E`+`I` get 35 ms (`get_combo_term`, `keymap.c`). On CYR, `M`+`P` types ы, `J`+`F` э and `F`+`M` ь.
+`COMBO_TERM` 20 ms; `J`+`F`, `F`+`M`, `G`+`L`+`C` and `A`+`E`+`I` get 35 ms (`get_combo_term`, `keymap.c`). On CYR, `M`+`P` types ы, `J`+`F` э and `F`+`M` ь.
 
 ## Timing
 
 | Constant | Value |
 |---|---|
-| `COMBO_TERM` | 20 ms (35 ms for six rare chords, see Combos) |
+| `COMBO_TERM` | 20 ms (35 ms for four rare chords, see Combos) |
 | `ADAPTIVE_TERM` | 200 ms |
 | `TAPPING_TERM` | 200 ms (QMK default) |
+| `FLOW_TAP_TERM` | 100 ms (`T` and Space) |
+| `ONESHOT_TIMEOUT` | 3 s |
 | `QUICK_TAP_TERM` | 0 (disabled — `REP` covers repeats) |
 
 ## File map

@@ -19,4 +19,5 @@ enum custom_keycodes {
 #define MON_TOG G(C(KC_RGHT))
 #define MON_MOV G(C(S(KC_RGHT)))
 #define OS_LOCK G(C(KC_Q)) // macOS Lock Screen
-#define WIN_TAB LT(_WIN, KC_TAB) // tap Alt+Tab (features.c), hold WIN
+#define WIN_TAB LT(_WIN, KC_NO)  // tap Alt+Tab (features.c), hold WIN
+#define TAB_WIN LT(_WIN, KC_TAB) // tap Tab, hold WIN (right hand on the mouse)

@@ -179,6 +179,12 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     return keycode == ALT_RGT || keycode == CTL_LFT;
 }
 
+// Kanata's require-prior-idle: mid-word, T and Space are always the letter.
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    if (!is_flow_tap_key(prev_keycode)) return 0;
+    return keycode == LTNAV || keycode == SYM_SPC ? FLOW_TAP_TERM : 0;
+}
+
 // WIN thumb, like the laptop's tap-hold-release: a key tapped inside the hold is a WIN key.
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     return keycode == WIN_TAB;

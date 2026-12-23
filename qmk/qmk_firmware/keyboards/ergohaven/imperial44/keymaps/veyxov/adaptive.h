@@ -13,18 +13,13 @@ typedef struct {
 
 static const adaptive_pair_t adaptive_pairs[] = {
     {KC_F, KC_M, KC_NO, KC_L},          // FM -> FL
-    {KC_F, KC_P, KC_NO, S(KC_LBRC)},    // FP -> {
     {KC_V, KC_M, KC_NO, KC_L},          // VM -> VL
     {KC_M, KC_V, KC_NO, KC_B},          // MV -> MB
     {KC_P, KC_V, KC_L, KC_V},           // PV -> LV
     {KC_P, KC_M, KC_NO, KC_L},          // PM -> PL
-    {KC_L, KC_C, KC_NO, KC_P},          // LC -> LP
-    {KC_L, KC_L, KC_NO, KC_M},          // LL -> LM
     {KC_G, KC_X, KC_NO, KC_S},          // GX -> GS
-    {KC_G, KC_G, KC_NO, KC_F},          // GG -> GF
     {KC_U, KC_H, KC_NO, KC_A},          // UH -> UA
     {KC_A, KC_H, KC_NO, KC_U},          // AH -> AU
-    {KC_D, KC_D, KC_NO, KC_C},          // DD -> DC
     {KC_E, KC_H, KC_NO, KC_O},          // EH -> EO
     {KC_Y, KC_K, KC_NO, KC_I},          // YK -> YI
     {KC_N, KC_H, KC_NO, KC_L},          // NH -> NL
@@ -57,8 +52,7 @@ bool process_adaptive_user(uint16_t keycode, const keyrecord_t *record) {
             tap_code16(match->first);
             set_mods(mods);
         }
-        // tap_code16: 16-bit codes like S(KC_LBRC) would lose Shift with tap_code.
-        tap_code16(match->second);
+        tap_code(match->second);
     }
 
     // After a rewrite the prior key is what was emitted, as on the laptop.

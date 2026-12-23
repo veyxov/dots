@@ -10,18 +10,18 @@ layers:
     - [{t: NUM, h: "OSL · ×2 Lock"}, J, F, M, P, V,        Scrn, {t: ".", s: "~"}, {t: /, s: "&"}, {t: "?", s: "!"}, "'", {t: _, s: "`"}]
     - [BSPC, R, S, N, D, W,                      {t: ",", s: "|"}, A, E, I, H, {t: ":", s: ";"}]
     - [{t: Hyper, type: held}, X, G, L, C, B,    {t: "-", s: "+"}, U, O, Y, K, GUI]
-    - [REP, {t: T, h: NAV}, "⇧", TAB,     {t: "⌥⇥", h: WIN}, {t: "←", h: CTRL}, {t: SPC, h: SYM}, {t: "→", h: ALT}]
+    - [REP, {t: T, h: NAV}, "⇧", {t: TAB, h: WIN},     {t: "⌥⇥", h: WIN}, {t: "←", h: CTRL}, {t: SPC, h: SYM}, {t: "→", h: ALT}]
 
   CYR:
     - [{t: NUM, h: "OSL · ×2 Lock"}, қ, ф, м, п, в,        Scrn, {t: ".", s: "~"}, {t: я, s: Я}, {t: "?", s: "!"}, з, {t: _, s: "`"}]
     - [BSPC, р, с, н, д, ш,                      {t: ",", s: "|"}, а, е, и, ҳ, {t: ":", s: ";"}]
     - [{t: Hyper, type: held}, х, г, л, ч, б,    {t: "-", s: "+"}, у, о, й, к, GUI]
-    - [REP, {t: т, h: NAV}, "⇧", TAB,     {t: "⌥⇥", h: WIN}, {t: "←", h: CTRL}, {t: SPC, h: SYM}, {t: "→", h: ALT}]
+    - [REP, {t: т, h: NAV}, "⇧", {t: TAB, h: WIN},     {t: "⌥⇥", h: WIN}, {t: "←", h: CTRL}, {t: SPC, h: SYM}, {t: "→", h: ALT}]
 
   NAV:
     - [{type: trans}, Undo, "Tab←", "Tab→", Clip, Redo,        {type: trans}, "Wh←", "Wh↓", "Wh↑", "Wh→", {type: trans}]
-    - [DEL, {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, {t: HYPR, h: one-shot},                             HOME, "←", "↓", "↑", "→", END]
-    - [{type: trans}, RClk, "⌘[", "⌥→", "⌘]", {type: trans},    {type: trans}, "✦W", "⌘Spc", "", "", ""]
+    - ["⌥⌫", {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, {t: HYPR, h: one-shot},                             HOME, "←", "↓", "↑", "→", END]
+    - [{type: trans}, RClk, "⌘[", "⌥→", "⌘]", Enter,    Enter, "", "⌘Spc", "", "", ""]
     - [{type: trans}, {type: held}, {type: trans}, {type: trans},    {type: trans}, "✦S", "✦Spc", "✦C"]
 
   NUM:
@@ -39,7 +39,7 @@ layers:
   WIN:
     - [Lock, "⌘1", "⌘2", "⌘3", "⌘4", MonMov,     "", "", "", "", "", ""]
     - ["", "⌥1", "⌥2", "⌥3", "⌥4", MonTog,       Shrink, "Mv←", "Mv↓", "Mv↑", "Mv→", Grow]
-    - ["", "", "✦T", "✦F", "✦A", "⌃⇥",           "✦S", "✦C", "✦B", "✦V", "✦M", "✦G"]
+    - ["⌘W", "", "✦T", "✦F", "✦A", "⌃⇥",           "✦S", "✦C", "✦B", "✦V", "✦M", "✦G"]
     - ["✦K", "✦J", {type: trans}, "⌥⇥",          {type: held}, "", "", ""]
 
 combos:
@@ -57,7 +57,5 @@ combos:
   - {p: [19, 20, 21], k: ";",    l: [BASE, CYR]}
   - {p: [37, 42],     k: CapsWd, l: [BASE, CYR]}
   - {p: [38, 42],     k: NumWd,  l: [BASE, CYR]}
-  - {p: [8, 9],       k: PgUp,   l: [BASE, CYR]}
-  - {p: [9, 10],      k: PgDn,   l: [BASE, CYR]}
-  - {p: [8, 20],      k: "=>",   l: [BASE, CYR]}
+  - {p: [8, 9],       k: "⇧⏎",   l: [BASE, CYR]}
   - {p: [20, 21],     k: Enter,  l: [SYM]}
