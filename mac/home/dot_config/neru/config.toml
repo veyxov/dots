@@ -45,6 +45,7 @@ label_alternation = "halves"                # alternating hands can't hit kanata
 [hints.hotkeys]
 "Space" = ["action left_click", "idle"]
 "Shift+Space" = ["action right_click", "idle"]
+"t" = ["action right_click", "idle"]        # left thumb
 "/" = "action search_hints --confirm-on-label" # type part of the text, Space, then the label
 # Shift + a hint letter is label input for select_with
 "Shift+L" = "__disabled__"
@@ -71,6 +72,7 @@ sublayer_keys = "aeisncruo"
 [grid.hotkeys]
 "Space" = ["action left_click", "idle"]
 "Shift+Space" = ["action right_click", "idle"]
+"t" = ["action right_click", "idle"]        # left thumb
 "Tab" = ["action snap", "action left_click", "idle"]
 "y" = ["action left_click --toggle", "action reset"]
 "Shift+Backspace" = "action reset"
@@ -81,6 +83,7 @@ keys = "aeisncruo"                          # 3x3; repeats and pairs here are ne
 [recursive_grid.hotkeys]
 "Space" = ["action left_click", "idle"]
 "Shift+Space" = ["action right_click", "idle"]
+"t" = ["action right_click", "idle"]        # left thumb
 "Tab" = ["action snap", "action left_click", "idle"]
 "y" = ["action left_click --toggle", "action reset"]
 "Shift+Backspace" = "action reset"
@@ -106,6 +109,7 @@ keys = "aeisncruo"                          # 3x3; repeats and pairs here are ne
 "k" = "__disabled__"
 "Space" = ["action left_click", "idle"]
 "Shift+Space" = ["action right_click", "idle"]
+"t" = ["action right_click", "idle"]        # left thumb
 "Tab" = ["action snap", "action left_click", "idle"]
 "y" = ["action left_click --toggle", "action reset"]
 "Shift+Backspace" = "action reset"
@@ -140,6 +144,7 @@ label_background = true
 # Clicks stay in the mode; Enter clicks and leaves, to type into a field
 "Space" = "action left_click"
 "Shift+Space" = "action right_click"
+"t" = "action right_click"
 "Tab" = ["action snap", "action left_click"]
 "Enter" = ["action left_click", "idle"]
 "y" = "action left_mouse_toggle"
