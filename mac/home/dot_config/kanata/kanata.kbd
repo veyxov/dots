@@ -137,7 +137,7 @@
   ;; Tab thumb held = WIN too, so workspaces work while the right hand is on the mouse.
   ;; Plain Tab with Cmd or Shift, so Cmd+Tab and Shift+Tab never wait.
   tabw    (switch ((or lmet lsft)) tab break
-                  () (tap-hold-press 0 175 tab (layer-while-held win)) break)
+                  () (tap-hold-press 0 175 tab (layer-while-held win) (require-prior-idle 120)) break)
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)

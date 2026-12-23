@@ -87,6 +87,7 @@ CASES = [
     ("Shift held Enter x2 REP", "S-Enter S-Enter S-Enter", "d:spc t:80 " + ch("p [") * 2 + "u:spc t:200 " + tap("x")),
     ("Cmd+Tab slow", "M-Tab", "d:lmet t:250 d:b t:200 u:b t:90 u:lmet t:100 "),
     ("Shift+Tab slow", "S-Tab", "d:spc t:250 d:b t:200 u:b t:90 u:spc t:100 "),
+    ("Tab right after typing, rolled into a letter", "A Tab S", tap("o", 60, 20) + "d:b t:80 d:w t:20 u:b t:40 u:w t:200"),
     ("quick b+w", "A-Kb2", "t:300 d:b t:60 d:w t:60 u:w t:30 u:b t:100 "),
     ("Cmd click, ee", "E E", "d:lmet t:300 u:lmet t:1500 " + tap("p") + tap("x")),
     ("?? )) !!", "S-Slash S-Slash S-Kb0 S-Kb0 S-Kb1 S-Kb1", tap("-") + tap("x") + hold("v", tap("p")) + tap("x") + hold("v", tap("q")) + tap("x")),
