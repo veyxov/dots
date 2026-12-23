@@ -41,6 +41,10 @@ Simulated typing at 80 wpm with hold times fitted to the Aalto data, wrong keys 
 
 The simulation gives the direction. The real rate depends on how long this user holds T and Space, which nobody has logged.
 
+## Keyboard drops
+
+The virtual keyboard daemon disconnects a client that is silent for 5 seconds. macOS throttles launch daemons that set no `ProcessType`, so both keyboard daemons ran at priority 20 and could stall when the Mac was busy. They are now `Interactive`, as in the driver's own plist. Memory pressure from the 8 GB virtual machine can still cause a drop. The watchdog restarts Kanata when it happens.
+
 ## Still open
 
 - Kanata 1.13 needs the v8 virtual keyboard driver, and the installed one is 6.2. Upgrade both together. Kanata is pinned in Homebrew until then.

@@ -21,6 +21,10 @@
     <key>UserName</key>
     <string>root</string>
 
+    <!-- Unset means macOS throttles it; a 5s stall drops the virtual keyboard. -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+
     <key>RunAtLoad</key>
     <true/>
 
