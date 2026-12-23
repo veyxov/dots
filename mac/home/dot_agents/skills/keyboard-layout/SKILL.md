@@ -19,6 +19,8 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 - **QMK firmware (split board)**: `qmk/qmk_firmware/keyboards/ergohaven/imperial44/keymaps/veyxov/` (`build.sh`, `tests/run.sh`, `FLASH-NOTE.md`). Kanata does **not** grab the Imperial44—QMK firmware alone drives it.
 - **macOS input source**: `mac/home/Library/Keyboard Layouts/RussianTajikPhonetic2.keylayout` (installed to `~/Library/Keyboard Layouts/`). `lang-sync.swift` watches `TISCopyCurrentKeyboardInputSource` for `"Tajik"` in the ID and toggles Kanata's virtual `cyr` key.
 - **Window & hint integration**: `mac/home/dot_config/rift/config.toml`, `mac/home/dot_config/neru/config.toml` (`label_alternation = "halves"` prevents hints from hitting same-hand chords/adaptives).
+- **Behaviour tests**: `bin/kanata-test.py` runs the config through Kanata's simulator (build steps in its docstring). Run it after every edit and add a case for new behaviour. Look up physical letters in `defsrc` against `base`: `;` types O, `l` types U.
+- **Lessons and timing data**: `docs/keyboard/lessons.md`.
 - **Layout visualizer**: `bin/kanata-layout.py` + `bin/kanata-layout.html` → outputs interactive HTML (`~/.cache/kanata-layout.html`). Wrap `localStorage` in `try/catch` for sandboxed viewers.
 
 ## Kanata Layer Architecture (6 Layers)
@@ -28,7 +30,7 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 | `nav` | Hold `T` (`@ltnav`) | Editing, one-shot mods (`@osalt/ossft/osctl/osmet/oshyp`), arrows, scroll (`@mwl/d/u/r`), `mrtp` |
 | `num` | One-shot `1` (`@osl`) or toggle `v + spc` (`@numtog`) | Digits `0–9`, `+` (`S-=`), `.`, `-`, `bspc`, `rpt`, `spc`, `tab`, `esc` (exit) |
 | `sym` | Hold `Space` (`@symspc`) | Programming/punctuation symbols, `S-ret` on thumb |
-| `win` | Hold `.` (`@win`) | Rift workspaces (`1–4`), scrolling/window move/resize, Neru modes, `Lock` (`win + esc`) |
+| `win` | Hold `.` (`@win`) or the Tab thumb (`@tabw`, for when the right hand is on the mouse) | Rift workspaces (`1–4`), scrolling/window move/resize, Neru modes, `Lock` (`win + esc`) |
 | `standard` | `LShift + RShift` (`@std` / `@unstd`) | Plain QWERTY with Mac F-row legends for games/video |
 
 ## Cyrillic / Tajik (`RussianTajikPhonetic2.keylayout`) & Repeat Rules
@@ -41,14 +43,18 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
   - **Never send `Right Option` (`ralt`)** from Kanata macros—`Right Option` is FluidVoice's dictation hotkey. Always use `Left Option` (`lalt` / `A-`).
   - **Never write `(macro bspc 2)`** in Kanata—bare digits in `macro` are parsed as millisecond delays!
   - **Release held letter before Repeat swap**: `(multi (release-key <k>) (macro bspc A-<k>))` prevents fast-roll `Option+<k>` misfires.
+  - **Never press a virtual key repeatedly**: each `Press` of `cyr` fills one of 64 state slots until `Release`; when they run out no key works. `lang-sync` sends changes only and resends on `ConfigFileReload`.
+  - **`rpt` drops modifiers**: `@rep` has explicit cases for Shift+Enter, Option+Backspace, workspace digits and Cmd/Ctrl shortcuts.
+  - **`require-prior-idle` runs ~20 ms short** on `T`/`Space`, because chord keys are held back before the tap-hold sees them.
   - **SYM Cyrillic wrappers**: `@sq`, `@sdq`, `@srb`, `@srcb`, `@symslsh`, `@fques` use `switch ((input virtual cyr))` to send `Left Option` chords on keys that otherwise hold Cyrillic letters (`'`, `]`, `/`).
   - **Caps Word (`@cw`)**: Cyrillic mode uses `caps-word-custom-toggle` including `'`, `/`, `]` (`з`, `я`, `ь`) alongside `a–z`.
 
 ## Adaptive Keys (`base` only)
-- `FM/VM/PM → .L`, `FP → F{`, `MV → MB`, `PV → LV`, `DD → DC`, `LC → LP`, `LL → LM`, `GG → GF`, `GX → GS`, `UH → UA`, `AH → AU`, `EH → EO`, `NH → NL` (as tap macro), `YK → YI` (as tap macro).
+- `FM/VM/PM → .L`, `MV → MB`, `PV → LV`, `GX → GS`, `UH → UA`, `AH → AU`, `EH → EO`, `NH → NL` (as tap macro), `YK → YI` (as tap macro).
+- A rule earns its place only if it helps more pairs than it breaks. `LL → LM`, `DD → DC`, `GG → GF`, `LC → LP`, `FP → F{` broke more (`add` → `adc`, `welcome` → `welpome`), so they are not used.
 - Note: `OH → OE` was intentionally dropped (`"oh"` is more frequent in dotfiles than `"oe"`).
 
 ## QMK Imperial44 Notes
-- Build via `qmk/qmk_firmware/keyboards/ergohaven/imperial44/build.sh` (Docker) and run host tests via `tests/run.sh` (16/16 passing).
+- Build via `qmk/qmk_firmware/keyboards/ergohaven/imperial44/build.sh` (Docker) and run host tests via `tests/run.sh` (all must pass).
 - `QK_MOUSE_BUTTON_2` was renamed `MS_BTN2` on current QMK; custom shift keys migrated to QMK key overrides.
 - Before flashing the split board, check `FLASH-NOTE.md` (old board firmware predates `RussianTajikPhonetic2`).
