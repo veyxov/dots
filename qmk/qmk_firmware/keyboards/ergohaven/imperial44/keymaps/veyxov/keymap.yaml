@@ -20,7 +20,7 @@ layers:
 
   NAV:
     - [{type: trans}, Undo, "Tab←", "Tab→", Clip, Redo,        {type: trans}, "Wh←", "Wh↓", "Wh↑", "Wh→", {type: trans}]
-    - ["⌥⌫", {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, {t: HYPR, h: one-shot},                             HOME, "←", "↓", "↑", "→", END]
+    - ["⌥⌫", {t: ALT, h: one-shot}, {t: SHFT, h: one-shot}, {t: CTRL, h: one-shot}, {t: GUI, h: one-shot}, "",                             "⌘-", "←", "↓", "↑", "→", "⌘="]
     - [{type: trans}, RClk, "⌘[", "⌥→", "⌘]", Enter,    Enter, "", "⌘Spc", "", "", ""]
     - [{type: trans}, {type: held}, {type: trans}, {type: trans},    {type: trans}, "✦S", "✦Spc", "✦C"]
 
@@ -39,7 +39,7 @@ layers:
   WIN:
     - [Lock, "⌘1", "⌘2", "⌘3", "⌘4", MonMov,     "", "", "", "", "", ""]
     - ["", "⌥1", "⌥2", "⌥3", "⌥4", MonTog,       Shrink, "Mv←", "Mv↓", "Mv↑", "Mv→", Grow]
-    - ["⌘W", "", "✦T", "✦F", "✦A", "⌃⇥",           "✦S", "✦C", "✦B", "✦V", "✦M", "✦G"]
+    - ["⌘W", "", "✦T", "✦F", "✦A", "",           "✦S", "✦C", "✦B", "✦V", "✦M", "✦G"]
     - ["✦K", "✦J", {type: trans}, "⌥⇥",          {type: held}, "", "", ""]
 
 combos:

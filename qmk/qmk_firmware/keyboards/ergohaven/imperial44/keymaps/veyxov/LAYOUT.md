@@ -51,11 +51,11 @@ On CYR:
 - Caps Word also capitalises з (`'`), я (`/`) and ь (`F`+`M`), and leaves `-` unshifted.
 - `J`+`F` gives `э`, `M`+`P` gives `ы`, `F`+`M` gives `ь`. Firmware sends Left Option only: Right Option is the dictation hotkey.
 
-**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; word delete and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→`, forward (`⌘]`) and Enter (`B`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, `Home ← ↓ ↑ → End` on the home row, Enter on `-` below. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
+**NAV** (hold `T`): undo, previous/next tab, Vorssaint clipboard (`Clip`, `Ctrl+Alt+Cmd+V`) and redo on the left top row; word delete and one-shot mods on the left home row (tap Cmd under NAV, release T, tap a letter for ⌘-letter; hold for a normal mod); right click, back (`⌘[`), `⌥→`, forward (`⌘]`) and Enter (`B`) on the left bottom row. Right hand: scroll left/down/up/right on the top row, zoom out (`⌘-`) `← ↓ ↑ →` zoom in (`⌘=`) on the home row, Enter on `-` below. `✦` = Hyper (`Ctrl+Alt+Shift+Cmd`); Neru (`✦S` scroll, `✦Spc` hints, `✦C` recursive grid) bind it. The Neru thumbs are board-only: the laptop has hints on Right Cmd, which the board lacks.
 
 ```
 left:  ·   Undo  Tab←  Tab→  Clip  Redo  |  right:  ·  Wh←  Wh↓  Wh↑  Wh→   ·
-     ⌥⌫    Alt   Sft   Ctl   Gui   Hyp   |        Home   ←    ↓    ↑    →   End
+     ⌥⌫    Alt   Sft   Ctl   Gui    ·    |         ⌘-    ←    ↓    ↑    →    ⌘=
        ·   RClk  ⌘[    ⌥→    ⌘]  Enter   |      Enter    ·  ⌘Spc   ·    ·    ·
 thumbs:     ·     ·     ·     ·          |     ·   ✦S  ✦Spc  ✦C
 ```
@@ -65,12 +65,12 @@ thumbs:     ·     ·     ·     ·          |     ·   ✦S  ✦Spc  ✦C
 ```
 left: Lock  ⌘1   ⌘2   ⌘3   ⌘4  MonMov |  right:  ·     ·     ·     ·     ·     ·
         ·   ⌥1   ⌥2   ⌥3   ⌥4  MonTog |        Shrink Mv←   Mv↓   Mv↑   Mv→  Grow
-       ⌘W    ·   ✦T   ✦F   ✦A   ⌃⇥    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
+       ⌘W    ·   ✦T   ✦F   ✦A    ·    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
 thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 ```
 - `⌘W` closes the tab (WIN+g on the laptop); `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus / move window to the other monitor (`Cmd+Ctrl+→`, plus Shift to move).
 - `Mv` = move window (`Ctrl+Alt+Shift+arrow`); `Shrink`/`Grow` = `Ctrl+Alt+-` / `Ctrl+Alt+=`.
-- Rift: `✦T` float/tile, `✦F` fullscreen, `✦A` center column, `✦K`/`✦J` previous/next window, `⌃⇥` recent tab. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
+- Rift: `✦T` float/tile, `✦F` fullscreen, `✦A` center column, `✦K`/`✦J` previous/next window. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
 - `Lock` = `Cmd+Ctrl+Q` on the outer top key (the laptop uses WIN+Esc; the board has no Esc key).
 - Board deviations: `✦G` sits on the outer corner (its laptop key falls in the split gap), and `⌥⇥` sits on the left Tab thumb (the laptop's key has no board twin).
 

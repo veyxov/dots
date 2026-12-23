@@ -107,8 +107,10 @@
   ;; require-prior-idle: within that time after another key, T and Space are plain
   ;; taps, so a slow press mid-word cannot open a layer and lose the letter. Real
   ;; limits are ~20ms lower, because keys used in chords are held back first.
-  ltnav  (tap-hold 0 175 t (layer-while-held nav) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
-  symspc (tap-hold 0 200 spc (layer-while-held sym) (require-prior-idle 120)) ;; LT(_SYM, KC_SPC)
+  ;; The listed keys do nothing useful on that layer (k is the exception: - rolled
+  ;; after a slow T must not press Enter), so pressing one early means a letter.
+  ltnav  (tap-hold-tap-keys 0 175 t (layer-while-held nav) (v , . l ' ; k) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
+  symspc (tap-hold-tap-keys 0 200 spc (layer-while-held sym) (6 f ' c) (require-prior-idle 120)) ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
   ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   ;; Cmd tap opens the launcher (Vorssaint command bar = Opt+Space); hold stays Cmd
@@ -142,8 +144,6 @@
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
   unstd   (switch ((input real lsft)) (layer-switch base) break () rsft break)
-  ;; NAV actions send Hyper+key; Rift/Neru bind them, not the keyboard.
-  oshyp   (one-shot-press-pcancel 3000 C-A-S-lmet)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
   ;; non-modal NAV scroll (3 lines per step). kanata 1.12 posts up/down with the sign
@@ -216,7 +216,7 @@
   (o p [) ;              35 first-release (nav sym num standard win)                       ;; aei -> ;
   (, c)   @cw            20 first-release (nav sym num standard win)              ;; caps word, sym/spc + nav/t
   (v spc) @numtog        20 first-release (nav sym standard win)                                ;; sym/spc + shift -> num toggle
-  (0 -)   S-ret          25 first-release (nav sym num standard win)                       ;; / ? -> Shift+Enter, one row above Enter
+  (0 -)   (multi lsft ret) 25 first-release (nav sym num standard win)                       ;; / ? -> Shift+Enter, one row above Enter
 )
 
 (deflayer base
@@ -232,14 +232,15 @@
 
 ;; NAV left hand: 2 undo, 3/4 previous/next tab, 5 clipboard, 6 redo;
 ;;   tab-position word delete (repeats), caps right click, a back, s Opt+Right, d forward.
+;;   i / ret (outside the arrows) zoom out / in.
 ;;   Enter on both hands: f (right hand on the mouse) and k (after an arrow). Their
-;;   letters (B, -) never follow T, so a slow "to" cannot send a message.
+;;   letters (B, -) rarely follow T, so a slow "to" cannot send a message.
 ;;   Right top row 9 0 - = scroll.
 (deflayer nav
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   XX   XX
   XX     M-z  C-S-tab C-tab @clip M-S-z XX XX @mwl @mwd @mwu   @mwr    XX
-  A-bspc @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
+  A-bspc @osalt @ossft @osctl @osmet XX    XX  XX    M--  left  down   up     rght   M-=
   mrtp   M-[  A-rght M-] ret XX XX   XX   ret XX M-spc XX XX XX
   XX @rep @ltnav XX tab @smous XX XX XX XX XX
   XX
@@ -274,7 +275,7 @@
 ;;   q w e r = workspace 1 2 3 4 (+ Shift = move)   t = next monitor (Hyper+n; + Shift -> Hyper+p)
 ;;   o p [ ]  (arrows)         = move window left down up right (swap order)
 ;;   i / ret  (home/end)       = resize smaller / bigger
-;;   caps     = cycle column width (C-A-r)      a s d f = float, full, center, Ctrl+Tab
+;;   caps     = cycle column width (C-A-r)      a s d = float, full, center
 ;;   Neru (mouse-free clicking), right hand lower row:  j grid  k scroll  l recursive-grid
 ;;   ; bisect  ' vim (select text)  \ pick monitor.   Tap . alone = hints.
 ;;   left thumb: z / x / c / v = Mission Control / prev window / next window / last workspace
@@ -285,7 +286,7 @@
   XX   XX
   XX   M-1  M-2  M-3  M-4  @monmov XX   XX   XX   XX   XX   XX   XX
   XX   A-1  A-2  A-3  A-4  @montog XX   XX   C-A--  C-A-S-left C-A-S-down C-A-S-up C-A-S-rght C-A-=
-  C-A-r C-A-t C-A-f C-A-a C-tab M-w XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
+  C-A-r C-A-t C-A-f C-A-a XX   M-w XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
   C-A-d C-A-k C-A-j A-tab XX @ossft XX XX XX XX XX
   XX
   XX   XX   XX   XX   XX

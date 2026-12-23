@@ -36,7 +36,8 @@ Simulated typing at 80 wpm with hold times fitted to the Aalto data, wrong keys 
 |---|---|---|---|
 | T and Space 175 ms, no guard | 11.3 | 6.9 | 95% |
 | T 175 + idle 170, Space 200 + idle 120 | 2.4 | 1.4 | 61% |
-| **T 175 + idle 120, Space 200 + idle 120** | 3.0 | 1.9 | 94% |
+| T 175 + idle 120, Space 200 + idle 120 | 3.0 | 1.9 | 94% |
+| **The same, plus keys with no job on the layer end the wait (`tap-hold-tap-keys`)** | 2.6 | 1.1 | 94% |
 
 The simulation gives the direction. The real rate depends on how long this user holds T and Space, which nobody has logged.
 
