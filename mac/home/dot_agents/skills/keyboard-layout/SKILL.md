@@ -51,6 +51,7 @@ description: Use when editing, debugging, reviewing, or extending the user's Han
 
 ## Adaptive Keys (`base` only)
 - `FM/VM/PM → .L`, `MV → MB`, `PV → LV`, `GX → GS`, `UH → UA`, `AH → AU`, `EH → EO`, `NH → NL` (as tap macro), `YK → YI` (as tap macro).
+- The `H` rules skip the rewrite after letters where the typed pair is likelier (`adapt-not`): `yeah`, `rahmat`, `muhammad`, `behind`. Keep the lists equal in `adaptive.h`.
 - A rule earns its place only if it helps more pairs than it breaks. `LL → LM`, `DD → DC`, `GG → GF`, `LC → LP`, `FP → F{` broke more (`add` → `adc`, `welcome` → `welpome`), so they are not used.
 - Note: `OH → OE` was intentionally dropped (`"oh"` is more frequent in dotfiles than `"oe"`).
 

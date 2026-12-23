@@ -89,6 +89,7 @@ thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
 - **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 200ms)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
   - `F`+`M`→`FL`, `V`+`M`→`VL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `G`+`X`→`GS`, `U`+`H`→`UA`, `A`+`H`→`AU`, `E`+`H`→`EO`, `Y`+`K`→`YI`, `N`+`H`→`NL`.
   - `P`+`V` types `p`, then Backspace, `l`, `v` (as on the laptop); every other pair only replaces the second key.
+  - The `H` pairs do not fire after letters where the typed pair is the likely one, so `yeah`, `rahmat`, `muhammad` and `behind` come out right.
 - **Raw HID (`raw_hid_receive`)** — `"BOOTLDR1"` enters the bootloader; `"SETLANG0"` and `"SETLANG1"` set the default layer to BASE and CYR.
 
 ## Combos (`combos.def`)

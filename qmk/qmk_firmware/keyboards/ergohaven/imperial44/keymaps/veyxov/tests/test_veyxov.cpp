@@ -125,6 +125,21 @@ TEST_F(Veyxov, adaptive_p_types_at_once) {
     VERIFY_AND_CLEAR(driver);
 }
 
+TEST_F(Veyxov, adaptive_keeps_h_after_likely_letters) {
+    TestDriver driver;
+    InSequence seq;
+    EXPECT_REPORT(driver, (KC_E)); // yeah
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_A, KC_H);
+    tap_keys(e, a, h);
+    VERIFY_AND_CLEAR(driver);
+    EXPECT_REPORT(driver, (KC_C)); // because
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_A, KC_U);
+    tap_keys(c, a, h);
+    VERIFY_AND_CLEAR(driver);
+}
+
 TEST_F(Veyxov, adaptive_does_not_fire_after_term) {
     TestDriver driver;
     InSequence seq;

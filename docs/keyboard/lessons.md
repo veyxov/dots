@@ -12,7 +12,7 @@ Sources: Jonas Hietala's full T-34 series and firmware, about 35 other first-per
 | Letter combos (Hietala, Ben Vallack) | Small board, rare letters close | Common pairs misfire above about 35 ms | Only rare letters and commands, 14 to 35 ms |
 | Word combos, tap dance, leader keys | Fun | Mostly removed by their authors | Not used |
 | Repeat key | Doubles without same-finger taps | Plain repeat loses modifiers | Kept, with modifier cases |
-| Adaptive or "magic" keys | Remove awkward pairs | Break real words that contain the pair | Only rules that help more than they break |
+| Adaptive or "magic" keys | Remove awkward pairs | Break real words that contain the pair | Only rules that help more than they break, and none after letters where the typed pair is likelier (`yeah`, `rahmat`) |
 | Letter on a layer thumb (T/NAV) | Frees a finger | A slow press opens the layer and loses the letter | Kept, guarded by `require-prior-idle` |
 | Backspace on a thumb | Relief for the pinky | Several people moved it back | Pinky stays. Word delete is a chord, repeats on REP, and is on NAV |
 | Enter as an easy combo | Fast | Sends half-written messages | Enter never sits on a key that follows T in a word |
