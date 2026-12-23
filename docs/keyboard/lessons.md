@@ -43,7 +43,13 @@ The simulation gives the direction. The real rate depends on how long this user 
 
 ## Keyboard drops
 
-The virtual keyboard daemon disconnects a client that is silent for 5 seconds. macOS throttles launch daemons that set no `ProcessType`, so both keyboard daemons ran at priority 20 and could stall when the Mac was busy. They are now `Interactive`, as in the driver's own plist. Memory pressure from the 8 GB virtual machine can still cause a drop. The watchdog restarts Kanata when it happens.
+The virtual keyboard driver drops Kanata when either side is silent for 5 seconds. Kanata reconnects within about a second, and the watchdog restarts it if it stays stuck.
+
+Memory shortage is the likely cause. In a 25-minute sample on 2026-12-23 there were 5 drops in 2 bursts, all within 15 seconds of the heaviest memory decompression (the worst 23% of the sample). The Mac was awake with 24 GB of RAM and about 6 GB of swap in use, and the 8 GB Colima virtual machine was among the largest processes.
+
+Both keyboard daemons run as `Interactive`, as in the driver's own plist, because macOS throttles launch daemons that set no `ProcessType`. Drops still happen with it, so the remaining fix is to free memory. Driver v8 also waits 10 seconds instead of 5.
+
+Count drops per hour with `rg -I 'client closed' /var/log/karabiner/virtual_hid_device_service*.log | cut -c2-14 | sort | uniq -c`.
 
 ## Still open
 
