@@ -54,7 +54,7 @@ The text and random timing in this table were not used for tuning. Most of the g
 
 The virtual keyboard driver drops Kanata when either side is silent for 5 seconds. Kanata reconnects within about a second, and the watchdog restarts it if it stays stuck.
 
-Memory shortage is the likely cause. In a 25-minute sample on 2026-12-23 there were 5 drops in 2 bursts, all within 15 seconds of the heaviest memory decompression (the worst 23% of the sample). The Mac was awake with 24 GB of RAM and about 6 GB of swap in use, and the 8 GB Colima virtual machine was among the largest processes.
+Memory shortage is the likely cause. On 2026-12-23 a 16 GB job pushed swap to 19 GB, and the keyboard dropped 28 times in the ten minutes around it, then not once in the next three hours. In an earlier 25-minute sample all 5 drops came within 15 seconds of the heaviest memory decompression. Colima now gets 3 GB instead of 8, set in `~/.colima/default/colima.yaml`.
 
 Both keyboard daemons run as `Interactive`, as in the driver's own plist, because macOS throttles launch daemons that set no `ProcessType`. Drops still happen with it, so the remaining fix is to free memory. Driver v8 also waits 10 seconds instead of 5.
 
