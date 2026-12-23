@@ -197,10 +197,23 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    static uint16_t nav_down = 0;
+    // B or - rolled after a slow T must not send a message: NAV Enter counts only
+    // when pressed after the hold term, as on the laptop. Otherwise type the letters.
+    if (keycode == KC_ENT && record->event.pressed && IS_KEYEVENT(record->event) && layer_state_is(_NAV) &&
+        TIMER_DIFF_16(record->event.time, nav_down) < TAPPING_TERM) {
+        tap_code(KC_T);
+        tap_code16(keymap_key_to_keycode(get_highest_layer(default_layer_state), record->event.key));
+        return false;
+    }
+
     switch (keycode) {
         case QK_MOD_TAP ... QK_MOD_TAP_MAX:
         case QK_LAYER_TAP ... QK_LAYER_TAP_MAX:
-            if (record->tap.count == 0) return true; // let QMK resolve tap/hold first
+            if (record->tap.count == 0) { // let QMK resolve tap/hold first
+                if (keycode == LTNAV && record->event.pressed) nav_down = record->event.time;
+                return true;
+            }
             if (keycode == WIN_TAB) { // tap: Alt+Tab, Rift's last workspace
                 if (record->event.pressed) tap_code16(A(KC_TAB));
                 return false;
