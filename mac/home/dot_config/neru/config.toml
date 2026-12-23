@@ -64,7 +64,7 @@ alt = ["action session_action", "idle", "action sleep 0.2", "hints --action left
 enabled = true
 
 [grid]
-# Home row first. No d g l h p v f y b: kanata's adaptive keys rewrite some pairs with them (dd -> dc, ah -> au).
+# Home row first. No d g l h p v f y b: kanata's adaptive keys rewrite some pairs with them (ah -> au).
 characters = "nesiarcuoxwmjk"
 sublayer_keys = "aeisncruo"
 
@@ -85,9 +85,6 @@ keys = "aeisncruo"                          # 3x3; repeats and pairs here are ne
 "y" = ["action left_click --toggle", "action reset"]
 "Shift+Backspace" = "action reset"
 
-[macros]
-bisect_down_right = ["action bisect --direction=down_right"]
-
 # Right hand = halves on the NAV arrow keys (a e i h), left home row = quadrants:
 #   s n   middle and index: top
 #   r d   pinky and far index: bottom
@@ -100,11 +97,10 @@ bisect_down_right = ["action bisect --direction=down_right"]
 "n" = "action bisect --direction=up_right"
 "r" = "action bisect --direction=down_left"
 "d" = "action bisect --direction=down_right"
-# What kanata's adaptive keys send for a fast ah, eh, nh and dd
+# What kanata's adaptive keys send for a fast ah, eh and nh
 "u" = "action bisect --direction=right"
 "o" = "action bisect --direction=right"
 "l" = "action bisect --direction=right"
-"c" = "macro bisect_down_right"            # a macro, so the cell is labeled D and not C
 "b" = "__disabled__"
 "j" = "__disabled__"
 "k" = "__disabled__"
@@ -127,7 +123,6 @@ label_background = true
 "Right" = "action snap --direction right"
 "," = "action move_mouse --window"          # pointer to the middle of the focused window, to scroll it
 "gg" = "action go_top"
-"gf" = "action go_top"                      # fast gg: kanata's adaptive key turns the second g into f
 "Shift+G" = "action go_bottom"
 "/" = "action page_down"
 "." = "action page_up"
@@ -158,16 +153,6 @@ label_background = true
 "v" = "action move_mouse_relative --dx=2 --dy=-2"
 "x" = "action move_mouse_relative --dx=-2 --dy=2"
 "b" = "action move_mouse_relative --dx=2 --dy=2"
-"c" = "action move_mouse_relative --dx=2 --dy=0" # kanata sends dc for a fast dd
-
-# Undo kanata's adaptive keys: a fast dd arrives as dc, gg as gf, ll as lm
-[vim.keymaps.normal]
-"dc" = "dd"
-"gf" = "gg"
-"m" = "l"
-[vim.keymaps.visual]
-"gf" = "gg"
-"m" = "l"
 
 [mode_indicator.scroll]
 text = "scroll"

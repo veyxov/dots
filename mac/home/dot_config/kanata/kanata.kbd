@@ -8,7 +8,7 @@
 ;;   1    2 3 4 5 6   |  7  8 9 0 - = bspc     row1: num! j f m p v | Scrn x . / ? ' _   (Cyrillic: ' = з, / = я)
 ;;   tab  q w e r t   |  i o p [ ] ret         row2: bspc r s n d w | , a e i h :
 ;;   caps a s d f     |  k l ; ' \  rsft       row3: x g l c b | - u o y k ·
-;; thumbs: REP NAV/t SYM/spc TAB | CTL/left SYM/spc Hints/WIN | ALT/right (spacebar = one-shot Shift)
+;; thumbs: REP NAV/t SYM/spc WIN/TAB | CTL/left SYM/spc Hints/WIN | ALT/right (spacebar = one-shot Shift)
 ;;
 ;; Left Shift + Right Shift toggles the plain QWERTY `standard` layer (games,
 ;; YouTube, someone else typing). It sticks until toggled back or kanata restarts.
@@ -17,9 +17,8 @@
 ;; Known deviations from QMK: no alt-repeat (Ctrl+REP), PV->LV uses a
 ;; backspace rewrite (p already typed), adaptive prior-key is kanata's
 ;; emitted-output history (a letter typed via combo/macro also counts; QMK
-;; likewise treats a rewrite's output as the prior), the LTNAV repeat-guard
-;; only looks one input back (T right after REP), one-shots expire after
-;; 65.5s (kanata max; QMK never).
+;; likewise treats a rewrite's output as the prior), Shift waits 8s and a second
+;; tap cancels it (QMK: 3s, a second tap locks).
 ;; Cyrillic needs the RussianTajikPhonetic2 keylayout (Tajik-first: ' = з, the
 ;; (4 5) chord = ы); Kanata only ever adds LEFT Option, never right Option
 ;; (physical Right Option is the dictation hotkey).
@@ -75,13 +74,23 @@
   ((and (input virtual cyr) (key-history $k 1) (key-history lsft 2))) (multi (release-key $k) (macro bspc $sout)) break
   ((and (input virtual cyr) (key-history $k 1))) (multi (release-key $k) (macro bspc $out)) break)
 
+;; Shifted symbols (? ! ) ( :) repeat as themselves: "))", "??"
+(deftemplate rep-sh (k out)
+  ((and (key-history $k 1) (key-history lsft 2))) $out break)
+
 (defalias
   ;; Cyrillic: letter + REP = Tajik/Russian letter behind Left Option
   ;; (и->ӣ у->ӯ г->ғ з->ж е->ё ш->щ т->ц ь->ъ ч->ҷ я->ю).
-  ;; Cmd/Ctrl right before the key = shortcut: REP does nothing in Cyrillic.
+  ;; rpt alone drops the modifier, so Shift+Enter would send and a workspace switch
+  ;; type its digit. Cmd/Ctrl just before the key = shortcut: REP does nothing. The
+  ;; time limit keeps REP alive for a letter typed after a Cmd+click.
   rep (switch
-    ((and (input virtual cyr) (or (key-history lmet 2) (key-history lctl 2)
-                 (and (key-history lsft 2) (or (key-history lmet 3) (key-history lctl 3)))))) XX break
+    ((and (key-timing 2 less-than 1000)
+          (or (key-history lmet 2) (key-history lctl 2)
+              (and (key-history lsft 2) (or (key-history lmet 3) (key-history lctl 3)))))) XX break
+    ((and (key-history ret 1) (or (key-history lsft 2) (and (key-history ret 2) (key-history lsft 3))))) S-ret break
+    ((and (key-history bspc 1) (key-history lalt 2))) A-bspc break
+    ((and (key-history lalt 2) (or (key-history 1 1) (key-history 2 1) (key-history 3 1) (key-history 4 1)))) XX break
     (t! rep-re  i A-i A-S-i) (t! rep-re  u A-u A-S-u) (t! rep-re  g A-g A-S-g)
     (t! rep-re  z A-z A-S-z) (t! rep-re  e A-e A-S-e) (t! rep-re  y A-y A-S-y)
     (t! rep-re  w A-w A-S-w) (t! rep-re  h A-h A-S-h) (t! rep-re  c A-c A-S-c)
@@ -91,26 +100,27 @@
     (t! rep-key ' A-z A-S-z) (t! rep-key e A-e A-S-e) (t! rep-key w A-y A-S-y)
     (t! rep-key t A-w A-S-w) (t! rep-key ] A-h A-S-h) (t! rep-key c A-c A-S-c)
     (t! rep-key / A-. A-S-.)
+    (t! rep-sh / S-/) (t! rep-sh 1 S-1) (t! rep-sh 0 S-0) (t! rep-sh 9 S-9) (t! rep-sh ; S-;)
     () rpt break)
   ;; layer holds / one-shots
-  osl    (one-shot 65535 (layer-while-held num))         ;; OSL(_NUM)
-  ;; T straight after REP stays a plain tap (QMK repeat-guard); input-history
-  ;; recency 2 = previous input, 1 is this press. x is the physical REP key.
-  ltnav  (switch ((input-history real x 2)) t break
-                 () (tap-hold 0 175 t (layer-while-held nav)) break) ;; LT(_NAV, KC_T)
-  symspc (tap-hold 0 175 spc (layer-while-held sym))   ;; LT(_SYM, KC_SPC)
+  osl    (one-shot 3000 (layer-while-held num))          ;; OSL(_NUM)
+  ;; require-prior-idle: within that time after another key, T and Space are plain
+  ;; taps, so a slow press mid-word cannot open a layer and lose the letter. Real
+  ;; limits are ~20ms lower, because keys used in chords are held back first.
+  ltnav  (tap-hold 0 175 t (layer-while-held nav) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
+  symspc (tap-hold 0 200 spc (layer-while-held sym) (require-prior-idle 120)) ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
   ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
   ;; Cmd tap opens the launcher (Vorssaint command bar = Opt+Space); hold stays Cmd
   cmdl   (tap-hold-press 0 175 A-spc lmet)
   ;; NAV home-row mods (QMK OSM): tap Cmd under NAV, release T, tap a
   ;; letter -> Cmd+letter; held they act as normal mods (shift-select).
-  osalt  (one-shot-press-pcancel 65535 lalt)
-  ossft  (one-shot-press-pcancel 65535 lsft)
-  osctl  (one-shot-press-pcancel 65535 lctl)
-  osmet  (one-shot-press-pcancel 65535 lmet)
+  osalt  (one-shot-press-pcancel 3000 lalt)
+  ossft  (one-shot-press-pcancel 3000 lsft)
+  osctl  (one-shot-press-pcancel 3000 lctl)
+  osmet  (one-shot-press-pcancel 3000 lmet)
   smous  (switch ((or lalt ralt lmet lctl rctl)) spc break
-                 () (one-shot 65535 lsft) break)         ;; OSM(MOD_LSFT)
+                 () (one-shot-press-pcancel 8000 lsft) break) ;; OSM(MOD_LSFT), tap again cancels
 
   ;; thumb row
   ;; HOLD_ON_OTHER_KEY_PRESS for the arrow mod-taps (fast Alt+M rolls)
@@ -124,12 +134,16 @@
                   () (caps-word-toggle 5000) break)
   ;; Right Cmd (easy right-thumb key): tap = Neru hints (click by label), hold = WIN layer.
   win     (tap-hold-press 0 175 C-A-S-M-spc (layer-while-held win))
+  ;; Tab thumb held = WIN too, so workspaces work while the right hand is on the mouse.
+  ;; Plain Tab with Cmd or Shift, so Cmd+Tab and Shift+Tab never wait.
+  tabw    (switch ((or lmet lsft)) tab break
+                  () (tap-hold-press 0 175 tab (layer-while-held win)) break)
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
   unstd   (switch ((input real lsft)) (layer-switch base) break () rsft break)
   ;; NAV actions send Hyper+key; Rift/Neru bind them, not the keyboard.
-  oshyp   (one-shot-press-pcancel 65535 C-A-S-lmet)
+  oshyp   (one-shot-press-pcancel 3000 C-A-S-lmet)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
   ;; non-modal NAV scroll (3 lines per step). kanata 1.12 posts up/down with the sign
@@ -173,13 +187,8 @@
   ;; press is not in history yet), named by output keycode — NOT physical
   ;; input position. Base layer only (QMK gates adaptive to _BASE).
   am  (switch (t! adapt f l) (t! adapt v l) (t! adapt p l) () m break) ;; FM/VM/PM -> .L
-  ap  (switch (t! adapt f S-[) () p break)                    ;; FP -> F{ (as QMK codes it)
   av  (switch (t! adapt m b)                                  ;; MV -> MB
               (t! adapt p (macro bspc l v)) () v break)       ;; PV -> LV (p already typed)
-  add (switch (t! adapt d c) () d break)                      ;; DD -> DC
-  ac  (switch (t! adapt l p) () c break)                      ;; LC -> LP
-  al  (switch (t! adapt l m) () l break)                      ;; LL -> LM
-  ag  (switch (t! adapt g f) () g break)                      ;; GG -> GF
   ax  (switch (t! adapt g s) () x break)                      ;; GX -> GS
   ah  (switch (t! adapt u a) (t! adapt a u)                   ;; UH -> UA, AH -> AU
               (t! adapt e o) (t! adapt n (macro l)) () h break) ;; EH -> EO, NH -> NL
@@ -188,8 +197,8 @@
   ;; typed while h (or k) is still down ("inhale" lost its l at fast typing).
 )
 
-;; combos (combos.def), 20ms COMBO_TERM; 35ms for the rarely used q, qu/ь,
-;; PgUp, PgDn and the two three-key chords (missed at 20). Keys are physical
+;; combos (combos.def), 20ms COMBO_TERM; 35ms for the rarely used q, qu/ь
+;; and the two three-key chords (missed at 20). Keys are physical
 ;; inputs; each chord is disabled on layers where QMK remaps its keys away from the
 ;; combo's keycodes. (p [) covers both ei_enter and fnc "()"->enter.
 (defchordsv2
@@ -207,31 +216,32 @@
   (o p [) ;              35 first-release (nav sym num standard win)                       ;; aei -> ;
   (, c)   @cw            20 first-release (nav sym num standard win)              ;; caps word, sym/spc + nav/t
   (v spc) @numtog        20 first-release (nav sym standard win)                                ;; sym/spc + shift -> num toggle
-  (0 -)   pgup           35 first-release (nav sym num standard win)                       ;; / ? -> pgup
-  (- =)   pgdn           35 first-release (nav sym num standard win)                  ;; ? ' -> pgdn
-  (0 p)   (macro = S-.)  20 first-release (nav sym num standard win)                       ;; /e -> "=>"
+  (0 -)   S-ret          25 first-release (nav sym num standard win)                       ;; / ? -> Shift+Enter, one row above Enter
 )
 
 (deflayer base
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   grv  XX
-  @osl   j    f    @am  @ap  @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
-  bspc   r    s    n    @add w    XX   XX    @fcomm a   e      i      @ah    @fcoln
-  @ax    @ag  @al  @ac  b    XX   XX   XX   @fmins u   o    y      @ak    @std
-  XX @rep  @ltnav @symspc tab @smous XX @ctlleft @symspc @win XX
+  @osl   j    f    @am  p    @av  XX   @scrn  @fdot  @fslsh @fques '       @funds
+  bspc   r    s    n    d    w    XX   XX    @fcomm a   e      i      @ah    @fcoln
+  @ax    g    l    c    b    XX   XX   XX   @fmins u   o    y      @ak    @std
+  XX @rep  @ltnav @symspc @tabw @smous XX @ctlleft @symspc @win XX
   @cmdl
   XX   XX   XX   XX   @altrght
 )
 
 ;; NAV left hand: 2 undo, 3/4 previous/next tab, 5 clipboard, 6 redo;
-;;   caps right click, a back, s Opt+Right, d forward.  Right top row 9 0 - = scroll.
+;;   tab-position word delete (repeats), caps right click, a back, s Opt+Right, d forward.
+;;   Enter on both hands: f (right hand on the mouse) and k (after an arrow). Their
+;;   letters (B, -) never follow T, so a slow "to" cannot send a message.
+;;   Right top row 9 0 - = scroll.
 (deflayer nav
   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
   XX   XX
   XX     M-z  C-S-tab C-tab @clip M-S-z XX XX @mwl @mwd @mwu   @mwr    XX
-  del    @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
-  mrtp   M-[  A-rght M-] XX XX  XX   XX   XX C-A-S-M-w M-spc XX XX XX
-  XX rpt  @ltnav XX tab @smous XX XX XX XX XX
+  A-bspc @osalt @ossft @osctl @osmet @oshyp XX  XX    home left  down   up     rght   end
+  mrtp   M-[  A-rght M-] ret XX XX   XX   ret XX M-spc XX XX XX
+  XX @rep @ltnav XX tab @smous XX XX XX XX XX
   XX
   XX   XX   XX   XX   XX
 )
@@ -242,7 +252,7 @@
   XX     XX   XX   XX   XX   XX   XX   XX     XX     S-=    XX     XX      XX
   bspc   6    4    0    2    XX   XX   XX     XX     3      1      5       7      XX
   XX     XX   XX   8    XX   XX   XX   XX     XX     9      XX     XX      XX     XX
-  XX rpt  bspc spc tab XX XX .    spc - XX
+  XX @rep bspc spc tab XX XX .    spc - XX
   XX
   XX   XX   XX   XX   XX
 )
@@ -258,8 +268,8 @@
   XX   XX   XX   XX   XX
 )
 
-;; WIN layer: hold Right Cmd or thumb n (right thumb), left thumb helps. Same fingers as NAV, but for windows.
-;;   esc      = lock screen (deliberate two-hand chord; thumb n is no longer Lock)
+;; WIN layer: hold the hints thumb (.) or the Tab thumb (b). Same fingers as NAV, but for windows.
+;;   esc      = lock screen          g = Cmd+W (close tab)
 ;;   2 3 4 5  = Cmd+1..4 (jump to thread/tab 1..4)      6 = move workspace to next monitor
 ;;   q w e r = workspace 1 2 3 4 (+ Shift = move)   t = next monitor (Hyper+n; + Shift -> Hyper+p)
 ;;   o p [ ]  (arrows)         = move window left down up right (swap order)
@@ -275,16 +285,16 @@
   XX   XX
   XX   M-1  M-2  M-3  M-4  @monmov XX   XX   XX   XX   XX   XX   XX
   XX   A-1  A-2  A-3  A-4  @montog XX   XX   C-A--  C-A-S-left C-A-S-down C-A-S-up C-A-S-rght C-A-=
-  C-A-r C-A-t C-A-f C-A-a C-tab XX XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
+  C-A-r C-A-t C-A-f C-A-a C-tab M-w XX C-A-S-M-g C-A-S-M-s C-A-S-M-c C-A-S-M-b C-A-S-M-v C-A-S-M-m XX
   C-A-d C-A-k C-A-j A-tab XX @ossft XX XX XX XX XX
   XX
   XX   XX   XX   XX   XX
 )
 
-;; Plain QWERTY with the Mac's F-row legends (F3-F6 have no kanata 1.12 names).
+;; Plain QWERTY with the Mac's F-row legends.
 ;; No chords, tap-holds or one-shots, so held keys behave in games.
 (deflayer standard
-  esc  brdn brup f3   f4   f5   f6   prev pp   next mute vold volu
+  esc  brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
   grv  nubs
   1    2    3    4    5    6    7    8    9    0    -    =    bspc
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    ret
