@@ -23,15 +23,16 @@ const EN = { Digit2: 'j', Digit3: 'f', Digit4: 'm', Digit5: 'p', Digit6: 'v', Ke
 const CY = Object.fromEntries([...'абвгдеийклмнопрстуфхчшҳқз'].map((c, i) => ['a b v g d e i y k l m n o p r s t u f x c w h j \''.split(' ')[i], c]).concat([['/', 'я']]))
 const REP = { и: 'ӣ', у: 'ӯ', г: 'ғ', з: 'ж', е: 'ё', ш: 'щ', т: 'ц', ч: 'ҷ', я: 'ю' }
 const CHORDS = { Enter: ['KeyP', 'BracketLeft', 'E + I'], 'word delete': ['KeyO', 'KeyP', 'A + E'], Esc: ['KeyW', 'KeyE', 'S + N'], language: ['KeyW', 'KeyR', 'S + D'], paste: ['KeyS', 'KeyD', 'L + C'], copy: ['KeyA', 'KeyS', 'G + L'], 'Shift+Enter': ['Digit0', 'Minus', '/ + ?'] }
-const HOLDS = { down: ['KeyC', 'KeyP', 'Hold T (left thumb) and press Down'], paren: ['KeyV', 'KeyP', 'Hold Space (left thumb) and press )'] }
+const HOLDS = { down: ['KeyC', 'KeyP', 'Hold T (left thumb) and press Down'], paren: ['KeyV', 'KeyP', 'Hold Space (left thumb) and press )'], 'right WIN': ['Period', 'KeyW', 'Hold the hints thumb (right) and press S, for workspace 2'], 'left WIN': ['KeyB', 'KeyW', 'Hold the Tab thumb (left) and press S, for workspace 2'] }
+// No х (Caps Lock is a plain Caps Lock on the standard layer) and no ъ (it needs a chord).
 const TEXT = [
   ['en', 'the team wants to test the new thing today and that is the best time to talk about it'],
-  ['tj', 'ман имрӯз ба бозор рафтам ва нон харидам'],
+  ['tj', 'ман имрӯз ба бозор рафтам ва нон гирифтам'],
   ['en', 'it took a little time but what should we do with the rest of the list'],
-  ['tj', 'ту кай ба хона меоӣ, мо туро интизорем'],
-  ['tj', 'таътил дар тобистон сар мешавад ва дар ин ҷо ҳаво хеле хуб аст'],
+  ['tj', 'ту кай меоӣ, мо туро дар ин ҷо интизорем'],
+  ['tj', 'тобистон дар ин кӯча ҳаво гарм аст ва мо ҳар рӯз ба кор меравем'],
 ]
-const steps = [{ kind: 'start', ask: 'Hold Left Shift and press Right Shift to switch to the standard layer. Then tap T with your left thumb.' }]
+const steps = [{ kind: 'start', ask: 'Hold Left Shift and press Right Shift to switch to the standard layer. Then tap T with your left thumb. Press Esc at any time to stop early.' }]
 const names = Object.keys(CHORDS)
 for (let r = 0; r < 12; r++) for (let i = 0; i < names.length; i++) {
   const name = names[(i * 3 + r) % names.length]
@@ -40,7 +41,7 @@ for (let r = 0; r < 12; r++) for (let i = 0; i < names.length; i++) {
 for (const [lang, text] of TEXT) steps.push({ kind: 'text', lang, text, ask: `Type at your normal speed, ignore mistakes: ${text}` })
 for (let r = 0; r < 12; r++) for (const name in HOLDS) steps.push({ kind: 'hold', name, ask: HOLDS[name][2] })
 
-const out = { chords: {}, holds: {}, keys: [] } // keys: [lang, thumb key or "letter", ms since previous press, ms held, ms until next press]
+let out = { chords: {}, holds: {}, keys: [] } // keys: [lang, thumb key or "letter", ms since previous press, ms held, ms until next press]
 let at = 0, down = {}, typed = '', prevDown = 0, last = null
 const push = (o, k, v) => (o[k] ??= []).push(Math.round(v * 10) / 10)
 function show() {
@@ -48,10 +49,12 @@ function show() {
   down = {}; typed = ''; prevDown = 0; last = null; $('typed').textContent = ''
   if (at < steps.length) $('ask').textContent = steps[at].ask; else finish()
 }
-const next = () => { at++; setTimeout(show, 250); busy = true; setTimeout(() => busy = false, 260) }
+const next = () => { at++; localStorage.kanataTiming = JSON.stringify({ left: steps.length - at, out }); setTimeout(show, 250); busy = true; setTimeout(() => busy = false, 260) }
 let busy = false
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || at >= steps.length) return
+  if (e.code === 'Escape') { at = steps.length; show(); return }
+  if (e.code === 'Tab' && steps[at].kind !== 'text') return
   e.preventDefault()
   if (e.repeat || busy) return
   const s = steps[at], t = e.timeStamp
@@ -86,6 +89,7 @@ addEventListener('keyup', e => {
 })
 const q = (a, p) => [...a].sort((x, y) => x - y)[Math.floor(p * (a.length - 1))]
 function finish() {
+  delete localStorage.kanataTiming
   $('ask').textContent = 'Done. Hold Left Shift and press Right Shift to go back to your layout.'
   const lines = Object.entries(out.chords).map(([k, v]) => { const a = v.map(Math.abs); return `${k.padEnd(12)} gap: half within ${q(a, .5)} ms, 90% within ${q(a, .9)} ms` })
   for (const k of ['t', 'space']) { const h = out.keys.filter(r => r[1] === k && r[3]).map(r => r[3]); if (h.length) lines.push(`${k.padEnd(12)} tap: half under ${q(h, .5)} ms, 95% under ${q(h, .95)} ms`) }
@@ -93,5 +97,7 @@ function finish() {
   $('sum').textContent = lines.join('\n'); $('json').value = JSON.stringify(out); $('done').hidden = false
 }
 $('copy').onclick = () => { $('json').select(); document.execCommand('copy') }
+// A reload continues where it stopped, after the layer check.
+if (localStorage.kanataTiming) { const s = JSON.parse(localStorage.kanataTiming); out = s.out; steps.splice(1, steps.length - s.left - 1) }
 show()
 </script>

@@ -72,7 +72,7 @@ const key_override_t *key_overrides[] = {
 _Static_assert(_BASE == 0 && _CYR == 1 && _NAV == 2 && _NUM == 3 && _SYM == 4 && _WIN == 5, "Update display.c");
 
 // Same windows as the laptop: longer where rolls rarely hit the pair, shorter where they often do.
-// Names come from combos.def. Kanata equivalents: (2 3) (3 4) (a s d) (o p [).
+// Names come from combos.def. Kanata equivalents: (2 3) (3 4) (a s d) (o p [) (w r); (, c) (v spc); (e r).
 uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
     switch (combo_index) {
         case jf_q:

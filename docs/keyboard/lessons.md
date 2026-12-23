@@ -35,20 +35,22 @@ Sources: Jonas Hietala's full T-34 series and firmware, about 35 other first-per
 | T held for NAV | 190 ms, and never within 135 ms of another key | 200 ms saves a few letters but makes arrows slower to reach. A guard of 180 ms blocks a third of the arrows pressed straight after a word |
 | Space held for symbols | 210 ms, and never within 150 ms of another key | 225 ms misses more brackets than it saves letters |
 | Keys that end the wait | Keys with no job on that layer | Adding rarely used symbols or H (Right arrow) to the list loses more than it saves |
-| Tab thumb held for WIN | 175 ms, guard 90 ms | Workspace keys pressed right after typing were missed |
-| Enter, Shift+Enter, Esc, word delete, copy, paste, Z | 30 ms chord window | Lowest total of missed and accidental chords for the frequent ones, whether fingers land 8, 12 or 16 ms apart |
+| Tab thumb held for WIN | 175 ms, guard 120 ms | A shorter guard switches workspace when Tab is rolled into a letter mid-typing |
+| Enter, Shift+Enter, Esc, word delete, copy, paste, Z | 30 ms chord window | Better than 20 to 25 ms if two fingers land 8 ms or more apart. 35 ms is better still from about 12 ms, so measure before going wider |
 | Language | 35 ms | The chord skips a finger, so rolls rarely hit it |
-| Tab chord | 14 ms | "nd" is common. Removing the chord saves less than its misses cost |
-| Letter swaps | 300 ms, 200 ms for the H rules | Real words contain AH, EH, UH and NH |
+| Tab chord | 14 ms | "nd" is common, and Tab has its own thumb key |
+| Letter swaps | 300 ms, 200 ms for PM and the H rules | Real words contain AH, EH, UH, NH and PM |
 
 Expected slips per day in simulation (typing mistakes, missed chords and missed holds, weighted by KeyStats counts):
 
-| | Before | These settings |
+| Typing | Before | These settings |
 |---|---|---|
-| 80 wpm | 107 | 34 |
-| 60 wpm | 159 | 66 |
+| 80 wpm, keys held 103 ms | 143 | 53 |
+| 55 to 60 wpm, keys held 125 ms | 457 | 254 |
 
-The text and random timing in this table were not used for tuning. Most of the gain comes from the chord windows and assumes two fingers land about 12 ms apart. At 8 ms the chords already worked and only the typing part improves. This user's real times are not measured yet: open `bin/kanata-timing.html` in a browser (3 minutes) and tune from its result.
+Neither the text nor the random timing was used for tuning. Trust the direction, not the size: the totals depend on how long this user holds keys and how far apart two chord fingers land (12 ms assumed), and neither is measured. `bin/kanata-timing.html` measures both in 3 minutes.
+
+If keys turn out to be held about 120 ms or longer, use `tap-hold-release-keys` with 250 ms for T and Space, which opens the layer only when the next key is pressed and released inside the hold. In a slower simulation it halved the slips, and in a faster one it doubled them.
 
 ## Keyboard drops
 
@@ -64,5 +66,5 @@ Count drops per hour with `rg -I 'client closed' /var/log/karabiner/virtual_hid_
 
 - Kanata 1.13 needs the v8 virtual keyboard driver, and the installed one is 6.2. Upgrade both together. Kanata is pinned in Homebrew until then.
 - The Imperial44 needs flashing to get these changes.
-- The H swaps cost more than they save if Latin typing is mostly Tajik. Remove them if so.
+- The H swaps save about 10 awkward pairs a day, worth well under a second. In Latin Tajik they still break words such as `onho` and `mehmon`, up to 4 a day.
 - Mouse clicks. Direct keys for the few controls clicked all day would help more than better hints.

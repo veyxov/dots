@@ -8,7 +8,9 @@ static uint32_t prior_keydown = 0;
 // instead of `key`. If `first` is set, the already typed `prior` is
 // backspaced and replaced by `first` (as on the laptop and in Hands Down).
 // No rewrite after a letter in `not_after`, where the typed pair is the likely
-// one: muhammad, yeah, rahmat, behind. H also gets the shorter ADAPTIVE_TERM_H.
+// one: npm, yeah, rahmat, behind. These pairs also get the shorter
+// ADAPTIVE_TERM_GUARDED. H is also never rewritten after a Backspace, where the
+// letter before the pair is unknown.
 #define L(kc) (1UL << ((kc) - KC_A))
 typedef struct {
     uint16_t prior, key, first, second;
@@ -17,10 +19,9 @@ typedef struct {
 
 static const adaptive_pair_t adaptive_pairs[] = {
     {KC_F, KC_M, KC_NO, KC_L},          // FM -> FL
-    {KC_V, KC_M, KC_NO, KC_L},          // VM -> VL
     {KC_M, KC_V, KC_NO, KC_B},          // MV -> MB
     {KC_P, KC_V, KC_L, KC_V},           // PV -> LV
-    {KC_P, KC_M, KC_NO, KC_L},          // PM -> PL
+    {KC_P, KC_M, KC_NO, KC_L, L(KC_N) | L(KC_W)}, // PM -> PL
     {KC_G, KC_X, KC_NO, KC_S},          // GX -> GS
     {KC_U, KC_H, KC_NO, KC_A,           // UH -> UA
      L(KC_B) | L(KC_H) | L(KC_J) | L(KC_K) | L(KC_M) | L(KC_R) | L(KC_Z)},
@@ -46,12 +47,13 @@ bool process_adaptive_user(uint16_t keycode, const keyrecord_t *record) {
     const adaptive_pair_t *match = NULL;
     const uint32_t before = before_prior >= KC_A && before_prior <= KC_Z ? 1UL << (before_prior - KC_A) : 0;
     // No pairs across Ctrl/Alt/Cmd shortcuts; Shift is allowed.
-    if (!(mods & MOD_MASK_CAG) && timer_elapsed32(prior_keydown) < (keycode == KC_H ? ADAPTIVE_TERM_H : ADAPTIVE_TERM)) {
+    if (!(mods & MOD_MASK_CAG) && timer_elapsed32(prior_keydown) < ADAPTIVE_TERM) {
         for (uint8_t i = 0; i < ARRAY_SIZE(adaptive_pairs); i++) {
-            if (adaptive_pairs[i].prior == prior_keycode && adaptive_pairs[i].key == keycode && !(adaptive_pairs[i].not_after & before)) {
-                match = &adaptive_pairs[i];
-                break;
-            }
+            const adaptive_pair_t *pair = &adaptive_pairs[i];
+            if (pair->prior != prior_keycode || pair->key != keycode) continue;
+            if (pair->not_after && (pair->not_after & before || (keycode == KC_H && before_prior == KC_BSPC) || timer_elapsed32(prior_keydown) >= ADAPTIVE_TERM_GUARDED)) break;
+            match = pair;
+            break;
         }
     }
 

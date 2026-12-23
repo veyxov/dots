@@ -35,6 +35,7 @@ class Veyxov : public TestFixture {
     KeymapKey numword = key(NUMWORD), one = key(KC_X, KC_1);
     KeymapKey slash = key(KC_SLSH), ques = key(S(KC_SLSH));
     KeymapKey b = key(KC_B, KC_TRNS, KC_ENT);
+    KeymapKey m = key(KC_M), bspc = key(KC_BSPC);
 
     void SetUp() override {
         set_single_default_layer(_BASE);
@@ -137,6 +138,31 @@ TEST_F(Veyxov, adaptive_keeps_h_after_likely_letters) {
     EXPECT_EMPTY_REPORT(driver);
     EXPECT_TAPS(driver, KC_A, KC_U);
     tap_keys(c, a, h);
+    VERIFY_AND_CLEAR(driver);
+}
+
+TEST_F(Veyxov, adaptive_keeps_npm_and_pairs_after_backspace) {
+    TestDriver driver;
+    InSequence seq;
+    EXPECT_REPORT(driver, (KC_N));
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_P, KC_M);
+    tap_keys(n, p, m);
+    VERIFY_AND_CLEAR(driver);
+    EXPECT_REPORT(driver, (KC_BSPC));
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_A, KC_H);
+    tap_keys(bspc, a, h);
+    VERIFY_AND_CLEAR(driver);
+    EXPECT_REPORT(driver, (KC_C));
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_P, KC_L);
+    tap_keys(c, p, m);
+    VERIFY_AND_CLEAR(driver);
+    EXPECT_REPORT(driver, (KC_BSPC));
+    EXPECT_EMPTY_REPORT(driver);
+    EXPECT_TAPS(driver, KC_P, KC_L);
+    tap_keys(bspc, p, m);
     VERIFY_AND_CLEAR(driver);
 }
 

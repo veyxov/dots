@@ -114,8 +114,9 @@
   ;; require-prior-idle: within that time after another key, T and Space are plain
   ;; taps, so a slow press mid-word cannot open a layer and lose the letter. Real
   ;; limits are ~20ms lower, because keys used in chords are held back first.
-  ;; The listed keys do nothing useful on that layer (f and k are the exception: B or -
-  ;; rolled after a slow T must not press Enter), so pressing one early means a letter.
+  ;; The listed keys do nothing on that layer, so pressing one early means a letter. Three
+  ;; do something but still count as letters when early: f and k on NAV (B or - after a slow
+  ;; T must not press Enter), ; on NAV (Cmd+Space) and ' on SYM ({).
   ltnav  (tap-hold-tap-keys 0 190 t (layer-while-held nav) (v , . l ' ; k f) (require-prior-idle 135))   ;; LT(_NAV, KC_T)
   symspc (tap-hold-tap-keys 0 210 spc (layer-while-held sym) (1 6 f ' c \ k ret) (require-prior-idle 150)) ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
@@ -146,7 +147,7 @@
   ;; Tab thumb held = WIN too, so workspaces work while the right hand is on the mouse.
   ;; Plain Tab with Cmd or Shift, so Cmd+Tab and Shift+Tab never wait.
   tabw    (switch ((or lmet lsft)) tab break
-                  () (tap-hold-press 0 175 tab (layer-while-held win) (require-prior-idle 90)) break)
+                  () (tap-hold-press 0 175 tab (layer-while-held win) (require-prior-idle 120)) break)
   scrn    C-A-M-4                                        ;; Vorssaint screenshot
   ;; Left Shift + Right Shift: base <-> standard
   std     (switch ((input real lsft)) (layer-switch standard) break () XX break)
@@ -193,16 +194,17 @@
   ;; kanata's OUTPUT history: recency 1 = previous emitted key (the current
   ;; press is not in history yet), named by output keycode — NOT physical
   ;; input position. Base layer only (QMK gates adaptive to _BASE).
-  am  (switch (t! adapt f l) (t! adapt v l) (t! adapt p l) () m break) ;; FM/VM/PM -> .L
+  am  (switch (t! adapt f l) (t! adapt-not p l (or (key-history n 2) (key-history w 2))) () m break) ;; FM/PM -> .L, but npm and wpm stay
   av  (switch (t! adapt m b)                                  ;; MV -> MB
               (t! adapt p (macro bspc l v)) () v break)       ;; PV -> LV (p already typed)
   ax  (switch (t! adapt g s) () x break)                      ;; GX -> GS
-  ;; UH -> UA, AH -> AU, EH -> EO, NH -> NL, but muhammad, yeah, rahmat, behind stay
+  ;; UH -> UA, AH -> AU, EH -> EO, NH -> NL, but muhammad, yeah, rahmat, behind stay,
+  ;; and so does a pair typed after a Backspace, where the real letter before it is unknown
   ah  (switch
-        (t! adapt-not u a (or (key-history b 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history r 2) (key-history z 2)))
-        (t! adapt-not a u (or (key-history b 2) (key-history d 2) (key-history e 2) (key-history g 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history n 2) (key-history p 2) (key-history q 2) (key-history r 2) (key-history s 2) (key-history t 2) (key-history u 2) (key-history y 2) (key-history z 2)))
-        (t! adapt-not e o (or (key-history b 2) (key-history f 2) (key-history h 2) (key-history j 2) (key-history l 2) (key-history s 2) (key-history t 2) (key-history w 2) (key-history z 2)))
-        (t! adapt-not n (macro l) (or (key-history a 2) (key-history i 2)))
+        (t! adapt-not u a (or (key-history bspc 2) (key-history b 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history r 2) (key-history z 2)))
+        (t! adapt-not a u (or (key-history bspc 2) (key-history b 2) (key-history d 2) (key-history e 2) (key-history g 2) (key-history h 2) (key-history j 2) (key-history k 2) (key-history m 2) (key-history n 2) (key-history p 2) (key-history q 2) (key-history r 2) (key-history s 2) (key-history t 2) (key-history u 2) (key-history y 2) (key-history z 2)))
+        (t! adapt-not e o (or (key-history bspc 2) (key-history b 2) (key-history f 2) (key-history h 2) (key-history j 2) (key-history l 2) (key-history s 2) (key-history t 2) (key-history w 2) (key-history z 2)))
+        (t! adapt-not n (macro l) (or (key-history bspc 2) (key-history a 2) (key-history i 2)))
         () h break)
   ak  (switch (t! adapt y (macro i)) () k break)              ;; YK -> YI
   ;; NL/YI are sent as taps: a held output l (or i) would swallow the next real l
