@@ -89,6 +89,7 @@ CASES = [
     ("Shift+Tab slow", "S-Tab", "d:spc t:250 d:b t:200 u:b t:90 u:spc t:100 "),
     ("Tab right after typing, rolled into a letter", "A Tab S", tap("o", 60, 20) + "d:b t:80 d:w t:20 u:b t:40 u:w t:200"),
     ("slow T then minus does not send", "T Minus", "t:600 d:c t:150 d:k t:40 u:c t:40 u:k t:200"),
+    ("slow T then B does not send", "T B", "t:600 d:c t:150 d:f t:40 u:c t:40 u:f t:200"),
     ("S+Enter at the chord edge, once", "S-Enter", "d:0 t:24 d:- t:60 u:0 t:20 u:- t:200"),
     ("NAV zoom", "M-Minus M-Equal", hold("c", tap("i") + tap("ret"))),
     ("quick b+w", "A-Kb2", "t:300 d:b t:60 d:w t:60 u:w t:30 u:b t:100 "),

@@ -107,9 +107,9 @@
   ;; require-prior-idle: within that time after another key, T and Space are plain
   ;; taps, so a slow press mid-word cannot open a layer and lose the letter. Real
   ;; limits are ~20ms lower, because keys used in chords are held back first.
-  ;; The listed keys do nothing useful on that layer (k is the exception: - rolled
-  ;; after a slow T must not press Enter), so pressing one early means a letter.
-  ltnav  (tap-hold-tap-keys 0 175 t (layer-while-held nav) (v , . l ' ; k) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
+  ;; The listed keys do nothing useful on that layer (f and k are the exception: B or -
+  ;; rolled after a slow T must not press Enter), so pressing one early means a letter.
+  ltnav  (tap-hold-tap-keys 0 175 t (layer-while-held nav) (v , . l ' ; k f) (require-prior-idle 120))   ;; LT(_NAV, KC_T)
   symspc (tap-hold-tap-keys 0 200 spc (layer-while-held sym) (6 f ' c) (require-prior-idle 120)) ;; LT(_SYM, KC_SPC)
   ;; Spacebar is one-shot Shift, but a real Space when any other mod is held
   ;; (Opt+Space launcher, Cmd+Space, Ctrl+Space).
