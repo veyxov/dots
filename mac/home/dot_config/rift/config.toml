@@ -120,11 +120,10 @@ app_rules = [
 "Alt + Shift + 4" = { move_window_to_workspace = 3 }
 "Alt + Tab" = "switch_to_last_workspace"
 
-"Alt + H" = { move_focus = "left" }
+# No Alt + H / Alt + Shift + H: Kanata types ъ / Ъ with them.
 "Alt + J" = { move_focus = "down" }
 "Alt + K" = { move_focus = "up" }
 "Alt + L" = { move_focus = "right" }
-"Alt + Shift + H" = { move_node = "left" }
 "Alt + Shift + J" = { move_node = "down" }
 "Alt + Shift + K" = { move_node = "up" }
 "Alt + Shift + L" = { move_node = "right" }

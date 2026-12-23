@@ -6,6 +6,7 @@ import IOKit.hid
 import Network
 
 var conn: NWConnection?
+var sent: Bool?  // last state kanata got; nil = resend
 
 func cyrillic() -> Bool {
     let src = TISCopyCurrentKeyboardInputSource().takeRetainedValue()
@@ -13,15 +14,22 @@ func cyrillic() -> Bool {
     return id.contains("Tajik")
 }
 
+// Send changes only: kanata 1.12 stores every repeated Press, and after 64 of them
+// it can press no key at all. Each one also cancels a waiting one-shot Shift.
 func send() {
-    let action = cyrillic() ? "Press" : "Release"
+    let on = cyrillic()
+    if on == sent { return }
+    sent = on
+    let action = on ? "Press" : "Release"
     let msg = "{\"ActOnFakeKey\":{\"name\":\"cyr\",\"action\":\"\(action)\"}}\n"
     conn?.send(content: msg.data(using: .utf8), completion: .contentProcessed { _ in })
 }
 
 // kanata broadcasts layer changes to clients; drain them so its writes never block.
+// A reload resets virtual keys, and kanata announces it here.
 func drain(_ c: NWConnection) {
-    c.receive(minimumIncompleteLength: 1, maximumLength: 65536) { _, _, done, err in
+    c.receive(minimumIncompleteLength: 1, maximumLength: 65536) { data, _, done, err in
+        if let data, String(decoding: data, as: UTF8.self).contains("ConfigFileReload") { sent = nil; send() }
         if done || err != nil { c.cancel(); return }
         drain(c)
     }
@@ -31,7 +39,7 @@ func connect() {
     let c = NWConnection(host: "127.0.0.1", port: 5829, using: .tcp)
     c.stateUpdateHandler = { state in
         switch state {
-        case .ready: send(); drain(c)
+        case .ready: sent = nil; send(); drain(c)
         case .failed, .cancelled, .waiting:
             c.cancel()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if conn === c { connect() } }
@@ -63,7 +71,7 @@ IOHIDManagerOpen(hid, IOOptionBits(kIOHIDOptionsTypeNone))
 DistributedNotificationCenter.default().addObserver(
     forName: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
     object: nil, queue: .main) { _ in send(); sendBoard() }
-// A kanata reload resets virtual keys; resend periodically.
+// Catches a missed notification; send() skips unchanged states.
 Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { _ in send() }
 connect()
 RunLoop.main.run()
