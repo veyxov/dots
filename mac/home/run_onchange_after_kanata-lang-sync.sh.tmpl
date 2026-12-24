@@ -5,5 +5,6 @@ set -e
 mkdir -p "$HOME/.local/bin"
 swiftc -O "$HOME/.config/kanata/lang-sync.swift" -o "$HOME/.local/bin/kanata-lang-sync"
 plist="$HOME/Library/LaunchAgents/com.veyxov.kanata-lang-sync.plist"
-launchctl bootout "gui/$(id -u)" "$plist" 2>/dev/null || true
+# --wait: bootstrap fails while the old job is still shutting down
+launchctl bootout --wait "gui/$(id -u)/com.veyxov.kanata-lang-sync" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$plist"

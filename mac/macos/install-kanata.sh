@@ -32,6 +32,7 @@ fi
 sudo launchctl enable system/dev.kanata.kanata
 for label in "$VHID" dev.kanata.kanata dev.kanata.watchdog; do
   sudo install -m 644 -o root -g wheel "$SCRIPT_DIR/launchdaemons/$label.plist" "$DAEMONS/$label.plist"
-  sudo launchctl bootout "system/$label" 2>/dev/null || true
+  # --wait: bootstrap fails while the old job is still shutting down
+  sudo launchctl bootout --wait "system/$label" 2>/dev/null || true
   sudo launchctl bootstrap system "$DAEMONS/$label.plist"
 done
