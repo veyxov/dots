@@ -68,6 +68,11 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I /Users/shekhovismoil/.agents/hooks/git-guard.py",
+            "timeout": 10
           }
         ]
       },
@@ -125,7 +130,9 @@
     "csharp-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "i-have-adhd@i-have-adhd": true,
-    "ast-grep@ast-grep-marketplace": true
+    "ast-grep@ast-grep-marketplace": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "egm@egm": true
   },
   "extraKnownMarketplaces": {
     "i-have-adhd": {
@@ -138,6 +145,12 @@
       "source": {
         "source": "github",
         "repo": "ast-grep/agent-skill"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
       }
     }
   },
