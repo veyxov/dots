@@ -47,7 +47,7 @@ configuration. Neovim's configuration is maintained in a separate repository.
 brew bundle --file mac/Brewfile       # macOS packages
 ./install.sh                         # select the OS source and apply dotfiles
 ya pkg install                        # yazi plugins and flavors from package.toml
-brew services start colima            # Docker engine VM at login (vz, virtiofs, Rosetta; see below)
+open -a OrbStack                      # Docker engine, finish its setup once
 
 chezmoi diff
 chezmoi apply
@@ -59,9 +59,9 @@ fresh machine. The root `.chezmoiroot` points at `mac/home`, so a config with
 
 Edit the source tree for the target OS, review `chezmoi diff`, then apply.
 
-Docker runs in Colima. Create the VM once with
-`colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 3 --disk 80`;
-`brew services start colima` then reuses that config at every login.
+Docker runs in OrbStack, which starts at login and sets its own Docker context.
+Keep its memory limit low (`orb config show`): memory shortage drops the keyboard,
+see [`lessons.md`](docs/keyboard/lessons.md).
 
 ## Maintenance and discoveries
 
