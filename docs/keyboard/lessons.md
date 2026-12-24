@@ -62,7 +62,7 @@ Count drops per hour with `rg -I 'client closed' /var/log/karabiner/virtual_hid_
 
 ## Still open
 
-- Kanata 1.13 and the virtual keyboard driver 8.0.0 belong together. Kanata stays pinned in Homebrew so that `update.sh` cannot move one without the other.
+- Kanata 1.13 and the virtual keyboard driver 8.0.0 belong together. Kanata stays pinned in Homebrew so that `update.sh` cannot move one without the other. macOS ties the permissions to the versioned Homebrew path, so after every Kanata upgrade add the new `/opt/homebrew/Cellar/kanata/<version>/bin/kanata` under Input Monitoring and Accessibility again.
 - The Imperial44 needs flashing to get these changes.
 - The H swaps cost more than they save if Latin typing is mostly Tajik. Remove them if so.
 - Mouse clicks. Direct keys for the few controls clicked all day would help more than better hints.
