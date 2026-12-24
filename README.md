@@ -60,7 +60,7 @@ fresh machine. The root `.chezmoiroot` points at `mac/home`, so a config with
 Edit the source tree for the target OS, review `chezmoi diff`, then apply.
 
 Docker runs in Colima. Create the VM once with
-`colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 8 --disk 80`;
+`colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 3 --disk 80`;
 `brew services start colima` then reuses that config at every login.
 
 ## Maintenance and discoveries
