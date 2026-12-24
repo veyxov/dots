@@ -40,7 +40,7 @@
 ```
 - `reflash.sh` symlinks this repo copy into `~/qmk_firmware/keyboards/ergohaven/imperial44`, tries to trigger the bootloader over Raw HID via `bootloader_rawhid.py`, falls back to "press the physical BOOT/RESET button" if Raw HID is unavailable, then runs `qmk flash -kb ergohaven/imperial44 -km veyxov`, which auto-detects the mounted `RPI-RP2` volume under `/Volumes/` and copies the UF2.
 - `RAW_ENABLE = yes` in the active keymap, and `raw_hid_receive()` lives in `features.c`; it recognizes the `BOOTLDR1` command and calls `reset_keyboard()`.
-- Raw HID also accepts `SETLANG0`/`SETLANG1` from a macOS input-source helper. The helper is not installed right now (see `keymaps/veyxov/README.md`).
+- Raw HID also accepts `SETLANG0`/`SETLANG1` from `kanata-lang-sync` (see `keymaps/veyxov/README.md`).
 - Bootstrap requirement: the first flash after introducing Raw HID (or after Raw HID gets removed then re-added) needs a manual bootloader entry, because the currently running firmware doesn't yet expose the Raw HID interface.
 - Compile only, never flashes: `./build.sh` (Docker, QMK tree in `~/.cache/qmk_firmware`, prints the size). Host tests: `keymaps/veyxov/tests/run.sh`.
 - For this split keyboard, flash both halves after firmware changes — physically switch the USB-C connection to the other half and re-run `./reflash.sh`.

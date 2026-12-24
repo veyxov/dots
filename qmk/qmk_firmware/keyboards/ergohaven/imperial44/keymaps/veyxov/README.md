@@ -35,8 +35,5 @@ configuration changes.
 ## macOS input-source sync
 
 The firmware accepts `SETLANG0`/`SETLANG1` over Raw HID to follow the macOS
-input source. The Swift helper and LaunchAgent that sent them are no longer in
-dots; restore them from git history
-(`mac/home/dot_local/bin/executable_qmk-input-source-sync.swift` and
-`mac/home/Library/LaunchAgents/com.shekhovismoil.qmk-input-source-sync.plist`
-as of commit `f5f63aa^`).
+input source. `kanata-lang-sync` (`mac/home/dot_config/kanata/lang-sync.swift`)
+sends them when the board connects and whenever the input source changes.
