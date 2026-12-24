@@ -38,7 +38,7 @@ MOD_KEYS = {"lmet", "rmet", "lctl", "rctl", "lalt", "ralt", "lsft", "rsft"}
 EDIT_KEYS = {"spc", "bspc", "del", "ret", "tab", "esc", "left", "rght", "up", "down",
              "home", "end", "pgup", "pgdn", "rpt"}
 # Chords that no config file names (macOS or app shortcuts).
-# Scroll names follow the screen, not kanata: 1.12 posts the sign macOS reads the other way round.
+# Scroll names follow the screen, not kanata: 1.12 and 1.13 post the sign macOS reads the other way round.
 NAMED = {"mwheel-left": "scroll ←", "mwheel-right": "scroll →", "mwheel-up": "scroll ↓", "mwheel-down": "scroll ↑"}
 
 SYSTEM = {

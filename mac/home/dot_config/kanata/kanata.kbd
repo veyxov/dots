@@ -153,7 +153,7 @@
   unstd   (switch ((input real lsft)) (layer-switch base) break () rsft break)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
-  ;; non-modal NAV scroll (3 lines per step). kanata 1.12 posts up/down with the sign
+  ;; non-modal NAV scroll (3 lines per step). kanata (1.12, 1.13) posts up/down with the sign
   ;; macOS reads the other way round, so the two are swapped here on purpose.
   mwl     (mwheel-left 40 3)
   mwd     (mwheel-up 40 3)

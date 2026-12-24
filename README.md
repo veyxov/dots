@@ -16,8 +16,8 @@ on `PATH` and the archived Linux configs call scripts through it.
   - `macos/` — manual system-level installs, never touched by chezmoi:
     - `launchdaemons/` — LaunchDaemon plists for kanata and the Karabiner
       VirtualHIDDevice daemon.
-    - `install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-      what kanata 1.12 needs) and bootstraps the driver, kanata and watchdog
+    - `install-kanata.sh` — installs the pinned DriverKit driver (8.0.0,
+      what kanata 1.13 needs) and bootstraps the driver, kanata and watchdog
       daemons. Restart kanata with `kr`.
     - `defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults; run
       manually with `./mac/macos/defaults.sh`.

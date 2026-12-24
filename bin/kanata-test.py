@@ -3,7 +3,7 @@
 
 Usage: KANATA_SIM=<path to kanata_simulated_input> bin/kanata-test.py [config.kbd]
 Homebrew does not ship the simulator. Build it from the installed version's tag:
-  git clone --depth 1 -b v1.12.0 https://github.com/jtroo/kanata && cd kanata && cargo build -p kanata-sim
+  git clone --depth 1 -b v1.13.0 https://github.com/jtroo/kanata && cd kanata && cargo build -p kanata-sim
 Keys are physical QWERTY names; expected values are what macOS receives (A Option, C Ctrl, M Cmd, S Shift).
 """
 
