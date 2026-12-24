@@ -16,8 +16,8 @@ enum custom_keycodes {
 #define ALT_RGT MT(MOD_LALT, KC_RGHT)
 #define SCRNSHT C(A(G(KC_4)))  // Vorssaint screenshot
 #define CLIP C(A(G(KC_V)))     // Vorssaint clipboard
-#define MON_TOG G(C(KC_RGHT))
-#define MON_MOV G(C(S(KC_RGHT)))
+#define MON_TOG HYPR(KC_N) // Rift: focus the other monitor
+#define MON_MOV HYPR(KC_P) // Rift: move the workspace there
 #define OS_LOCK G(C(KC_Q)) // macOS Lock Screen
 #define WIN_TAB LT(_WIN, KC_NO)  // tap Alt+Tab (features.c), hold WIN
 #define TAB_WIN LT(_WIN, KC_TAB) // tap Tab, hold WIN (right hand on the mouse)

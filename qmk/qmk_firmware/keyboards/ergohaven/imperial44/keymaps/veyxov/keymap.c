@@ -49,8 +49,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_WIN] = LAYOUT(
         OS_LOCK, G(KC_1),    G(KC_2),    G(KC_3),    G(KC_4),    MON_MOV,     XXXXXXX,       XXXXXXX,          XXXXXXX,          XXXXXXX,        XXXXXXX,          XXXXXXX,
         XXXXXXX, A(KC_1),    A(KC_2),    A(KC_3),    A(KC_4),    MON_TOG,     C(A(KC_MINS)), C(A(S(KC_LEFT))), C(A(S(KC_DOWN))), C(A(S(KC_UP))), C(A(S(KC_RGHT))), C(A(KC_EQL)),
-        G(KC_W), XXXXXXX,    HYPR(KC_T), HYPR(KC_F), HYPR(KC_A), XXXXXXX,     HYPR(KC_S),    HYPR(KC_C),       HYPR(KC_B),       HYPR(KC_V),     HYPR(KC_M),       HYPR(KC_G),
-                             HYPR(KC_K), HYPR(KC_J), _______,    A(KC_TAB),   _______,       XXXXXXX,          XXXXXXX,          XXXXXXX
+        G(KC_W), XXXXXXX,    C(A(KC_T)), C(A(KC_F)), C(A(KC_A)), XXXXXXX,     HYPR(KC_S),    HYPR(KC_C),       HYPR(KC_B),       HYPR(KC_V),     HYPR(KC_M),       HYPR(KC_G),
+                             C(A(KC_K)), C(A(KC_J)), _______,    A(KC_TAB),   _______,       XXXXXXX,          XXXXXXX,          XXXXXXX
     ),
 };
 
