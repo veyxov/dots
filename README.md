@@ -27,10 +27,11 @@ on `PATH` and the archived Linux configs call scripts through it.
   Apply it with `chezmoi -S ~/dots/archive/linux/home`.
 - `qmk/` — overlay for a `qmk_firmware` checkout. `reflash.sh` symlinks the
   keyboard into it. Keymap docs are in `keymaps/veyxov`.
-- `docs/` — `keyboard/` (keymap-drawer layout; regenerate with
-  `uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg`)
-  and [`macbook-power-research.md`](docs/macbook-power-research.md).
-- `bin/` — macOS updater (`update.sh`, see Maintenance).
+- `docs/` — [`keyboard/lessons.md`](docs/keyboard/lessons.md) (why the layout is
+  the way it is) and [`macbook-power-research.md`](docs/macbook-power-research.md).
+- `bin/` — macOS updater (`update.sh`, see Maintenance) and Kanata tools:
+  `kanata-layout.py` draws the laptop layout, `kanata-test.py` checks its
+  behaviour, `kanata-timing.html` measures chord and hold timing.
 - `install.sh` — bootstrap: clone the repo, write chezmoi's `sourceDir` for
   the current OS, run `chezmoi apply`.
 - `CLAUDE.md` — instructions for coding agents.
