@@ -1,0 +1,77 @@
+#!/bin/zsh
+# Prep the Mac for Cyberpunk, launch it via Steam, restore everything when it quits.
+#   cyberpunk          run it
+#   DRY=1 cyberpunk    only print what it would do
+set -u
+
+APPS=(
+  com.tdesktop.Telegram
+  org.mozilla.firefox
+  com.t3tools.t3code
+  bobko.aerospace                    # tiling WM fights fullscreen games
+  com.keystats.app
+  app.monitorcontrol.MonitorControl
+  com.y3owk1n.neru
+)
+AGENTS=(com.keystats.app.helper com.facet.manual-5001 com.facet.lookalikes-5000 com.veyxov.kanata-lang-sync sh.brew.colima)  # booting out colima stops its VM
+DAEMONS=(dev.kanata.kanata)
+GAME=Cyberpunk2077
+uid=$(id -u)
+quit=() stopped=() sdown=() restored=
+
+run() { if [[ -n ${DRY:-} ]]; then print "would: $*"; else "$@"; fi }
+running() { [[ $(osascript -e "application id \"$1\" is running" 2>/dev/null) == true ]] }
+
+restore() {
+  [[ -n $restored ]] && return
+  restored=1
+  for d in $sdown; do run sudo launchctl bootstrap system /Library/LaunchDaemons/$d.plist; done
+  for a in $stopped; do run launchctl bootstrap gui/$uid ~/Library/LaunchAgents/$a.plist; done
+  for id in $quit; do run open -gb $id; done
+  print "restored"
+}
+# Ctrl+C or a closed terminal still brings everything back
+trap restore EXIT
+trap 'exit 1' INT TERM HUP
+
+pmset -g ps | grep -q "AC Power" || print "warning: on battery, plug in for full GPU clocks"
+[[ $(pmset -g | awk '/powermode/{print $2}') == 2 ]] || run sudo pmset -c powermode 2
+
+scutil --nc list | awk -F'"' '/\(Connected\)/{print $2}' | while read -r vpn; do
+  run scutil --nc stop "$vpn"
+done
+
+for d in $DAEMONS; do
+  launchctl print system/$d 2>/dev/null | grep -q "state = running" && sdown+=$d
+done
+if (( $#sdown )) && [[ -z ${DRY:-} ]]; then
+  # ask for the password now and keep it fresh, so restore after hours of play doesn't stall
+  sudo -v || exit 1
+  while kill -0 $$ 2>/dev/null; do sudo -n true; sleep 60; done &!
+fi
+for d in $sdown; do run sudo launchctl bootout system/$d; done
+
+for id in $APPS; do
+  # never quit the app hosting this shell, it would kill the script
+  [[ $id == ${__CFBundleIdentifier:-} ]] && continue
+  running $id || continue
+  quit+=$id
+  # a "close all tabs?" dialog would otherwise block for 2 minutes
+  run osascript -e 'with timeout of 10 seconds' -e "quit app id \"$id\"" -e 'end timeout'
+done
+
+for a in $AGENTS; do
+  launchctl print gui/$uid/$a &>/dev/null && { stopped+=$a; run launchctl bootout gui/$uid/$a; }
+done
+
+# T3's tunnel; it dies with T3 anyway, and T3 starts a new one when it reopens
+pgrep -xq cloudflared && run pkill -x cloudflared
+
+run open steam://rungameid/1091500
+[[ -n ${DRY:-} ]] && exit
+
+# Steam may update or verify first, so give the game 5 minutes to appear
+for _ in {1..150}; do pgrep -xq $GAME && break; sleep 2; done
+pgrep -xq $GAME || { print "game never started"; exit 1; }
+print "playing, restore runs when the game quits (Ctrl+C restores now)"
+while pgrep -xq $GAME; do sleep 5; done
