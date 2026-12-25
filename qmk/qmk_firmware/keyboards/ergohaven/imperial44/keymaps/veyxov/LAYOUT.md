@@ -86,10 +86,10 @@ thumbs:     ⌃⌥K  ⌃⌥J  Sh   ⌥⇥         |     ·    ·     ·     ·
 - **`WIN_TAB`** — tap `Alt+Tab`, hold WIN (permissive hold).
 - **OLED and RGB status** — see `README.md`.
 - **`NUMWORD`** — combo `SPC/S`+`Sh` (mirror thumbs), smart NUM layer: stays active over `0-9 . - + BSPC REP`, self-deactivates on any other key (T-34 style). `OSL/N` still works for one-shot/held access.
-- **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 300ms, 200ms for the `H` pairs)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
-  - `F`+`M`→`FL`, `V`+`M`→`VL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `G`+`X`→`GS`, `U`+`H`→`UA`, `A`+`H`→`AU`, `E`+`H`→`EO`, `Y`+`K`→`YI`, `N`+`H`→`NL`.
+- **Adaptive substitutions (`adaptive.h`, `ADAPTIVE_TERM` 300ms, 200ms for `P`+`M`)** — two keys typed in quick succession on English BASE produce a third key instead, active only on the English base layer and not when any Ctrl/Alt/Gui mod is held:
+  - `F`+`M`→`FL`, `M`+`V`→`MB`, `P`+`V`→`LV`, `P`+`M`→`PL`, `G`+`X`→`GS`, `Y`+`K`→`YI`.
   - `P`+`V` types `p`, then Backspace, `l`, `v` (as on the laptop); every other pair only replaces the second key.
-  - The `H` pairs do not fire after letters where the typed pair is the likely one, so `yeah`, `rahmat`, `muhammad` and `behind` come out right.
+  - `P`+`M` does not fire after `N` or `W`, so `npm` and `wpm` come out right.
 - **Raw HID (`raw_hid_receive`)** — `"BOOTLDR1"` enters the bootloader; `"SETLANG0"` and `"SETLANG1"` set the default layer to BASE and CYR.
 
 ## Combos (`combos.def`)
@@ -120,7 +120,7 @@ thumbs:     ⌃⌥K  ⌃⌥J  Sh   ⌥⇥         |     ·    ·     ·     ·
 | Constant | Value |
 |---|---|
 | `COMBO_TERM` | 30 ms (14 to 35 ms for some chords, see Combos) |
-| `ADAPTIVE_TERM` | 300 ms (200 ms for the `H` pairs) |
+| `ADAPTIVE_TERM` | 300 ms (200 ms for `P`+`M`) |
 | `TAPPING_TERM` | 200 ms (QMK default) |
 | `FLOW_TAP_TERM` | 100 ms (`T` and Space) |
 | `ONESHOT_TIMEOUT` | 3 s |
@@ -128,4 +128,4 @@ thumbs:     ⌃⌥K  ⌃⌥J  Sh   ⌥⇥         |     ·    ·     ·     ·
 
 ## File map
 
-The laptop's Kanata config (`mac/home/dot_config/kanata/kanata.kbd`) is the reference behaviour; this keymap matches it, and the differences are noted above (board-only: NUM lock, media keys, Neru thumbs on NAV, Ctrl+REP, OLED/RGB; laptop-only: the `neru` and `game` layers, Cmd tap launcher, Right Cmd hints). See `AGENTS.md` in this keyboard's root for the full file map, build/flash workflow (`reflash.sh`), and Neovim/Rift cross-references. This file (`LAYOUT.md`) is the layout reference; `keymap.yaml` is the machine-readable source for the [keymap-drawer](https://keymap-drawer.streamlit.app) visualization.
+The laptop's Kanata config (`mac/home/dot_config/kanata/kanata.kbd`) is the reference behaviour; this keymap matches it, and the differences are noted above (board-only: NUM lock, media keys, Neru thumbs on NAV, Ctrl+REP, OLED/RGB; laptop-only: the `standard` layer, Cmd tap launcher, Right Cmd hints). Hold timing is not matched: here `T` and Space open their layer at 200 ms with a 100 ms guard after another key (laptop: 190 and 210 ms, guards 135 and 150 ms), only `B` and `-` end the wait after `T`, and the Tab thumb has no guard. See `AGENTS.md` in this keyboard's root for the full file map, build/flash workflow (`reflash.sh`), and Neovim/Rift cross-references. This file (`LAYOUT.md`) is the layout reference; `keymap.yaml` is the machine-readable source for the [keymap-drawer](https://keymap-drawer.streamlit.app) visualization.

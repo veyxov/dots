@@ -77,13 +77,7 @@ CASES = [
     ("lang chord", "C-Space", ch("w r")),
     ("num one-shot 3", "Kb3", tap("1") + tap("o")),
     ("num expires in 4s", "A", tap("1") + "t:4000 " + tap("o")),
-    ("ah->au fm->fl pm->pl gx->gs", "A U F L P L G S", "".join(tap(k, 50, 60) for k in "o ] 3 4 5 4 a caps".split())),
-    ("yeah, rahmat, behind keep the h", "Y E A H R A H M A T B E H I N D",
-     "".join(tap(k, 50, 60) for k in "' p o ] q o ] 4 o c f p ] [ e r".split())),
-    ("because, author, only still rewrite", "B E C A U S E Space A U T H O R Space O N L Y",
-     "".join(tap(k, 50, 60) for k in "f p d o ] w p v o ] c ] ; q v ; e ] '".split())),
-    ("Enter, word delete and language with fingers 28 ms apart", "Enter A-BSpace C-Space", ch("p [", 28) + ch("o p", 28) + ch("w r", 28)),
-    ("slow Space rolled into K stays text", "Space K", "t:600 d:v t:170 d:\\ t:60 u:v t:60 u:\\ t:200"),
+    ("ah stays, fm->fl pm->pl gx->gs", "A H F L P L G S", "".join(tap(k, 50, 60) for k in "o ] 3 4 5 4 a caps".split())),
     ("Shift, type T slow after pause", "T", "t:600 d:c t:120 u:c t:200"),
     ("T double", "T T", tap("c") * 2),
     ("held T + O no Enter", "M-Space", hold("c", tap(";"))),
@@ -94,9 +88,6 @@ CASES = [
     ("Cmd+Tab slow", "M-Tab", "d:lmet t:250 d:b t:200 u:b t:90 u:lmet t:100 "),
     ("Shift+Tab slow", "S-Tab", "d:spc t:250 d:b t:200 u:b t:90 u:spc t:100 "),
     ("Tab right after typing, rolled into a letter", "A Tab S", tap("o", 60, 20) + "d:b t:80 d:w t:20 u:b t:40 u:w t:200"),
-    ("slow T then minus does not send", "T Minus", "t:600 d:c t:150 d:k t:40 u:c t:40 u:k t:200"),
-    ("slow T then B does not send", "T B", "t:600 d:c t:150 d:f t:40 u:c t:40 u:f t:200"),
-    ("S+Enter at the chord edge, once", "S-Enter", "d:0 t:24 d:- t:60 u:0 t:20 u:- t:200"),
     ("NAV zoom", "M-Minus M-Equal", hold("c", tap("i") + tap("ret"))),
     ("quick b+w", "A-Kb2", "t:300 d:b t:60 d:w t:60 u:w t:30 u:b t:100 "),
     ("Cmd click, ee", "E E", "d:lmet t:300 u:lmet t:1500 " + tap("p") + tap("x")),
@@ -105,6 +96,44 @@ CASES = [
     ("num 11", "Kb1 Kb1", tap("1") + tap("p") + tap("x")),
     ("sym ( after pause", "S-Kb9", hold("v", tap("["))),
 ]
+
+# Limits: 2 ms inside gives the first result, 2 ms outside the second.
+LIMITS = [
+    ("Enter chord", 30, "Enter", "E I", lambda g: ch("p [", g)),
+    ("Shift+Enter chord", 30, "S-Enter", "Slash S-Slash", lambda g: ch("0 -", g)),
+    ("word delete chord", 30, "A-BSpace", "A E", lambda g: ch("o p", g)),
+    ("Esc chord", 30, "Escape", "S N", lambda g: ch("w e", g)),
+    ("copy chord", 30, "M-C", "G L", lambda g: ch("a s", g)),
+    ("paste chord", 30, "M-V", "L C", lambda g: ch("s d", g)),
+    ("z chord", 30, "Z", "M P", lambda g: ch("4 5", g)),
+    ("language chord", 35, "C-Space", "S D", lambda g: ch("w r", g)),
+    ("Tab chord", 14, "Tab", "N D", lambda g: ch("e r", g)),
+    # the first letter is held back by its chord, or the output is a few ms late, so the real limit differs from the setting
+    ("fm->fl", 295, "F L", "F M", lambda g: tap("3", 40, g - 40) + tap("4")),
+    ("pm->pl", 195, "P L", "P M", lambda g: tap("5", 40, g - 40) + tap("4")),
+    ("T tap", 188, "T", "", lambda g: tap("c", g)),
+    ("Space tap", 208, "Space", "", lambda g: tap("v", g)),
+    ("T guard", 113, "A T E", "A Down", lambda g: tap("o", 40, g - 40) + hold("c", tap("p", 40, 20), 260)),
+    ("Space guard", 128, "A Space E", "A S-Kb0", lambda g: tap("o", 40, g - 40) + hold("v", tap("p", 40, 20), 260)),
+    ("Tab thumb guard", 118, "A Tab S", "A A-Kb2", lambda g: tap("o", 40, g - 40) + "d:b t:80 d:w t:15 u:b t:40 u:w t:200"),
+]
+for name, limit, inside, outside, script in LIMITS:
+    CASES += [(f"{name}, {g} ms", want, "t:300 " + script(g)) for g, want in ((limit - 2, inside), (limit + 2, outside))]
+
+# A letter pressed before a slow thumb opens its layer stays a letter.
+for thumb, name, early in (("c", "T", "l:U ':Y ;:O k:Minus f:B"), ("v", "Space", "6:V f:B ':Y c:T \\:K k:Minus ret:S-SColon")):
+    for key, letter in (e.rsplit(":", 1) for e in early.split()):
+        CASES.append((f"slow {name}, then {letter}", f"{name} {letter}", f"t:600 d:{thumb} t:150 d:{key} t:80 u:{thumb} t:40 u:{key} t:300"))
+
+# Letter swaps by context; "<" is Backspace.
+KEYS = dict(zip("jfmpvrsndwgBlcbaeihuoykt <", "2 3 4 5 6 q w e r t a - s d f o p [ ] l ; ' \\ c v tab".split()))
+for typed, want in [w.split(">") for w in "npm>npm wpm>wpm vm>vm yeah>yeah onho>onho mehmon>mehmon suhbat>suhbat inhale>inhale because>because x<pm>x<pl gx>gs yk>yi mv>mb".split()]:
+    keys = {**KEYS, "x": "caps"}
+    script, last = "", ""
+    for c in typed:
+        script += tap("x" if c == last else keys[c], 50, 60)
+        last = c
+    CASES.append((f"typed {typed}", " ".join("BSpace" if c == "<" else c.upper() for c in want), "t:300 " + script))
 
 bad = 0
 for name, want, script in CASES:
