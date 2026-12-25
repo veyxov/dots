@@ -65,12 +65,12 @@ thumbs:     ·     ·     ·     ·          |     ·   ✦S  ✦Spc  ✦C
 ```
 left: Lock  ⌘1   ⌘2   ⌘3   ⌘4  MonMov |  right:  ·     ·     ·     ·     ·     ·
         ·   ⌥1   ⌥2   ⌥3   ⌥4  MonTog |        Shrink Mv←   Mv↓   Mv↑   Mv→  Grow
-       ⌘W    ·   ✦T   ✦F   ✦A    ·    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
-thumbs:     ✦K   ✦J   Sh   ⌥⇥         |     ·    ·     ·     ·
+       ⌘W    ·   ⌃⌥T  ⌃⌥F  ⌃⌥A   ·    |          ✦S   ✦C    ✦B    ✦V    ✦M   ✦G
+thumbs:     ⌃⌥K  ⌃⌥J  Sh   ⌥⇥         |     ·    ·     ·     ·
 ```
-- `⌘W` closes the tab (WIN+g on the laptop); `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus / move window to the other monitor (`Cmd+Ctrl+→`, plus Shift to move).
+- `⌘W` closes the tab (WIN+g on the laptop); `⌘1..4` jump to tab/thread 1–4; `⌥1..4` workspaces (one-shot Shift first = move the window there); `MonTog`/`MonMov` = focus the other monitor / move the workspace there (`✦N` / `✦P`).
 - `Mv` = move window (`Ctrl+Alt+Shift+arrow`); `Shrink`/`Grow` = `Ctrl+Alt+-` / `Ctrl+Alt+=`.
-- Rift: `✦T` float/tile, `✦F` fullscreen, `✦A` center column, `✦K`/`✦J` previous/next window. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
+- Rift (`⌃⌥` = `Ctrl+Alt`): `⌃⌥T` float/tile, `⌃⌥F` fullscreen, `⌃⌥A` center column, `⌃⌥K`/`⌃⌥J` previous/next window. Neru: `✦S` scroll, `✦C` recursive grid, `✦B` bisect, `✦V` vim, `✦M` pick monitor, `✦G` grid.
 - `Lock` = `Cmd+Ctrl+Q` on the outer top key (the laptop uses WIN+Esc; the board has no Esc key).
 - Board deviations: `✦G` sits on the outer corner (its laptop key falls in the split gap), and `⌥⇥` sits on the left Tab thumb (the laptop's key has no board twin).
 

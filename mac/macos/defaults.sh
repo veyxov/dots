@@ -13,14 +13,14 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
 # Dock
 defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock tilesize -int 40
+defaults write com.apple.dock tilesize -int 128
 defaults write com.apple.dock show-recents -bool false
-defaults write com.apple.dock wvous-br-corner -int 13 # bottom-right: lock screen
+defaults write com.apple.dock wvous-br-corner -int 1 # bottom-right: no action
 defaults write com.apple.dock wvous-br-modifier -int 0
 
 # Trackpad
-defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
-defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool false # no tap to click
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 0
 defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true
 
 # Keyboard: fast repeat

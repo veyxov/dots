@@ -18,6 +18,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I /Users/shekhovismoil/.agents/hooks/git-guard.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

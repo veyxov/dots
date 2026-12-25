@@ -54,7 +54,7 @@ The text and random timing in this table were not used for tuning. Most of the g
 
 The virtual keyboard driver drops Kanata when either side is silent for 5 seconds. Kanata reconnects within about a second, and the watchdog restarts it if it stays stuck.
 
-Memory shortage is the likely cause. On 2026-12-23 a 16 GB job pushed swap to 19 GB, and the keyboard dropped 28 times in the ten minutes around it, then not once in the next three hours. In an earlier 25-minute sample all 5 drops came within 15 seconds of the heaviest memory decompression. Colima now gets 3 GB instead of 8, set in `~/.colima/default/colima.yaml`.
+Memory shortage is the likely cause. On 2026-12-23 a 16 GB job pushed swap to 19 GB, and the keyboard dropped 28 times in the ten minutes around it, then not once in the next three hours. In an earlier 25-minute sample all 5 drops came within 15 seconds of the heaviest memory decompression. Keep the memory limit of the Docker VM (OrbStack) low for the same reason.
 
 Both keyboard daemons run as `Interactive`, as in the driver's own plist, because macOS throttles launch daemons that set no `ProcessType`. Drops still happen with it, so the remaining fix is to free memory. Driver v8 also waits 10 seconds instead of 5.
 
@@ -62,7 +62,7 @@ Count drops per hour with `rg -I 'client closed' /var/log/karabiner/virtual_hid_
 
 ## Still open
 
-- Kanata 1.13 needs the v8 virtual keyboard driver, and the installed one is 6.2. Upgrade both together. Kanata is pinned in Homebrew until then.
+- Kanata 1.13 and the virtual keyboard driver 8.0.0 belong together. Kanata stays pinned in Homebrew so that `update.sh` cannot move one without the other. macOS ties the permissions to the versioned Homebrew path, so after every Kanata upgrade add the new `/opt/homebrew/Cellar/kanata/<version>/bin/kanata` under Input Monitoring and Accessibility again.
 - The Imperial44 needs flashing to get these changes.
 - The H swaps cost more than they save if Latin typing is mostly Tajik. Remove them if so.
 - Mouse clicks. Direct keys for the few controls clicked all day would help more than better hints.

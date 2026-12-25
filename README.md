@@ -16,8 +16,8 @@ on `PATH` and the archived Linux configs call scripts through it.
   - `macos/` — manual system-level installs, never touched by chezmoi:
     - `launchdaemons/` — LaunchDaemon plists for kanata and the Karabiner
       VirtualHIDDevice daemon.
-    - `install-kanata.sh` — installs the pinned DriverKit driver (6.2.0,
-      what kanata 1.12 needs) and bootstraps the driver, kanata and watchdog
+    - `install-kanata.sh` — installs the pinned DriverKit driver (8.0.0,
+      what kanata 1.13 needs) and bootstraps the driver, kanata and watchdog
       daemons. Restart kanata with `kr`.
     - `defaults.sh` — Finder/Dock/trackpad/keyboard/screenshot defaults; run
       manually with `./mac/macos/defaults.sh`.
@@ -27,10 +27,11 @@ on `PATH` and the archived Linux configs call scripts through it.
   Apply it with `chezmoi -S ~/dots/archive/linux/home`.
 - `qmk/` — overlay for a `qmk_firmware` checkout. `reflash.sh` symlinks the
   keyboard into it. Keymap docs are in `keymaps/veyxov`.
-- `docs/` — `keyboard/` (keymap-drawer layout; regenerate with
-  `uvx --from keymap-drawer keymap draw -j docs/keyboard/imperial44.json docs/keyboard/layout.yaml -o docs/keyboard/layout.svg`)
-  and [`macbook-power-research.md`](docs/macbook-power-research.md).
-- `bin/` — macOS updater (`update.sh`, see Maintenance).
+- `docs/` — [`keyboard/lessons.md`](docs/keyboard/lessons.md) (why the layout is
+  the way it is) and [`macbook-power-research.md`](docs/macbook-power-research.md).
+- `bin/` — macOS updater (`update.sh`, see Maintenance) and Kanata tools:
+  `kanata-layout.py` draws the laptop layout, `kanata-test.py` checks its
+  behaviour, `kanata-timing.html` measures chord and hold timing.
 - `install.sh` — bootstrap: clone the repo, write chezmoi's `sourceDir` for
   the current OS, run `chezmoi apply`.
 - `CLAUDE.md` — instructions for coding agents.
@@ -46,7 +47,7 @@ configuration. Neovim's configuration is maintained in a separate repository.
 brew bundle --file mac/Brewfile       # macOS packages
 ./install.sh                         # select the OS source and apply dotfiles
 ya pkg install                        # yazi plugins and flavors from package.toml
-brew services start colima            # Docker engine VM at login (vz, virtiofs, Rosetta; see below)
+open -a OrbStack                      # Docker engine, finish its setup once
 
 chezmoi diff
 chezmoi apply
@@ -58,9 +59,9 @@ fresh machine. The root `.chezmoiroot` points at `mac/home`, so a config with
 
 Edit the source tree for the target OS, review `chezmoi diff`, then apply.
 
-Docker runs in Colima. Create the VM once with
-`colima start --vm-type vz --vz-rosetta --mount-type virtiofs --cpu 6 --memory 8 --disk 80`;
-`brew services start colima` then reuses that config at every login.
+Docker runs in OrbStack, which starts at login and sets its own Docker context.
+Keep its memory limit low (`orb config show`): memory shortage drops the keyboard,
+see [`lessons.md`](docs/keyboard/lessons.md).
 
 ## Maintenance and discoveries
 

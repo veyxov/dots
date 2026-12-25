@@ -105,7 +105,6 @@ app_rules = [
   { app_id = "com.tdesktop.Telegram", workspace = 2 },
   { app_id = "net.whatsapp.WhatsApp", workspace = 2 },
   { app_id = "com.mitchellh.ghostty", workspace = 3 },
-  { app_id = "net.kovidgoyal.kitty", workspace = 3 },
   { app_id = "com.blackmagic-design.DaVinciResolve", workspace = 3 },
 ]
 

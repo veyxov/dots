@@ -14,8 +14,8 @@ func cyrillic() -> Bool {
     return id.contains("Tajik")
 }
 
-// Send changes only: kanata 1.12 stores every repeated Press, and after 64 of them
-// it can press no key at all. Each one also cancels a waiting one-shot Shift.
+// Send changes only: a repeated message cancels a waiting one-shot Shift. (Kanata
+// before 1.13 also stored every repeated Press and could press no key after 64.)
 func send() {
     let on = cyrillic()
     if on == sent { return }

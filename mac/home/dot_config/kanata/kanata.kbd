@@ -153,7 +153,7 @@
   unstd   (switch ((input real lsft)) (layer-switch base) break () rsft break)
   clip    C-A-M-v                                        ;; Vorssaint clipboard default
 
-  ;; non-modal NAV scroll (3 lines per step). kanata 1.12 posts up/down with the sign
+  ;; non-modal NAV scroll (3 lines per step). kanata (1.12, 1.13) posts up/down with the sign
   ;; macOS reads the other way round, so the two are swapped here on purpose.
   mwl     (mwheel-left 40 3)
   mwd     (mwheel-up 40 3)
@@ -162,7 +162,7 @@
 
   ;; monitor focus/move (relocated to WIN+t / WIN+6; Hyper+n / Hyper+p to match rift/config.toml).
   ;; fork makes WIN+Shift+t (via @ossft or lsft) also emit Hyper+p despite Hyper holding Shift;
-  ;; WIN+6 emits Hyper+p directly. Update QMK MON_TOG/MON_MOV in keymap.h to HYPR(KC_N)/HYPR(KC_P).
+  ;; WIN+6 emits Hyper+p directly. Same chords as QMK MON_TOG/MON_MOV.
   montog (fork C-A-S-M-n C-A-S-M-p (lsft rsft))
   monmov C-A-S-M-p
 
