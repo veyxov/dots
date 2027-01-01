@@ -121,11 +121,11 @@
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "humanizer@humanizer": true,
-    "superpowers@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "firecrawl@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": false,
-    "context7@claude-plugins-official": true,
+    "context7@claude-plugins-official": false,
     "modern-web-guidance@claude-plugins-official": false,
     "code-review@claude-plugins-official": false,
     "svelte@svelte": false,
@@ -134,7 +134,7 @@
     "review-all@ncoevoet-review-all": false,
     "csharp-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true,
+    "i-have-adhd@i-have-adhd": false,
     "ast-grep@ast-grep-marketplace": true,
     "claude-code-setup@claude-plugins-official": true,
     "egm@egm": true
@@ -182,5 +182,6 @@
   "theme": "auto",
   "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "outputStyle": "Concise"
 }

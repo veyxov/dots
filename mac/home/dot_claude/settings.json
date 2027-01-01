@@ -156,9 +156,9 @@
     "humanizer@humanizer": true,
     "csharp-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true,
+    "context7@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": false,
+    "i-have-adhd@i-have-adhd": false,
     "dotnet@dotnet-agent-skills": true,
     "ast-grep@ast-grep-marketplace": true,
     "claude-code-setup@claude-plugins-official": true,
@@ -226,5 +226,6 @@
   "tui": "fullscreen",
   "theme": "auto",
   "switchModelsOnFlag": true,
-  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop.",
+  "outputStyle": "Concise"
 }
