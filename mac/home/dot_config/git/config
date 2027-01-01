@@ -16,6 +16,8 @@
 [core]
 	fsmonitor = true
 	untrackedCache = true
+	# Agents fetch and push all day: reuse one SSH connection for 10 minutes. The keepalive drops it after a VPN change.
+	sshCommand = ssh -o ControlMaster=auto -o ControlPath=~/.ssh/git-%C -o ControlPersist=10m -o ServerAliveInterval=5 -o ServerAliveCountMax=2
 
 [init]
 	defaultBranch = main
