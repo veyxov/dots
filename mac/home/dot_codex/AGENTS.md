@@ -6,7 +6,8 @@
 - "go", "merge", "yes, post it", "push to dev" approve what you just proposed, all of it. Finish the chain without asking again: commit, PR, checks, merge to dev, deploy, docs, text to send. Production and anything you did not propose need their own yes.
 - A question ("why…", "can we…", "what about…") gets an answer and a recommendation, not edits. "Why?" or "think deeper" means the cause, how the outside system really works, and how to prevent it. Not a faster patch.
 - Ask only for business decisions, approvals, and access only Ismoil has. Look up everything else. For routine choices pick one and say which. Don't end on "next I'll…" when you can do it now.
-- "Done", "fixed" and "works" need a command you ran after the last change. End with what you did not check.
+- "Done", "fixed" and "works" need a command you ran after the last change.
+- End with what waits for Ismoil and any unchecked risk that could change the decision. If there is none, just stop. This replaces any plugin's closing note.
 - Work that other people must act on ends with the message to send them. Write it with the `ismoil-voice` skill.
 
 ## Project files
