@@ -55,7 +55,7 @@ Many agents share this Mac. Run CPU- or memory-heavy commands (builds, test suit
 - Use the CPU well: start independent jobs (test projects, typecheck, docs build) as separate `heavy` calls at the same time; the queue decides how many run. Not two builds of the same project folder.
 - Finish a batch of edits, then build and test only what they affect. Run the full suite once at the end or in CI. Checks a project requires before a commit or merge still apply.
 - Stop the servers, browsers, watchers and workers you started when done; never stop ones you didn't start.
-- Not for reading, searching, editing, git, or dev servers (they would hold a slot). If `heavy` is missing, use `nice -n 15`.
+- Not for reading, searching, editing, git, or dev servers (they would hold a slot), nor for formatters on their own (`dotnet csharpier`, `vp fmt`, `prettier`): they take seconds and would wait minutes. If `heavy` is missing, use `nice -n 15`.
 
 ## Documents
 
